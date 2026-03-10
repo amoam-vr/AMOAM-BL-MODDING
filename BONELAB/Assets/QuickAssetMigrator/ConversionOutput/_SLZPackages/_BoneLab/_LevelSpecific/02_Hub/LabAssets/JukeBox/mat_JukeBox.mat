@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: mat_JukeBox
+  m_Shader: {fileID: 4800000, guid: e2bc12b142787a84e95ff4f3ca0bac39, type: 3}
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 2
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _AudioLinkMap:
+        m_Texture: {fileID: 2800000, guid: 40479e59fcf10da4e8ae42d58bed424c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _AudioLinkNoise:
+        m_Texture: {fileID: 2800000, guid: a31beaca3fc9191409a28052cbf90d57, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 3f28e4f2c0fa7834e8309f588d65cf38, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: 68d3337cb4b45ae4a85f219d303df8bc, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMap:
+        m_Texture: {fileID: 2800000, guid: 633cfe6a6d4ee694c98830c630980cad, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 2800000, guid: 6b4ca5dccc90fbb449b02edd1cdb3eee, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 2800000, guid: 551613f202bb33b4f9ff84f999a3ce95, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - g_tBRDFMap:
+        m_Texture: {fileID: 2800000, guid: 52feeaa0d4943fd43ae3b6830a8596f4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - BRDFMAP: 1
+    - _AlbedoMultiply: 0
+    - _AlphaClip: 0
+    - _AlphaCutoff: 0.5
+    - _AudioInputBoost: 0.197
+    - _AudioLinkBaseBlend: 0.39
+    - _BakedMutiplier: 5
+    - _Blend: 0
+    - _BlendDst: 0
+    - _BlendEdge: 0.01
+    - _BlendSrc: 1
+    - _BumpScale: 1
+    - _Cull: 2
+    - _Cutoff: 0.5
+    - _Details: 0
+    - _DstBlend: 0
+    - _Emission: 1
+    - _EmissionFalloff: 1
+    - _GeometricRoughness: 0
+    - _Gibskin: 0
+    - _GlossMapScale: 0
+    - _Glossiness: 0
+    - _GlossyReflections: 0
+    - _Metallic: 0
+    - _Normals: 1
+    - _NumberOfHits: 0
+    - _OcclusionStrength: 1
+    - _OffsetFactor: 0
+    - _OffsetUnit: 0
+    - _QueueControl: 0
+    - _QueueOffset: 0
+    - _SSROff: 0
+    - _SSRTemporalMul: 1
+    - _Smoothness: 0.5
+    - _SmoothnessTextureChannel: 0
+    - _SmoothstepBlend: 0.117
+    - _SrcBlend: 1
+    - _Surface: 0
+    - _VertexColors: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Color0: {r: 0, g: 0, b: 0, a: 0}
+    - _Emission: {r: 1, g: 1, b: 1, a: 0}
+    - _EmissionColor: {r: 2, g: 2, b: 2, a: 0.6666667}
+    - _HighsColor: {r: 2, g: 0, b: 1.6784314, a: 0}
+    - _HitColor: {r: 1, g: 1, b: 1, a: 1}
+    - _LowsColor: {r: 4.5412054, g: 0.4755189, b: 0, a: 0}
+    - _MidsColor: {r: 0, g: 1.4142135, b: 0.50468016, a: 0}
+    - _NoiseTilingg: {r: 1.5, g: 2.5, b: 0, a: 0}
+  m_BuildTextureStacks: []
+--- !u!114 &668102140762996049
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 5
