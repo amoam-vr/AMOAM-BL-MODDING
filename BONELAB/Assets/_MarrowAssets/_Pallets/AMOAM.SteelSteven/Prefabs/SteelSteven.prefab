@@ -7611,6 +7611,8 @@ GameObject:
   m_Component:
   - component: {fileID: 461737368586790867}
   - component: {fileID: 4810021368406419039}
+  - component: {fileID: 3667072257291060150}
+  - component: {fileID: 5725648007991831580}
   m_Layer: 0
   m_Name: Blade
   m_TagString: Untagged
@@ -7692,10 +7694,73 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 3667072257291060150}
+      _MethodName: Invoke
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
     _PersistentCalls: []
+--- !u!114 &3667072257291060150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3349265234503569480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e8a3b2c4bec3144599038d302696e47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  relayType: 2
+  channel: 1
+  requiresOwnership: 0
+  onEventReceivedHolder: {fileID: 5725648007991831580}
+--- !u!114 &5725648007991831580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3349265234503569480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 451249605955960420}
+      _MethodName: SetInteger
+      _PersistentArguments:
+      - _Type: 2
+        _Int: 0
+        _String: LeftArmState
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 3
+        _Int: 2
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 4624816234215167860}
+      _MethodName: SIMPLEPLAY
+      _PersistentArguments:
+      - _Type: 3
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &3359783732661906790
 GameObject:
   m_ObjectHideFlags: 0
@@ -8018,6 +8083,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3199390669112621190}
   - component: {fileID: 3667392394385247361}
+  - component: {fileID: 1979513489665744378}
+  - component: {fileID: 7994665792674391222}
   m_Layer: 0
   m_Name: Saw
   m_TagString: Untagged
@@ -8099,10 +8166,73 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 1979513489665744378}
+      _MethodName: Invoke
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
     _PersistentCalls: []
+--- !u!114 &1979513489665744378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3519859520884606696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e8a3b2c4bec3144599038d302696e47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  relayType: 2
+  channel: 1
+  requiresOwnership: 0
+  onEventReceivedHolder: {fileID: 7994665792674391222}
+--- !u!114 &7994665792674391222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3519859520884606696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 451249605955960420}
+      _MethodName: SetInteger
+      _PersistentArguments:
+      - _Type: 2
+        _Int: 0
+        _String: LeftArmState
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 3
+        _Int: 3
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 4624816234215167860}
+      _MethodName: SIMPLEPLAY
+      _PersistentArguments:
+      - _Type: 3
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &3520366909508853769
 GameObject:
   m_ObjectHideFlags: 0
@@ -9512,6 +9642,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8947755736390967435}
   - component: {fileID: 5471208646642807226}
+  - component: {fileID: 4007909462320558969}
+  - component: {fileID: 338918890055301295}
   m_Layer: 0
   m_Name: None
   m_TagString: Untagged
@@ -9593,10 +9725,73 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 4007909462320558969}
+      _MethodName: Invoke
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
     _PersistentCalls: []
+--- !u!114 &4007909462320558969
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4560832433833142978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e8a3b2c4bec3144599038d302696e47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  relayType: 2
+  channel: 1
+  requiresOwnership: 0
+  onEventReceivedHolder: {fileID: 338918890055301295}
+--- !u!114 &338918890055301295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4560832433833142978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 451249605955960420}
+      _MethodName: SetInteger
+      _PersistentArguments:
+      - _Type: 2
+        _Int: 0
+        _String: LeftArmState
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 3
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 4624816234215167860}
+      _MethodName: SIMPLEPLAY
+      _PersistentArguments:
+      - _Type: 3
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &4637737238133472199
 GameObject:
   m_ObjectHideFlags: 0
@@ -9905,6 +10100,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7153582123603763086}
   - component: {fileID: 6126238503944412432}
+  - component: {fileID: 4163981103049977229}
+  - component: {fileID: 872829960435710600}
   m_Layer: 0
   m_Name: Gun
   m_TagString: Untagged
@@ -9986,10 +10183,73 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 4163981103049977229}
+      _MethodName: Invoke
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
     _PersistentCalls: []
+--- !u!114 &4163981103049977229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4861362505331932039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e8a3b2c4bec3144599038d302696e47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  relayType: 2
+  channel: 1
+  requiresOwnership: 0
+  onEventReceivedHolder: {fileID: 872829960435710600}
+--- !u!114 &872829960435710600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4861362505331932039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 451249605955960420}
+      _MethodName: SetInteger
+      _PersistentArguments:
+      - _Type: 2
+        _Int: 0
+        _String: LeftArmState
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 3
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 4624816234215167860}
+      _MethodName: SIMPLEPLAY
+      _PersistentArguments:
+      - _Type: 3
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &4874830618720757843
 GameObject:
   m_ObjectHideFlags: 0
@@ -12113,6 +12373,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3185071271533095204}
   - component: {fileID: 7612385773774056449}
+  - component: {fileID: 5641611245887166407}
+  - component: {fileID: 1627398879257026951}
   m_Layer: 0
   m_Name: None
   m_TagString: Untagged
@@ -12194,10 +12456,73 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 5641611245887166407}
+      _MethodName: Invoke
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
     _PersistentCalls: []
+--- !u!114 &5641611245887166407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5405409537611533703}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e8a3b2c4bec3144599038d302696e47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  relayType: 2
+  channel: 1
+  requiresOwnership: 0
+  onEventReceivedHolder: {fileID: 1627398879257026951}
+--- !u!114 &1627398879257026951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5405409537611533703}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 451249605955960420}
+      _MethodName: SetInteger
+      _PersistentArguments:
+      - _Type: 2
+        _Int: 0
+        _String: RightArmState
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 3
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 2620527147993719595}
+      _MethodName: SIMPLEPLAY
+      _PersistentArguments:
+      - _Type: 3
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &5409135167933794376
 GameObject:
   m_ObjectHideFlags: 0
@@ -12618,6 +12943,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5112298913194616493}
   - component: {fileID: 2121260458582982920}
+  - component: {fileID: 3320207240248641978}
+  - component: {fileID: 3928029411713684038}
   m_Layer: 0
   m_Name: Saw
   m_TagString: Untagged
@@ -12699,10 +13026,73 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 3320207240248641978}
+      _MethodName: Invoke
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
     _PersistentCalls: []
+--- !u!114 &3320207240248641978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5461342614546225681}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e8a3b2c4bec3144599038d302696e47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  relayType: 2
+  channel: 1
+  requiresOwnership: 0
+  onEventReceivedHolder: {fileID: 3928029411713684038}
+--- !u!114 &3928029411713684038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5461342614546225681}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 451249605955960420}
+      _MethodName: SetInteger
+      _PersistentArguments:
+      - _Type: 2
+        _Int: 0
+        _String: RightArmState
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 3
+        _Int: 3
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 2620527147993719595}
+      _MethodName: SIMPLEPLAY
+      _PersistentArguments:
+      - _Type: 3
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &5651884412881561743
 GameObject:
   m_ObjectHideFlags: 0
@@ -12713,6 +13103,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3220855445753399587}
   - component: {fileID: 4605263223161889506}
+  - component: {fileID: 1659131578535996520}
+  - component: {fileID: 3461178527650373758}
   m_Layer: 0
   m_Name: Gun
   m_TagString: Untagged
@@ -12794,10 +13186,73 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 1659131578535996520}
+      _MethodName: Invoke
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
     _PersistentCalls: []
+--- !u!114 &1659131578535996520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5651884412881561743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e8a3b2c4bec3144599038d302696e47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  relayType: 2
+  channel: 1
+  requiresOwnership: 0
+  onEventReceivedHolder: {fileID: 3461178527650373758}
+--- !u!114 &3461178527650373758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5651884412881561743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 451249605955960420}
+      _MethodName: SetInteger
+      _PersistentArguments:
+      - _Type: 2
+        _Int: 0
+        _String: RightArmState
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 3
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 2620527147993719595}
+      _MethodName: SIMPLEPLAY
+      _PersistentArguments:
+      - _Type: 3
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &5862740455303976754
 GameObject:
   m_ObjectHideFlags: 0
@@ -16594,6 +17049,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8504947772589024275}
   - component: {fileID: 2022323619572777609}
+  - component: {fileID: 926619031730547508}
+  - component: {fileID: 6944272198377444650}
   m_Layer: 0
   m_Name: Blade
   m_TagString: Untagged
@@ -16675,10 +17132,73 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 926619031730547508}
+      _MethodName: Invoke
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
     _PersistentCalls: []
+--- !u!114 &926619031730547508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8235273483652204725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e8a3b2c4bec3144599038d302696e47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  relayType: 2
+  channel: 1
+  requiresOwnership: 0
+  onEventReceivedHolder: {fileID: 6944272198377444650}
+--- !u!114 &6944272198377444650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8235273483652204725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 451249605955960420}
+      _MethodName: SetInteger
+      _PersistentArguments:
+      - _Type: 2
+        _Int: 0
+        _String: RightArmState
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 3
+        _Int: 2
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 2620527147993719595}
+      _MethodName: SIMPLEPLAY
+      _PersistentArguments:
+      - _Type: 3
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &8235787250663550643
 GameObject:
   m_ObjectHideFlags: 0
