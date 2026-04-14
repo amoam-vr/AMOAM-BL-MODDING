@@ -76,11 +76,7 @@ namespace LabFusion.Marrow.Integration
 
         public void InvokeHolder()
         {
-            try
-            {
-                OnVariableChangedHolder?.Invoke();
-            }
-            catch { }
+            OnVariableChangedHolder?.Invoke();
         }
 
         [HideFromIl2Cpp]
