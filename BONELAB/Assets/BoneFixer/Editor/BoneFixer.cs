@@ -1,0 +1,124 @@
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+
+public class BoneFixer : EditorWindow
+{
+    private static Transform targetArmature = null;
+    private static Transform lastArmature = null;
+    private static SkinnedMeshRenderer targetRig = null;
+    private static SkinnedMeshRenderer lastRig = null;
+    private static string alert1 = "Plug in the fbx's armature (look for a package icon) above.";
+    private static string alert2 = "Plug in the target rig's mesh above.";
+    private static List<Transform> rigBones = new();
+    private static List<Transform> armatureBones = new();
+    private static bool validArmature = false;
+
+    [MenuItem("AMOAM/Bone Fixer")]
+    public static void Open()
+    {
+        GetWindow<BoneFixer>("Bone Fixer");
+
+        lastArmature = null;
+        targetArmature = null;
+    }
+
+    private void OnGUI()
+    {
+        targetArmature = (Transform)EditorGUILayout.ObjectField("FBX Armature", targetArmature, typeof(Transform), false);
+
+        GUILayout.Label(alert1);
+
+        GUILayout.Space(20);
+
+        targetRig = (SkinnedMeshRenderer)EditorGUILayout.ObjectField("Target Rig Mesh", targetRig, typeof(SkinnedMeshRenderer), true);
+
+        GUILayout.Label(alert2);
+
+        if (targetArmature != lastArmature)
+        {
+            if (targetArmature != null)
+            {
+                validArmature = targetArmature.GetComponents<Component>().Length == 1;
+
+                alert1 = validArmature ? "Done" : "Not an armature! Look for a package icon.";
+
+                if (validArmature)
+                {
+                    armatureBones.Clear();
+
+                    GetBones(targetArmature);
+                }
+            }
+            else
+            {
+                armatureBones.Clear();
+
+                alert1 = "Plug in the fbx's armature (look for a package icon) above.";
+            }
+        }
+
+
+        if (targetRig != lastRig)
+        {
+            if (targetRig != null)
+            {
+                alert2 = "Done";
+
+                rigBones.Clear();
+
+                foreach (Transform bone in targetRig.bones)
+                {
+                    rigBones.Add(bone);
+                }
+            }
+            else
+            {
+                rigBones.Clear();
+
+                alert2 = "Plug in the target rig's mesh above.";
+            }
+        }
+
+        lastArmature = targetArmature;
+        lastRig = targetRig;
+
+        if (GUILayout.Button("Align Bones"))
+        {
+            if (validArmature && targetRig != null)
+            {
+                foreach (Transform rigBone in rigBones)
+                {
+                    foreach (Transform armatureBone in armatureBones)
+                    {
+                        if (rigBone.name.Equals(armatureBone.name))
+                        {
+                            rigBone.localPosition = armatureBone.localPosition;
+                            rigBone.localRotation = armatureBone.localRotation;
+                            rigBone.localScale = armatureBone.localScale;
+
+                            break;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                Debug.Log("[Bone Fixer] Fill in all values!");
+            }
+        }
+    }
+
+    private void GetBones(Transform bone)
+    {
+        armatureBones.Add(bone);
+
+        if (bone.childCount > 0)
+        {
+            for (int b = 0; b < bone.childCount; b++)
+            {
+                GetBones(bone.GetChild(b));
+            }
+        }
+    }
+}
