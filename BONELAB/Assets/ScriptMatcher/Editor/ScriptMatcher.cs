@@ -13,8 +13,6 @@ using static UnityEditor.TypeCache;
 
 /* TODO:
 
-- Button to match all similar scripts
-
 - Use old GUIDFixer code to compare fields to scripts and make suggestions to match the missing script
 
 */
