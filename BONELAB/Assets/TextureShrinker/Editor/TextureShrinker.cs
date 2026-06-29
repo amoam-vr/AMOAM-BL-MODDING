@@ -8,7 +8,7 @@ public struct TextureInfo
 {
     public string path;
     public string texname;
-    public Texture2D texture;
+    public Texture texture;
 }
 
 public class TextureShrinker : EditorWindow
@@ -16,8 +16,9 @@ public class TextureShrinker : EditorWindow
     private static string inResX = "256";
     private static string inResY = "256";
     private static string inMargin = "4";
-    private static Vector2Int resolution;
-    private static List<TextureInfo> textures = new();
+    private static Vector2Int targetResolution;
+    private static int targetMargin;
+    private static List<TextureInfo> targetTextures = new();
 
     [MenuItem("AMOAM/Texture Shrinker")]
     public static void Open()
@@ -33,13 +34,20 @@ public class TextureShrinker : EditorWindow
         {
             if (Regex.IsMatch(file, "\\.png$") || Regex.IsMatch(file, "\\.jpg$"))
             {
-                textures.Add(new TextureInfo()
-                {
-                    path = file,
-                    texname = Regex.Replace(file, ".*\\\\|\\.png$", "")
-                });
+                Texture textureAsset = (Texture)AssetDatabase.LoadAssetAtPath(file, typeof(Texture));
 
-                Debug.Log(Regex.Replace(file, ".*\\\\|\\.png$", ""));
+                bool withinXMargin = textureAsset.width >= targetResolution.x - targetMargin && textureAsset.width <= targetResolution.x + targetMargin;
+                bool withinYMargin = textureAsset.height >= targetResolution.y - targetMargin && textureAsset.height <= targetResolution.y + targetMargin;
+
+                if (withinXMargin && withinYMargin)
+                {
+                    targetTextures.Add(new TextureInfo()
+                    {
+                        path = file,
+                        texname = Regex.Replace(file, ".*\\\\|\\.png$", ""),
+                        texture = textureAsset
+                    });
+                }
             }
         }
 
@@ -75,7 +83,7 @@ public class TextureShrinker : EditorWindow
         
         GUILayout.Label(" Margin", GUILayout.Width(50));
 
-        inResY = GUILayout.TextField(Regex.Replace(inMargin, "\\D|(?<=.{5,}).", ""), GUILayout.Width(50));
+        inMargin = GUILayout.TextField(Regex.Replace(inMargin, "\\D|(?<=.{5,}).", ""), GUILayout.Width(50));
         
         GUILayout.EndHorizontal();
 
@@ -83,8 +91,20 @@ public class TextureShrinker : EditorWindow
 
         if (GUILayout.Button("Fetch Textures"))
         {
-            textures.Clear();
+            targetTextures.Clear();
+
+            targetResolution = new Vector2Int(int.Parse(inResX), int.Parse(inResY));
+
+            targetMargin = int.Parse(inMargin);
+
             SearchDirectory("Assets");
+
+            foreach (TextureInfo ti in targetTextures)
+            {
+                Debug.Log(ti.texname + ": " + ti.texture.width + ", " + ti.texture.height);
+
+                ((Texture2D)ti.texture).GetPixels();
+            }
         }
     }
 }
