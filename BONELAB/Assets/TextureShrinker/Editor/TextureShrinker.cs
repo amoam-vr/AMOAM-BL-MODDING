@@ -103,7 +103,7 @@ public class TextureShrinker : EditorWindow
             {
                 Debug.Log(ti.texname + ": " + ti.texture.width + ", " + ti.texture.height);
 
-                ((Texture2D)ti.texture).GetPixels();
+                //ti.texture.
             }
         }
     }
