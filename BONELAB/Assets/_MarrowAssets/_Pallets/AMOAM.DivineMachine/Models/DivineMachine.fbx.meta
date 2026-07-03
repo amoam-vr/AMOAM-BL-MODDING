@@ -16,7 +16,7 @@ ModelImporter:
     optimizeGameObjects: 0
     removeConstantScaleCurves: 1
     motionNodeName: 
-    rigImportErrors: 
+    rigImportErrors: "Avatar creation failed:\n\tTransform 'Jaw' not found in HumanDescription.\n"
     rigImportWarnings: 
     animationImportErrors: 
     animationImportWarnings: 
@@ -488,6 +488,30 @@ ModelImporter:
         value: {x: 0, y: 0, z: 0}
         length: 0
         modified: 0
+    - boneName: LeftEye
+      humanName: LeftEye
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightEye
+      humanName: RightEye
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Jaw
+      humanName: Jaw
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
     skeleton:
     - name: DivineMachine(Clone)
       parentName: 
@@ -501,8 +525,8 @@ ModelImporter:
       scale: {x: 100, y: 100, z: 100}
     - name: Hip
       parentName: Armature
-      position: {x: 0, y: 0, z: 0.194}
-      rotation: {x: 0.5000001, y: 0.49999997, z: 0.50000006, w: 0.49999997}
+      position: {x: 4.461653e-16, y: -0.000000004235937, z: 0.194925}
+      rotation: {x: 0.5000005, y: 0.49999943, z: 0.49999964, w: 0.5000004}
       scale: {x: 1, y: 1, z: 1}
     - name: LeftLeg
       parentName: Hip
@@ -562,7 +586,7 @@ ModelImporter:
     - name: LeftArm
       parentName: LeftShoulder
       position: {x: 1.4901161e-10, y: 0.02169081, z: 0.000000026836059}
-      rotation: {x: 0.0013130477, y: -0.71667016, z: 0.0692045, w: 0.6939691}
+      rotation: {x: 0.004440415, y: -0.71665776, z: 0.066174686, w: 0.6942643}
       scale: {x: 1, y: 0.9999999, z: 0.9999998}
     - name: LeftElbow
       parentName: LeftArm
@@ -578,7 +602,7 @@ ModelImporter:
     - name: Left1A
       parentName: LeftWrist
       position: {x: -0.0008868268, y: 0.02116923, z: 0.010269459}
-      rotation: {x: 0.011594843, y: -0.018382251, z: 0.008028759, w: 0.99973154}
+      rotation: {x: 0.006231178, y: -0.014922858, z: 0.00009299912, w: 0.9998693}
       scale: {x: 1, y: 1.0000001, z: 1.0000001}
     - name: Left1B
       parentName: Left1A
@@ -640,7 +664,7 @@ ModelImporter:
     - name: LeftTA
       parentName: LeftWrist
       position: {x: -0.0007746703, y: 0.00225209, z: 0.006512904}
-      rotation: {x: 0.45942843, y: -0.020311577, z: 0.021203378, w: 0.8877293}
+      rotation: {x: 0.43033764, y: -0.013470385, z: 0.0064227562, w: 0.9025447}
       scale: {x: 1, y: 1.0000001, z: 1}
     - name: LeftTB
       parentName: LeftTA
@@ -667,6 +691,21 @@ ModelImporter:
       position: {x: -1.9984014e-16, y: 0.02801787, z: -1.7763568e-17}
       rotation: {x: -0.017848501, y: 0.0000000057047846, z: 0.000000005704783, w: 0.99984074}
       scale: {x: 1, y: 1.0000001, z: 1}
+    - name: Jaw
+      parentName: Head
+      position: {x: -0.0000000042556034, y: -0.0046158805, z: -0.013556478}
+      rotation: {x: -0.7071069, y: 0.000000026692554, z: 0.00000019527995, w: 0.7071067}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftEye
+      parentName: Head
+      position: {x: 0.007999995, y: 0.0073841074, z: -0.013556482}
+      rotation: {x: -0.7071069, y: 0.000000021073438, z: 0.00000018966087, w: 0.7071067}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightEye
+      parentName: Head
+      position: {x: -0.008000001, y: 0.0073841074, z: -0.013556482}
+      rotation: {x: -0.7071069, y: -0.0000002634178, z: -0.0000000948304, w: 0.7071067}
+      scale: {x: 1, y: 1, z: 1}
     - name: RightShoulder
       parentName: Chest
       position: {x: -0.03, y: 0.038999997, z: 0.0000000100900905}
@@ -675,7 +714,7 @@ ModelImporter:
     - name: RightArm
       parentName: RightShoulder
       position: {x: 0.0000000016391277, y: 0.021690812, z: 0.000000008670613}
-      rotation: {x: -0.0013125662, y: -0.7166702, z: 0.06920352, w: -0.693969}
+      rotation: {x: -0.004439733, y: -0.71665776, z: 0.06617442, w: -0.69426435}
       scale: {x: 0.9999999, y: 0.9999998, z: 0.9999998}
     - name: RightElbow
       parentName: RightArm
@@ -691,7 +730,7 @@ ModelImporter:
     - name: Right1A
       parentName: RightWrist
       position: {x: 0.0005799625, y: 0.021295836, z: 0.010271063}
-      rotation: {x: 0.009855595, y: 0.0034198684, z: -0.007868217, w: 0.99991465}
+      rotation: {x: 0.027301293, y: -0.00000006497293, z: 0.000000015556287, w: 0.9996273}
       scale: {x: 1, y: 1, z: 1}
     - name: Right1B
       parentName: Right1A
@@ -706,7 +745,7 @@ ModelImporter:
     - name: Right2A
       parentName: RightWrist
       position: {x: 0.00057996745, y: 0.021892931, z: 0.0039995634}
-      rotation: {x: 0.008471576, y: -0.000000037675413, z: -0.0012285428, w: 0.9999634}
+      rotation: {x: 0.012646231, y: -0.00000003713638, z: -0.000000061430896, w: 0.99992007}
       scale: {x: 1, y: 1, z: 1}
     - name: Right2B
       parentName: Right2A
@@ -721,7 +760,7 @@ ModelImporter:
     - name: Right3A
       parentName: RightWrist
       position: {x: 0.0005799676, y: 0.02179043, z: -0.0022711956}
-      rotation: {x: 0.008471972, y: -0.00000015688465, z: -0.0012282296, w: 0.9999634}
+      rotation: {x: 0.01121957, y: -0.000000007523309, z: -0.0000000137335014, w: 0.9999371}
       scale: {x: 1, y: 1, z: 1}
     - name: Right3B
       parentName: Right3A
@@ -736,7 +775,7 @@ ModelImporter:
     - name: Right4A
       parentName: RightWrist
       position: {x: 0.0005799726, y: 0.020417854, z: -0.008521842}
-      rotation: {x: 0.008472702, y: -0.00000009727991, z: -0.0012286208, w: 0.9999634}
+      rotation: {x: 0.011230097, y: -0.000000067126535, z: 0.00000009825997, w: 0.99993694}
       scale: {x: 1, y: 0.99999994, z: 1}
     - name: Right4B
       parentName: Right4A
@@ -751,7 +790,7 @@ ModelImporter:
     - name: RightTA
       parentName: RightWrist
       position: {x: 0.0005799626, y: 0.002333338, z: 0.0067489007}
-      rotation: {x: 0.42105228, y: 0.0075206496, z: -0.013974359, w: 0.9068976}
+      rotation: {x: 0.39870784, y: 0.000000058561376, z: -0.0000000057789196, w: 0.917078}
       scale: {x: 1, y: 1, z: 1}
     - name: RightTB
       parentName: RightTA
