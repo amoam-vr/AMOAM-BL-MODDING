@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 
@@ -12,7 +13,10 @@ public class BoneFixer : EditorWindow
     private static string alert2 = "Plug in the target rig's mesh above.";
     private static List<Transform> rigBones = new();
     private static List<Transform> armatureBones = new();
+    private static List<Transform> assignRigBones = new();
     private static bool validArmature = false;
+    private static Vector2 boneScroll = new();
+    private static Vector2 bindScroll = new();
 
     [MenuItem("AMOAM/Bone Fixer")]
     public static void Open()
@@ -58,7 +62,6 @@ public class BoneFixer : EditorWindow
             }
         }
 
-
         if (targetRig != lastRig)
         {
             if (targetRig != null)
@@ -69,6 +72,7 @@ public class BoneFixer : EditorWindow
 
                 foreach (Transform bone in targetRig.bones)
                 {
+                    assignRigBones = new(targetRig.bones);
                     rigBones.Add(bone);
                 }
             }
@@ -106,6 +110,31 @@ public class BoneFixer : EditorWindow
             {
                 Debug.Log("[Bone Fixer] Fill in all values!");
             }
+        }
+
+        if (targetRig != null)
+        {
+            GUILayout.BeginHorizontal();
+
+            boneScroll = GUILayout.BeginScrollView(boneScroll);
+            
+            for (int bone = 0; bone < targetRig.bones.Length; bone++)
+            {
+                assignRigBones[bone] = (Transform)EditorGUILayout.ObjectField("Bone " + bone, assignRigBones[bone], typeof(Transform), false);
+            }
+
+            GUILayout.EndScrollView();
+
+            bindScroll = GUILayout.BeginScrollView(bindScroll);
+
+            for (int bind = 0; bind < targetRig.sharedMesh.bindposes.Length; bind++)
+            {
+                GUILayout.Label("BONE INDEX: " + bind + "\n" + targetRig.sharedMesh.bindposes[bind].ToString());
+            }
+
+            GUILayout.EndScrollView();
+
+            GUILayout.EndHorizontal();
         }
     }
 
