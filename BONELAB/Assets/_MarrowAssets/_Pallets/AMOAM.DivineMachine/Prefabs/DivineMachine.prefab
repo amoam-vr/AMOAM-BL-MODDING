@@ -2353,6 +2353,7 @@ Transform:
   - {fileID: 150128086690701154}
   - {fileID: 4831903093890059394}
   - {fileID: 1297169786850331537}
+  - {fileID: 2037346187502447542}
   m_Father: {fileID: 3661400416502097648}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -6222,6 +6223,37 @@ Transform:
   m_Father: {fileID: 8123717316653033303}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4415363640462867450
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2037346187502447542}
+  m_Layer: 0
+  m_Name: FusionNerf
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2037346187502447542
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4415363640462867450}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5708727057522858423}
+  m_RootOrder: 6
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4422768100093043104
 GameObject:
   m_ObjectHideFlags: 0
@@ -7451,8 +7483,8 @@ MonoBehaviour:
     rigidity: 0.5
     primaryRt: {fileID: 0}
     secondaryLf: {fileID: 0}
-  footstepsWalk: {fileID: 0}
-  footstepsJog: {fileID: 0}
+  footstepsWalk: {fileID: 11400000, guid: 32f8cfbbbfca4124297b32395fbd3195, type: 2}
+  footstepsJog: {fileID: 11400000, guid: 32f8cfbbbfca4124297b32395fbd3195, type: 2}
   highFallOntoFeet: {fileID: 0}
   smallEffort: {fileID: 0}
   bigEffort: {fileID: 0}
@@ -9324,7 +9356,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a0ba459f80f513e47943c258b74347dc, type: 2}
+  - {fileID: 2100000, guid: ea6ba2061dae7564e943144da134fce7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
