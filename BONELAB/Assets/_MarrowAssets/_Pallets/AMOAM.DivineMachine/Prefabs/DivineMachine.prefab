@@ -670,7 +670,7 @@ MonoBehaviour:
       _PersistentArguments:
       - _Type: 2
         _Int: 0
-        _String: '{"maxVelocity": 6, "brakingMult": 10000, "maxAcceleration": 10000,
+        _String: '{"maxVelocity": 5, "brakingMult": 10000, "maxAcceleration": 10000,
           "jumpVelocity": 7.5}'
         _X: 0
         _Y: 0
@@ -4231,6 +4231,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3661400416502097648}
+  - component: {fileID: 4420148913150974070}
   m_Layer: 0
   m_Name: Logic
   m_TagString: Untagged
@@ -4259,6 +4260,42 @@ Transform:
   m_Father: {fileID: 5969918893685160409}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4420148913150974070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3661400416502097649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 003c25630808c7243847bd9149749434, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _AwakeEvent:
+    _PersistentCalls: []
+  _StartEvent:
+    _PersistentCalls: []
+  _EnableEvent:
+    _PersistentCalls:
+    - _Target: {fileID: 3253812433631243171}
+      _MethodName: Invoke
+      _PersistentArguments: []
+    - _Target: {fileID: 7092470344753857362}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+  _DisableEvent:
+    _PersistentCalls: []
+  _DestroyEvent:
+    _PersistentCalls: []
 --- !u!1 &3661400416720140773
 GameObject:
   m_ObjectHideFlags: 0
@@ -4269,6 +4306,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3661400416720140772}
   - component: {fileID: 3661400416720140771}
+  - component: {fileID: 3253812433631243171}
   m_Layer: 0
   m_Name: IsFirstPerson
   m_TagString: Untagged
@@ -4376,6 +4414,83 @@ MonoBehaviour:
     _PersistentCalls: []
   _DestroyEvent:
     _PersistentCalls: []
+--- !u!114 &3253812433631243171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3661400416720140773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 3661400416720140773}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 6246594359313893374}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 7764690140941609501}
+      _MethodName: SetBlendShapeWeight
+      _PersistentArguments:
+      - _Type: 3
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 5
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 1909333398881390573}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 8158626481967225447}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &3661400416888352299
 GameObject:
   m_ObjectHideFlags: 0
@@ -4619,7 +4734,7 @@ MonoBehaviour:
     - _Target: {fileID: 3661400416888352297}
       _MethodName: Invoke
       _PersistentArguments: []
-  _Delay: 0.5
+  _Delay: 0.3
 --- !u!1 &3661400417055747157
 GameObject:
   m_ObjectHideFlags: 0
@@ -6244,6 +6359,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2037346187502447542}
+  - component: {fileID: 1612330129385166596}
+  - component: {fileID: 4535257607831376855}
   m_Layer: 0
   m_Name: FusionNerf
   m_TagString: Untagged
@@ -6266,6 +6383,87 @@ Transform:
   m_Father: {fileID: 5708727057522858423}
   m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1612330129385166596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4415363640462867450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54a0e2c594baf804492524cfb36ad2c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  onPlayerLoadedHolder: {fileID: 4535257607831376855}
+  onPlayerUnloadedHolder: {fileID: 0}
+  onAllPlayersLoadedHolder: {fileID: 0}
+  onPlayerDeathHolder: {fileID: 0}
+--- !u!114 &4535257607831376855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4415363640462867450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f574d8b2153a0d4fa15f5de878f680c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 0}
+      _MethodName: System.Type, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089.GetType
+      _PersistentArguments:
+      - _Type: 2
+        _Int: 0
+        _String: SLZ.Marrow.Health, SLZ.Marrow
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 6454424857710912355}
+      _MethodName: GetComponentInParent
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 0
+        _String: System.Type, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 0}
+      _MethodName: UnityEngine.JsonUtility, UnityEngine.JSONSerializeModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null.FromJsonOverwrite
+      _PersistentArguments:
+      - _Type: 2
+        _Int: 0
+        _String: '{"curr_Health": 50, "max_Health": 50}'
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 15
+        _Int: 1
+        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+  _Delay: 1
 --- !u!1 &4422768100093043104
 GameObject:
   m_ObjectHideFlags: 0
@@ -7261,7 +7459,7 @@ Animator:
   m_GameObject: {fileID: 6454424857710912355}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: bf3e2eb45e3444a498ea7fb5512fbeaa, type: 3}
-  m_Controller: {fileID: 9100000, guid: d339644833ff578478504b4672104972, type: 2}
+  m_Controller: {fileID: 0}
   m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 1
@@ -7722,8 +7920,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7092470344753857362}
-  m_LocalRotation: {x: 0.7199281, y: -0.00000047683716, z: 0.000000408385, w: -0.6940488}
-  m_LocalPosition: {x: -0.051500097, y: 0.0006088662, z: -0.030501613}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -0.07, y: 0, z: -0.05}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7734,7 +7932,7 @@ Transform:
   - {fileID: 7300723612897468117}
   m_Father: {fileID: 7640533966760869694}
   m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!114 &2149037048739899981
 MonoBehaviour:
   m_ObjectHideFlags: 0
