@@ -1359,7 +1359,7 @@ SkinnedMeshRenderer:
   - {fileID: 2621049171445326747}
   - {fileID: 7000387023119959128}
   m_BlendShapeWeights:
-  - 100
+  - 0
   - 0
   m_RootBone: {fileID: 776429461106447341}
   m_AABB:
@@ -1796,9 +1796,47 @@ MonoBehaviour:
   _StartEvent:
     _PersistentCalls: []
   _EnableEvent:
-    _PersistentCalls: []
+    _PersistentCalls:
+    - _Target: {fileID: 5856369616557902537}
+      _MethodName: SetBool
+      _PersistentArguments:
+      - _Type: 2
+        _Int: 0
+        _String: Spinning
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   _DisableEvent:
-    _PersistentCalls: []
+    _PersistentCalls:
+    - _Target: {fileID: 5856369616557902537}
+      _MethodName: SetBool
+      _PersistentArguments:
+      - _Type: 2
+        _Int: 0
+        _String: Spinning
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   _DestroyEvent:
     _PersistentCalls: []
 --- !u!1 &574476466130228510
@@ -27713,7 +27751,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3096395166821375986
 Transform:
   m_ObjectHideFlags: 0
@@ -33851,7 +33889,7 @@ MonoBehaviour:
       - _Type: 5
         _Int: 0
         _String: 
-        _X: 3500
+        _X: -3500
         _Y: 0
         _Z: 0
         _W: 0
@@ -33868,9 +33906,59 @@ MonoBehaviour:
       _MethodName: set_pitch
       _PersistentArguments:
       - _Type: 15
+        _Int: 1
+        _String: 
+        _X: 5
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 0}
+      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.Max
+      _PersistentArguments:
+      - _Type: 15
         _Int: 0
         _String: 
         _X: 5
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 5
+        _Int: 0
+        _String: 
+        _X: -10
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 0}
+      _MethodName: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089.Equals
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 3
+        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 5
+        _Int: 0
+        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        _X: -10
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 6808028582537013757}
+      _MethodName: set_enabled
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 4
+        _String: 
+        _X: 1
         _Y: 0
         _Z: 0
         _W: 0
@@ -35545,8 +35633,9 @@ GameObject:
   - component: {fileID: 5651766047032740345}
   - component: {fileID: 7145755728257195935}
   - component: {fileID: 6034597812865587626}
+  - component: {fileID: 5856369616557902537}
   m_Layer: 0
-  m_Name: BarrelMotor
+  m_Name: LBarrelMotor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -35603,8 +35692,8 @@ HingeJoint:
     targetPosition: 0
   m_UseMotor: 1
   m_Motor:
-    targetVelocity: 4000
-    force: 10
+    targetVelocity: 0
+    force: 20
     freeSpin: 0
   m_UseLimits: 0
   m_Limits:
@@ -35619,6 +35708,26 @@ HingeJoint:
   m_EnablePreprocessing: 1
   m_MassScale: 1
   m_ConnectedMassScale: 1
+--- !u!95 &5856369616557902537
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9180743464702411269}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: fb180d0c25e561b4f9716084b02ab3cc, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
 --- !u!1 &9188421469342831022
 GameObject:
   m_ObjectHideFlags: 0
