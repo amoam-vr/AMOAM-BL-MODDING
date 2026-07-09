@@ -21,15 +21,16 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: DM_Glow
-  m_Shader: {fileID: -6465566751694194690, guid: 72a0ed6aa2c98cf48913ceb4e7809f41,
+  m_Shader: {fileID: -6465566751694194690, guid: 7960a87fdf169ef45bb1191cf82d3b9a,
     type: 3}
   m_ValidKeywords: []
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
+  m_CustomRenderQueue: 2000
+  stringTagMap:
+    RenderType: Opaque
   disabledShaderPasses: []
   m_SavedProperties:
     serializedVersion: 3
@@ -62,6 +63,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _Noise:
+        m_Texture: {fileID: 11700000, guid: 041dbd2b0631dd74ea0f602fa919cbdd, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _Noise_Texture:
         m_Texture: {fileID: 2800000, guid: ba043152d09ce7d4ebbdb12573f255bd, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -89,6 +94,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _AlphaClip: 0
+    - _AnimSpeed: 1
     - _BakedMutiplier: 1
     - _Blend: 0
     - _BlendDst: 0
@@ -102,8 +108,12 @@ Material:
     - _DstBlend: 0
     - _Emission: 1
     - _EmissionFalloff: 0
+    - _Fade: 5
+    - _FadeOff: 0
     - _FirstPerson: 0
     - _Gradient: 1
+    - _MoveSpeed: 0
+    - _NoiseScale: 3
     - _Normals: 0
     - _Pixelation: 0
     - _Power: 2
@@ -112,12 +122,14 @@ Material:
     - _SSROff: 0
     - _SSRTemporalMul: 1
     - _ScrollSpeed: 0
+    - _Shake: 0.003
     - _ShardSize: 5
     - _Shield: 0
     - _Size: 1
     - _Speed: 1
     - _SrcBlend: 1
     - _Surface: 0
+    - _Swap: 0
     - _Threshold: 0
     - _Transparancy: 0
     - _Vertex_Offset: 0.05
@@ -130,8 +142,8 @@ Material:
     - _BlinkColor: {r: 1, g: 0.20441288, b: 0, a: 0}
     - _Color1: {r: 1, g: 0, b: 0, a: 0}
     - _Color2: {r: 1, g: 0.8313726, b: 0, a: 0}
-    - _ColorA: {r: 0, g: 0, b: 0, a: 0}
-    - _ColorB: {r: 0, g: 0, b: 0, a: 0}
+    - _ColorA: {r: 1, g: 0.43605554, b: 0, a: 0}
+    - _ColorB: {r: 1, g: 0.31740123, b: 0, a: 0}
     - _EmissionColor: {r: 1, g: 0.13604936, b: 0, a: 1}
     - _Fresnel_Color: {r: 0, g: 0.5176471, b: 1, a: 1}
     - _Key: {r: 0, g: 0, b: 0, a: 0}
