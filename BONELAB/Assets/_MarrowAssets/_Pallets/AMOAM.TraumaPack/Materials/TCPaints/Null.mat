@@ -23,14 +23,18 @@ Material:
   m_Name: Null
   m_Shader: {fileID: -6465566751694194690, guid: fa2ced7517b7f6b46af8e89aeafb7ef7,
     type: 3}
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - _SURFACE_TYPE_TRANSPARENT
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
+  m_CustomRenderQueue: 3000
+  stringTagMap:
+    RenderType: Transparent
+  disabledShaderPasses:
+  - SHADOWCASTER
+  - DepthOnly
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -106,6 +110,7 @@ Material:
     - _AlphaCutoff: 0.5
     - _Blend: 0
     - _BumpScale: 1
+    - _CastShadows: 0
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _CoatSmoothness: 0
@@ -115,7 +120,7 @@ Material:
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
     - _DetailSmoothnessMapScale: 1
-    - _DstBlend: 0
+    - _DstBlend: 10
     - _EmissionFalloff: 1
     - _GlossMapScale: 0
     - _Glossiness: 1
@@ -135,12 +140,14 @@ Material:
     - _ScanlineIntensity: 1
     - _ScanlineSpeed: 0.1
     - _Smoothness: 1
-    - _SrcBlend: 1
+    - _SrcBlend: 5
     - _Strength: 0
-    - _Surface: 0
+    - _Surface: 1
     - _VertexColors: 1
     - _WireScale: 3
-    - _ZWrite: 1
+    - _ZTest: 4
+    - _ZWrite: 0
+    - _ZWriteControl: 0
     - _alpha: 0
     m_Colors:
     - _Absorbance: {r: 0.041999966, g: 0.11199994, b: 0.51699984, a: 0}
