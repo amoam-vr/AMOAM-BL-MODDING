@@ -4592,13 +4592,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2142684049588338449}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: -0.125}
+  m_LocalRotation: {x: -0, y: -0.000000013769087, z: 0.000000032508947, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0.12499998}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1811612632173483630}
-  m_RootOrder: 4
+  m_Father: {fileID: 4590494603835286326}
+  m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!198 &3737998373940309183
 ParticleSystem:
@@ -4609,7 +4609,7 @@ ParticleSystem:
   m_GameObject: {fileID: 2142684049588338449}
   serializedVersion: 8
   lengthInSec: 5
-  simulationSpeed: 5
+  simulationSpeed: 2
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -4673,7 +4673,7 @@ ParticleSystem:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-  moveWithTransform: 0
+  moveWithTransform: 1
   moveWithCustomTransform: {fileID: 0}
   scalingMode: 1
   randomSeed: 0
@@ -5234,7 +5234,7 @@ ParticleSystem:
     boxThickness: {x: 0, y: 0, z: 0}
     radiusThickness: 0.4
     donutRadius: 0.2
-    m_Position: {x: 0, y: 0, z: -0.5}
+    m_Position: {x: 0, y: 0, z: -0.7}
     m_Rotation: {x: 0, y: 180, z: 0}
     m_Scale: {x: 1, y: 1, z: 1}
     placementMode: 0
@@ -5315,7 +5315,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 0.4
+      value: 0.5
       mode: 0
       spread: 0
       speed:
@@ -9328,7 +9328,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: de5eae95b30a8534da7972514d25ef1f, type: 2}
+  - {fileID: 0}
   - {fileID: 2100000, guid: 1216a5c2df3120e40a2aa9c35b0ed479, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -68975,7 +68975,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1811612632173483630
 Transform:
   m_ObjectHideFlags: 0
@@ -68992,7 +68992,6 @@ Transform:
   - {fileID: 4590494603835286326}
   - {fileID: 5553784096574290031}
   - {fileID: 453350908338101729}
-  - {fileID: 4648852781889038716}
   m_Father: {fileID: 3454295896273028247}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
@@ -69416,6 +69415,7 @@ Transform:
   - {fileID: 4837844543090218562}
   - {fileID: 5002581601326318190}
   - {fileID: 5476447701524680055}
+  - {fileID: 4648852781889038716}
   m_Father: {fileID: 1811612632173483630}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -87944,6 +87944,17 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 2142684049588338449}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
     - _Target: {fileID: 8581809593586959203}
       _MethodName: SIMPLEPLAY
       _PersistentArguments:
@@ -87988,6 +87999,17 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 0}
     - _Target: {fileID: 1218869434530664355}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 2142684049588338449}
       _MethodName: SetActive
       _PersistentArguments:
       - _Type: 1
