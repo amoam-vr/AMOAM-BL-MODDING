@@ -309,6 +309,40 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 0}
   _Delay: 0.3
+--- !u!1 &46462990615147131
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1031550233546777531}
+  m_Layer: 0
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1031550233546777531
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 46462990615147131}
+  m_LocalRotation: {x: -0.00000006411911, y: 1, z: -0, w: 0.00000006645265}
+  m_LocalPosition: {x: 0, y: 0, z: -0.15}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 9186724213145691024}
+  - {fileID: 5957407312924170194}
+  - {fileID: 694323966082592994}
+  m_Father: {fileID: 1811612632173483630}
+  m_RootOrder: 5
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1 &67770215681161366
 GameObject:
   m_ObjectHideFlags: 0
@@ -579,6 +613,73 @@ Transform:
   m_Father: {fileID: 8123717316653033303}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &120924844449418900
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5957407312924170194}
+  - component: {fileID: 4651109432894316553}
+  m_Layer: 0
+  m_Name: Bomb2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5957407312924170194
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 120924844449418900}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1031550233546777531}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4651109432894316553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 120924844449418900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66bf7373c7b3a3477709e0d4bfef900a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnables:
+  - crateRef:
+      _barcode:
+        _id: AMOAM.DivineMachine.Spawnable.DMBomb2
+    policyData: {fileID: 0}
+  spawnOnStart: 0
+  useSpawnEffect: 0
+  spawnForce: {x: 0, y: 0, z: 0}
+  spawnTorque: {x: 0, y: 0, z: 0}
+  randomPositionVector: {x: 0, y: 0, z: 0}
+  randomRotationVector: {x: 0, y: 0, z: 0}
+  randomForce: 0
+  spawnForceLow: {x: 0, y: 0, z: 0}
+  spawnForceHigh: {x: 0, y: 0, z: 0}
+  randomTorque: 0
+  spawnTorqueLow: {x: 0, y: 0, z: 0}
+  spawnTorqueHigh: {x: 0, y: 0, z: 0}
+  frequencey: 0
+  useCoolDown: 0
+  useRestCoolDown: 0
+  spawnEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &148644865032174525
 GameObject:
   m_ObjectHideFlags: 0
@@ -6713,6 +6814,73 @@ Transform:
   m_Father: {fileID: 73482239642933292}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &766735316098008669
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3946879489393748011}
+  - component: {fileID: 7299752089108166915}
+  m_Layer: 0
+  m_Name: Bomb2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3946879489393748011
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 766735316098008669}
+  m_LocalRotation: {x: 2.1175819e-22, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -0, z: -0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3725816207029880341}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7299752089108166915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 766735316098008669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66bf7373c7b3a3477709e0d4bfef900a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnables:
+  - crateRef:
+      _barcode:
+        _id: AMOAM.DivineMachine.Spawnable.DMBomb2
+    policyData: {fileID: 0}
+  spawnOnStart: 0
+  useSpawnEffect: 0
+  spawnForce: {x: 0, y: 0, z: 0}
+  spawnTorque: {x: 0, y: 0, z: 0}
+  randomPositionVector: {x: 0, y: 0, z: 0}
+  randomRotationVector: {x: 0, y: 0, z: 0}
+  randomForce: 0
+  spawnForceLow: {x: 0, y: 0, z: 0}
+  spawnForceHigh: {x: 0, y: 0, z: 0}
+  randomTorque: 0
+  spawnTorqueLow: {x: 0, y: 0, z: 0}
+  spawnTorqueHigh: {x: 0, y: 0, z: 0}
+  frequencey: 0
+  useCoolDown: 0
+  useRestCoolDown: 0
+  spawnEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &815930826187781370
 GameObject:
   m_ObjectHideFlags: 0
@@ -6930,6 +7098,9 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 7751066187363154561}
+      _MethodName: SpawnPrefab
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
@@ -23523,6 +23694,9 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 8404046324055971955}
+      _MethodName: SpawnPrefab
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
@@ -34296,37 +34470,6 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
---- !u!1 &2562119725627707548
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8510749694520295740}
-  m_Layer: 0
-  m_Name: FirePoint
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8510749694520295740
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2562119725627707548}
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: -0.15}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1811612632173483630}
-  m_RootOrder: 4
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1 &2671277924359127346
 GameObject:
   m_ObjectHideFlags: 0
@@ -55868,6 +56011,9 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 6273880816245881131}
+      _MethodName: SpawnPrefab
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
@@ -88536,6 +88682,73 @@ Transform:
   m_Father: {fileID: 3040657847482451269}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4758210651647985332
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 694323966082592994}
+  - component: {fileID: 7751066187363154561}
+  m_Layer: 0
+  m_Name: Bomb3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &694323966082592994
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4758210651647985332}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1031550233546777531}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7751066187363154561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4758210651647985332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66bf7373c7b3a3477709e0d4bfef900a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnables:
+  - crateRef:
+      _barcode:
+        _id: AMOAM.DivineMachine.Spawnable.DMBomb3
+    policyData: {fileID: 0}
+  spawnOnStart: 0
+  useSpawnEffect: 0
+  spawnForce: {x: 0, y: 0, z: 0}
+  spawnTorque: {x: 0, y: 0, z: 0}
+  randomPositionVector: {x: 0, y: 0, z: 0}
+  randomRotationVector: {x: 0, y: 0, z: 0}
+  randomForce: 0
+  spawnForceLow: {x: 0, y: 0, z: 0}
+  spawnForceHigh: {x: 0, y: 0, z: 0}
+  randomTorque: 0
+  spawnTorqueLow: {x: 0, y: 0, z: 0}
+  spawnTorqueHigh: {x: 0, y: 0, z: 0}
+  frequencey: 0
+  useCoolDown: 0
+  useRestCoolDown: 0
+  spawnEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &4828645908671012761
 GameObject:
   m_ObjectHideFlags: 0
@@ -105534,6 +105747,9 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 4651109432894316553}
+      _MethodName: SpawnPrefab
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
@@ -115408,6 +115624,9 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 7299752089108166915}
+      _MethodName: SpawnPrefab
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
@@ -116706,7 +116925,7 @@ Transform:
   - {fileID: 3155247884208296402}
   - {fileID: 3189427314315813978}
   m_Father: {fileID: 1811612632173483630}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6514428263315111214
 GameObject:
@@ -122732,6 +122951,9 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 5210661613285340583}
+      _MethodName: SpawnPrefab
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
@@ -122990,8 +123212,8 @@ Transform:
   - {fileID: 7682903767084145824}
   - {fileID: 4212896229035928217}
   - {fileID: 5886342180094224670}
-  - {fileID: 3725816207029880341}
   - {fileID: 1040441629427541578}
+  - {fileID: 3725816207029880341}
   m_Father: {fileID: 3661400417740544143}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
@@ -123171,8 +123393,8 @@ Transform:
   - {fileID: 4590494603835286326}
   - {fileID: 5553784096574290031}
   - {fileID: 453350908338101729}
-  - {fileID: 8510749694520295740}
   - {fileID: 4963095479145881998}
+  - {fileID: 1031550233546777531}
   m_Father: {fileID: 3454295896273028247}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
@@ -123638,12 +123860,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7737625260586677039}
   m_LocalRotation: {x: -0.00000006244046, y: 1, z: -0.00000005960463, w: 0.000000054471922}
-  m_LocalPosition: {x: 0, y: -0, z: -0.15}
+  m_LocalPosition: {x: 0, y: 0, z: -0.15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 554165097392221663}
+  - {fileID: 3946879489393748011}
+  - {fileID: 2396598770822096360}
   m_Father: {fileID: 4452508078932380071}
-  m_RootOrder: 4
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1 &7751039657848969374
 GameObject:
@@ -124307,6 +124532,73 @@ Transform:
   m_Father: {fileID: 5239549219375606366}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7852875287274159731
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2396598770822096360}
+  - component: {fileID: 6273880816245881131}
+  m_Layer: 0
+  m_Name: Bomb3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2396598770822096360
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7852875287274159731}
+  m_LocalRotation: {x: 2.1175819e-22, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -0, z: -0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3725816207029880341}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6273880816245881131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7852875287274159731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66bf7373c7b3a3477709e0d4bfef900a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnables:
+  - crateRef:
+      _barcode:
+        _id: AMOAM.DivineMachine.Spawnable.DMBomb3
+    policyData: {fileID: 0}
+  spawnOnStart: 0
+  useSpawnEffect: 0
+  spawnForce: {x: 0, y: 0, z: 0}
+  spawnTorque: {x: 0, y: 0, z: 0}
+  randomPositionVector: {x: 0, y: 0, z: 0}
+  randomRotationVector: {x: 0, y: 0, z: 0}
+  randomForce: 0
+  spawnForceLow: {x: 0, y: 0, z: 0}
+  spawnForceHigh: {x: 0, y: 0, z: 0}
+  randomTorque: 0
+  spawnTorqueLow: {x: 0, y: 0, z: 0}
+  spawnTorqueHigh: {x: 0, y: 0, z: 0}
+  frequencey: 0
+  useCoolDown: 0
+  useRestCoolDown: 0
+  spawnEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &7864424805943750287
 GameObject:
   m_ObjectHideFlags: 0
@@ -130527,6 +130819,73 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
+--- !u!1 &8220837237052781828
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 554165097392221663}
+  - component: {fileID: 8404046324055971955}
+  m_Layer: 0
+  m_Name: Bomb1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &554165097392221663
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8220837237052781828}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3725816207029880341}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8404046324055971955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8220837237052781828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66bf7373c7b3a3477709e0d4bfef900a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnables:
+  - crateRef:
+      _barcode:
+        _id: AMOAM.DivineMachine.Spawnable.DMBomb1
+    policyData: {fileID: 0}
+  spawnOnStart: 0
+  useSpawnEffect: 0
+  spawnForce: {x: 0, y: 0, z: 0}
+  spawnTorque: {x: 0, y: 0, z: 0}
+  randomPositionVector: {x: 0, y: 0, z: 0}
+  randomRotationVector: {x: 0, y: 0, z: 0}
+  randomForce: 0
+  spawnForceLow: {x: 0, y: 0, z: 0}
+  spawnForceHigh: {x: 0, y: 0, z: 0}
+  randomTorque: 0
+  spawnTorqueLow: {x: 0, y: 0, z: 0}
+  spawnTorqueHigh: {x: 0, y: 0, z: 0}
+  frequencey: 0
+  useCoolDown: 0
+  useRestCoolDown: 0
+  spawnEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &8224783886820452839
 GameObject:
   m_ObjectHideFlags: 0
@@ -152604,8 +152963,75 @@ Transform:
   - {fileID: 7942442061633035367}
   - {fileID: 8494440155314305160}
   m_Father: {fileID: 4452508078932380071}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &9116696742124778595
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9186724213145691024}
+  - component: {fileID: 5210661613285340583}
+  m_Layer: 0
+  m_Name: Bomb1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9186724213145691024
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9116696742124778595}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1031550233546777531}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5210661613285340583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9116696742124778595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66bf7373c7b3a3477709e0d4bfef900a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnables:
+  - crateRef:
+      _barcode:
+        _id: AMOAM.DivineMachine.Spawnable.DMBomb1
+    policyData: {fileID: 0}
+  spawnOnStart: 0
+  useSpawnEffect: 0
+  spawnForce: {x: 0, y: 0, z: 0}
+  spawnTorque: {x: 0, y: 0, z: 0}
+  randomPositionVector: {x: 0, y: 0, z: 0}
+  randomRotationVector: {x: 0, y: 0, z: 0}
+  randomForce: 0
+  spawnForceLow: {x: 0, y: 0, z: 0}
+  spawnForceHigh: {x: 0, y: 0, z: 0}
+  randomTorque: 0
+  spawnTorqueLow: {x: 0, y: 0, z: 0}
+  spawnTorqueHigh: {x: 0, y: 0, z: 0}
+  frequencey: 0
+  useCoolDown: 0
+  useRestCoolDown: 0
+  spawnEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &9153740393691855073
 GameObject:
   m_ObjectHideFlags: 0

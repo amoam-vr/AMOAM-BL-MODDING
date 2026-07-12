@@ -12,12 +12,12 @@ GameObject:
   - component: {fileID: 2474067284836883217}
   - component: {fileID: 2474067284836883219}
   - component: {fileID: 2474067284836883216}
-  - component: {fileID: 2474067284836883222}
   - component: {fileID: 2474067284836883220}
   - component: {fileID: 2474067284836883223}
   - component: {fileID: 2474067284836883210}
   - component: {fileID: 2474067284836883221}
   - component: {fileID: 8316189414604932720}
+  - component: {fileID: 7893465883197122568}
   m_Layer: 0
   m_Name: DM_Bullet
   m_TagString: Untagged
@@ -210,20 +210,6 @@ TrailRenderer:
   m_MinVertexDistance: 0.1
   m_Autodestruct: 0
   m_Emitting: 1
---- !u!114 &2474067284836883222
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2474067284836883229}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1037116038d44e041b04173dbfd5b919, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _poolee: {fileID: 2474067284836883217}
-  secondsUntilDisable: 2
 --- !u!198 &2474067284836883220
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -5178,3 +5164,17 @@ MonoBehaviour:
     _PersistentCalls: []
   _DestroyEvent:
     _PersistentCalls: []
+--- !u!114 &7893465883197122568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2474067284836883229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1037116038d44e041b04173dbfd5b919, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _poolee: {fileID: 2474067284836883217}
+  secondsUntilDisable: 2
