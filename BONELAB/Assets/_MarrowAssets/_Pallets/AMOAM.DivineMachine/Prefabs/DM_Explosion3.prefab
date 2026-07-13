@@ -10,7 +10,7 @@ PrefabInstance:
     - target: {fileID: 340995460122638849, guid: cab888c34218f4e4097ef235e5a00221,
         type: 3}
       propertyPath: InitialModule.startSize.scalar
-      value: 500
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 340995460122638849, guid: cab888c34218f4e4097ef235e5a00221,
         type: 3}
@@ -100,17 +100,22 @@ PrefabInstance:
     - target: {fileID: 2671931881623300610, guid: cab888c34218f4e4097ef235e5a00221,
         type: 3}
       propertyPath: radius
-      value: 15
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 3393848334993282064, guid: cab888c34218f4e4097ef235e5a00221,
         type: 3}
       propertyPath: _damage
-      value: 100
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 4123277463699201142, guid: cab888c34218f4e4097ef235e5a00221,
         type: 3}
       propertyPath: _Delay
       value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5758813248870387839, guid: cab888c34218f4e4097ef235e5a00221,
+        type: 3}
+      propertyPath: sourceRadius
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5758813248870387839, guid: cab888c34218f4e4097ef235e5a00221,
         type: 3}
@@ -130,7 +135,7 @@ PrefabInstance:
     - target: {fileID: 6158197436757501037, guid: cab888c34218f4e4097ef235e5a00221,
         type: 3}
       propertyPath: InitialModule.startSpeed.scalar
-      value: 20
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 6158197436757501037, guid: cab888c34218f4e4097ef235e5a00221,
         type: 3}
@@ -139,8 +144,83 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6158197436757501037, guid: cab888c34218f4e4097ef235e5a00221,
         type: 3}
+      propertyPath: InitialModule.startSpeed.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6158197436757501037, guid: cab888c34218f4e4097ef235e5a00221,
+        type: 3}
+      propertyPath: InitialModule.startLifetime.minScalar
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6158197436757501037, guid: cab888c34218f4e4097ef235e5a00221,
+        type: 3}
+      propertyPath: InitialModule.startLifetime.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6158197436757501037, guid: cab888c34218f4e4097ef235e5a00221,
+        type: 3}
       propertyPath: EmissionModule.m_Bursts.Array.data[0].countCurve.scalar
       value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 6158197436757501037, guid: cab888c34218f4e4097ef235e5a00221,
+        type: 3}
+      propertyPath: TrailModule.widthOverTrail.maxCurve.m_Curve.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6158197436757501037, guid: cab888c34218f4e4097ef235e5a00221,
+        type: 3}
+      propertyPath: TrailModule.widthOverTrail.maxCurve.m_Curve.Array.data[1].value
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6158197436757501037, guid: cab888c34218f4e4097ef235e5a00221,
+        type: 3}
+      propertyPath: TrailModule.widthOverTrail.maxCurve.m_Curve.Array.data[0].inSlope
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6158197436757501037, guid: cab888c34218f4e4097ef235e5a00221,
+        type: 3}
+      propertyPath: TrailModule.widthOverTrail.maxCurve.m_Curve.Array.data[1].inSlope
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6158197436757501037, guid: cab888c34218f4e4097ef235e5a00221,
+        type: 3}
+      propertyPath: TrailModule.widthOverTrail.maxCurve.m_Curve.Array.data[0].inWeight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6158197436757501037, guid: cab888c34218f4e4097ef235e5a00221,
+        type: 3}
+      propertyPath: TrailModule.widthOverTrail.maxCurve.m_Curve.Array.data[0].outSlope
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6158197436757501037, guid: cab888c34218f4e4097ef235e5a00221,
+        type: 3}
+      propertyPath: TrailModule.widthOverTrail.maxCurve.m_Curve.Array.data[1].inWeight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6158197436757501037, guid: cab888c34218f4e4097ef235e5a00221,
+        type: 3}
+      propertyPath: TrailModule.widthOverTrail.maxCurve.m_Curve.Array.data[1].outSlope
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6158197436757501037, guid: cab888c34218f4e4097ef235e5a00221,
+        type: 3}
+      propertyPath: TrailModule.widthOverTrail.maxCurve.m_Curve.Array.data[0].outWeight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6158197436757501037, guid: cab888c34218f4e4097ef235e5a00221,
+        type: 3}
+      propertyPath: TrailModule.widthOverTrail.maxCurve.m_Curve.Array.data[1].outWeight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6158197436757501037, guid: cab888c34218f4e4097ef235e5a00221,
+        type: 3}
+      propertyPath: TrailModule.widthOverTrail.maxCurve.m_Curve.Array.data[0].tangentMode
+      value: 34
+      objectReference: {fileID: 0}
+    - target: {fileID: 6158197436757501037, guid: cab888c34218f4e4097ef235e5a00221,
+        type: 3}
+      propertyPath: TrailModule.widthOverTrail.maxCurve.m_Curve.Array.data[1].tangentMode
+      value: 34
       objectReference: {fileID: 0}
     - target: {fileID: 7242239625637021545, guid: cab888c34218f4e4097ef235e5a00221,
         type: 3}
