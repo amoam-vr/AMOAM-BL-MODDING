@@ -105281,7 +105281,6 @@ GameObject:
   - component: {fileID: 2171262598062960865}
   - component: {fileID: 4153416881741450402}
   - component: {fileID: 6953823909905544073}
-  - component: {fileID: 8861186058842325661}
   m_Layer: 10
   m_Name: ImpactFace
   m_TagString: Untagged
@@ -105297,7 +105296,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5523430650592753407}
   m_LocalRotation: {x: 0.000000029802315, y: 0.000000029802315, z: 0.38268346, w: 0.9238795}
-  m_LocalPosition: {x: 0, y: 0, z: -0.092}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.038, y: 0.038, z: 0.005}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -105367,36 +105366,6 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1, y: 0, z: 0}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &8861186058842325661
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5523430650592753407}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d8e0dc99dbc534d4e8bb37159f2d7429, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _CollisionEnterEvent:
-    _PersistentCalls:
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Debug, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null.Log
-      _PersistentArguments:
-      - _Type: 14
-        _Int: 0
-        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-  _CollisionStayEvent:
-    _PersistentCalls: []
-  _CollisionExitEvent:
-    _PersistentCalls: []
 --- !u!1 &5598041879986073716
 GameObject:
   m_ObjectHideFlags: 0
@@ -116506,6 +116475,8 @@ GameObject:
   - component: {fileID: 9049661497644168178}
   - component: {fileID: 1594167512862031909}
   - component: {fileID: 8197679826754387558}
+  - component: {fileID: 8043564994225722872}
+  - component: {fileID: 6257177583069842403}
   m_Layer: 0
   m_Name: Body
   m_TagString: Untagged
@@ -116521,7 +116492,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6390572086483643726}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -0.092}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -116538,7 +116509,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6390572086483643726}
   serializedVersion: 2
-  m_Mass: 1
+  m_Mass: 10
   m_Drag: 0
   m_AngularDrag: 0
   m_UseGravity: 0
@@ -116640,6 +116611,18 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 1594167512862031909}
+      _MethodName: set_connectedBody
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 3
+        _String: UnityEngine.Rigidbody, UnityEngine.PhysicsModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
     - _Target: {fileID: 5482603216610650071}
       _MethodName: set_localPosition
       _PersistentArguments:
@@ -116648,7 +116631,7 @@ MonoBehaviour:
         _String: 
         _X: 0
         _Y: 0
-        _Z: 0
+        _Z: -0.092
         _W: 0
         _Object: {fileID: 0}
     - _Target: {fileID: 5482603216610650071}
@@ -116697,6 +116680,49 @@ MonoBehaviour:
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
+    _PersistentCalls: []
+--- !u!65 &8043564994225722872
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6390572086483643726}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 0
+  serializedVersion: 2
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6257177583069842403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6390572086483643726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8e0dc99dbc534d4e8bb37159f2d7429, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _CollisionEnterEvent:
+    _PersistentCalls:
+    - _Target: {fileID: 0}
+      _MethodName: UnityEngine.Debug, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.Log
+      _PersistentArguments:
+      - _Type: 14
+        _Int: 0
+        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+  _CollisionStayEvent:
+    _PersistentCalls: []
+  _CollisionExitEvent:
     _PersistentCalls: []
 --- !u!1 &6419877267393460470
 GameObject:
