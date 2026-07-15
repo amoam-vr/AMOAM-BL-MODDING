@@ -96,6 +96,7 @@ GameObject:
   - component: {fileID: 7564271651775862744}
   - component: {fileID: 7564271651775862746}
   - component: {fileID: 3403309738946502336}
+  - component: {fileID: 5380702576685293877}
   m_Layer: 6
   m_Name: DM_Force
   m_TagString: Untagged
@@ -221,3 +222,37 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 7564271651775862750}
   _Delay: 0.1
+--- !u!114 &5380702576685293877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7564271651775862750}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 816d04806def7cf6e5f63fb98685f72c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stabPoints: []
+  slashBlades: []
+  bladeAudio:
+    hiltImpactSoft: []
+    hiltImpactHard: []
+    bladeImpactSoft: []
+    bladeImpactHard: []
+    fleshCut: []
+    cardboardCut: []
+    woodCut: []
+    metalCut: []
+    cutEnd: []
+    whooshTran: {fileID: 0}
+    whooshLoop: {fileID: 0}
+    hiltColliders:
+    - {fileID: 7564271651775862744}
+    bluntDamageMult: 10
+    nativeImpactVelocity: 1
+    impactVelocityThresh: 1
+    cutAccelThresh: 0
+  _entity: {fileID: 0}
+  _host: {fileID: 0}
