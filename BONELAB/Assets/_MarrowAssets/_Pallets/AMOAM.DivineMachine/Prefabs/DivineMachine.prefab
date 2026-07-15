@@ -88758,6 +88758,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2199176386665653117}
+  - component: {fileID: 3665813969752142964}
   m_Layer: 0
   m_Name: Head
   m_TagString: Untagged
@@ -88789,6 +88790,39 @@ Transform:
   m_Father: {fileID: 3733193182023960312}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3665813969752142964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4828645908671012761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 003c25630808c7243847bd9149749434, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _AwakeEvent:
+    _PersistentCalls: []
+  _StartEvent:
+    _PersistentCalls: []
+  _EnableEvent:
+    _PersistentCalls:
+    - _Target: {fileID: 6756843253228516021}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+  _DisableEvent:
+    _PersistentCalls: []
+  _DestroyEvent:
+    _PersistentCalls: []
 --- !u!1 &4831817274180519791
 GameObject:
   m_ObjectHideFlags: 0
@@ -105364,7 +105398,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 1, y: 0, z: 0}
+  m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5598041879986073716
 GameObject:
@@ -116611,18 +116645,6 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 1594167512862031909}
-      _MethodName: set_connectedBody
-      _PersistentArguments:
-      - _Type: 13
-        _Int: 3
-        _String: UnityEngine.Rigidbody, UnityEngine.PhysicsModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
     - _Target: {fileID: 5482603216610650071}
       _MethodName: set_localPosition
       _PersistentArguments:
@@ -116677,8 +116699,60 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 5482603216610650071}
+      _MethodName: SetParent
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 5969918893685160409}
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   _DisableEvent:
-    _PersistentCalls: []
+    _PersistentCalls:
+    - _Target: {fileID: 5482603216610650071}
+      _MethodName: SetParent
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 1594167512862031909}
+      _MethodName: set_connectedBody
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 3
+        _String: UnityEngine.Rigidbody, UnityEngine.PhysicsModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   _DestroyEvent:
     _PersistentCalls: []
 --- !u!65 &8043564994225722872
@@ -116821,13 +116895,14 @@ GameObject:
   - component: {fileID: 5017068587587911753}
   - component: {fileID: 9179229986856042318}
   - component: {fileID: 2649530904902571272}
+  - component: {fileID: 1887107758822309047}
   m_Layer: 0
   m_Name: LeftConcussor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &5017068587587911753
 Transform:
   m_ObjectHideFlags: 0
@@ -116897,6 +116972,28 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1887107758822309047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6429469554819062000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 003c25630808c7243847bd9149749434, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _AwakeEvent:
+    _PersistentCalls: []
+  _StartEvent:
+    _PersistentCalls: []
+  _EnableEvent:
+    _PersistentCalls: []
+  _DisableEvent:
+    _PersistentCalls: []
+  _DestroyEvent:
+    _PersistentCalls: []
 --- !u!1 &6454424857710912355
 GameObject:
   m_ObjectHideFlags: 0
@@ -117196,9 +117293,14 @@ MonoBehaviour:
   dying: {fileID: 11400000, guid: 3d2acf7941f2ea944b961f72cc4c3982, type: 2}
   dead: {fileID: 0}
   recovery: {fileID: 0}
+  limbImpactHard: {fileID: 11400000, guid: 6e75c7012edcab6489f777472a564b1c, type: 2}
+  limbImpactSoft: {fileID: 11400000, guid: 6e75c7012edcab6489f777472a564b1c, type: 2}
+  torsoImpactHard: {fileID: 11400000, guid: 6e75c7012edcab6489f777472a564b1c, type: 2}
+  torsoImpactSoft: {fileID: 11400000, guid: 6e75c7012edcab6489f777472a564b1c, type: 2}
+  spawn: {fileID: 0}
   surfaceDataCard:
     _barcode:
-      _id: null.empty.barcode
+      _id: AMOAM.DivineMachine.SurfaceDataCard.DMArmor
 --- !u!1 &6460865070370434385
 GameObject:
   m_ObjectHideFlags: 0
@@ -117686,7 +117788,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4514372949147588948
 Transform:
   m_ObjectHideFlags: 0
