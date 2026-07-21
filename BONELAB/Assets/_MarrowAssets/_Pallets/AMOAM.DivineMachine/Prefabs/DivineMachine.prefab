@@ -1507,7 +1507,7 @@ GameObject:
   - component: {fileID: 1173247831624017753}
   - component: {fileID: 6114948250089106733}
   m_Layer: 0
-  m_Name: Fire
+  m_Name: CCFire
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -22990,6 +22990,38 @@ Transform:
   - {fileID: 2621049171445326747}
   m_Father: {fileID: 6197686490681305509}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1462856189799637738
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2783151918599044745}
+  m_Layer: 0
+  m_Name: NotCharging
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2783151918599044745
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462856189799637738}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 762379836625369041}
+  m_Father: {fileID: 8559491680866722797}
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1543259731341741310
 GameObject:
@@ -55304,7 +55336,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3080377892498197052}
-  m_LocalRotation: {x: 0.00000005960463, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.00000022351736, y: 0.00000016391273, z: -0.00000005960463,
+    w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -65381,8 +65414,8 @@ Transform:
   m_Children:
   - {fileID: 9202291512858646701}
   - {fileID: 6039728415606357696}
-  - {fileID: 6197942182147333422}
-  - {fileID: 762379836625369041}
+  - {fileID: 7002880455251705050}
+  - {fileID: 2783151918599044745}
   - {fileID: 8467706060432604379}
   - {fileID: 5088160383223611452}
   - {fileID: 4561952536774232545}
@@ -80895,7 +80928,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3493136602493700339}
-  m_LocalRotation: {x: 0.00000005960463, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.00000022351736, y: 0.00000016391273, z: -0.00000005960463,
+    w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -88277,7 +88311,7 @@ GameObject:
   - component: {fileID: 4417205016136944980}
   - component: {fileID: 5530596394584203151}
   m_Layer: 0
-  m_Name: Charging
+  m_Name: CCCharging
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -135272,8 +135306,9 @@ GameObject:
   - component: {fileID: 762379836625369041}
   - component: {fileID: 2211583993566832428}
   - component: {fileID: 1865864958554638745}
+  - component: {fileID: 9197278364289320624}
   m_Layer: 0
-  m_Name: AltCharging
+  m_Name: CCAltCharging
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -135286,13 +135321,14 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5469786602070056648}
-  m_LocalRotation: {x: 0.00000005960463, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.00000016391273, y: 0.00000010430811, z: -0.00000005960463,
+    w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8559491680866722797}
-  m_RootOrder: 3
+  m_Father: {fileID: 2783151918599044745}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2211583993566832428
 MonoBehaviour:
@@ -135433,6 +135469,9 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 9197278364289320624}
+      _MethodName: Invoke
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls:
     - _Target: {fileID: 8559674736252640698}
@@ -135476,8 +135515,67 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 8599080523909005606}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   _DestroyEvent:
     _PersistentCalls: []
+--- !u!114 &9197278364289320624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5469786602070056648}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f574d8b2153a0d4fa15f5de878f680c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 5469786602070056648}
+      _MethodName: get_activeInHierarchy
+      _PersistentArguments: []
+    - _Target: {fileID: 0}
+      _MethodName: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089.Equals
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 0
+        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 1
+        _Int: 0
+        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 8599080523909005606}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 1
+        _String: 
+        _X: 1
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+  _Delay: 0.1
 --- !u!1 &5488084655465647182
 GameObject:
   m_ObjectHideFlags: 0
@@ -171332,7 +171430,7 @@ GameObject:
   - component: {fileID: 7682186643817227729}
   - component: {fileID: 7922077016355191001}
   m_Layer: 0
-  m_Name: Fire
+  m_Name: CCFire
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -171794,7 +171892,7 @@ MonoBehaviour:
     secondaryLf: {fileID: 0}
   footstepsWalk: {fileID: 11400000, guid: 32f8cfbbbfca4124297b32395fbd3195, type: 2}
   footstepsJog: {fileID: 11400000, guid: 32f8cfbbbfca4124297b32395fbd3195, type: 2}
-  highFallOntoFeet: {fileID: 0}
+  highFallOntoFeet: {fileID: 11400000, guid: aa9f03825a4957d4e93918b5107ad73c, type: 2}
   smallEffort: {fileID: 0}
   bigEffort: {fileID: 0}
   smallPain: {fileID: 11400000, guid: 6e75c7012edcab6489f777472a564b1c, type: 2}
@@ -176777,7 +176875,7 @@ GameObject:
   - component: {fileID: 8487985239226607425}
   - component: {fileID: 6379755219728507840}
   m_Layer: 0
-  m_Name: Charging
+  m_Name: CCCharging
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -176790,13 +176888,14 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6505103969595173018}
-  m_LocalRotation: {x: 0.00000005960463, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.00000016391273, y: 0.00000010430811, z: -0.00000005960463,
+    w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8559491680866722797}
-  m_RootOrder: 2
+  m_Father: {fileID: 7002880455251705050}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8487985239226607425
 MonoBehaviour:
@@ -176926,6 +177025,17 @@ MonoBehaviour:
     _PersistentCalls: []
   _EnableEvent:
     _PersistentCalls:
+    - _Target: {fileID: 1462856189799637738}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
     - _Target: {fileID: 8970370206613938804}
       _MethodName: SetActive
       _PersistentArguments:
@@ -176974,6 +177084,17 @@ MonoBehaviour:
       _PersistentArguments:
       - _Type: 1
         _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 1462856189799637738}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
         _String: 
         _X: 0
         _Y: 0
@@ -193728,7 +193849,7 @@ GameObject:
   - component: {fileID: 2818467674395689493}
   - component: {fileID: 6748959809398111490}
   m_Layer: 0
-  m_Name: AltFire
+  m_Name: CCAltFire
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -193853,7 +193974,7 @@ MonoBehaviour:
         _String: 
         _X: 0
         _Y: 0
-        _Z: -1000
+        _Z: 1000
         _W: 0
         _Object: {fileID: 0}
       - _Type: 4
@@ -193870,7 +193991,7 @@ MonoBehaviour:
       _PersistentArguments:
       - _Type: 2
         _Int: 0
-        _String: Charge
+        _String: AltCharge
         _X: 0
         _Y: 0
         _Z: 0
@@ -217009,6 +217130,38 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &8599080523909005606
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7002880455251705050}
+  m_Layer: 0
+  m_Name: NotAltCharging
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7002880455251705050
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8599080523909005606}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6197942182147333422}
+  m_Father: {fileID: 8559491680866722797}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8606273130203849371
 GameObject:
   m_ObjectHideFlags: 0
@@ -222431,6 +222584,17 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 5469786602070056648}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   _DisableEvent:
     _PersistentCalls:
     - _Target: {fileID: 8100773141662525628}
@@ -222456,6 +222620,17 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 0}
     - _Target: {fileID: 392825403318346151}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 5469786602070056648}
       _MethodName: SetActive
       _PersistentArguments:
       - _Type: 1
