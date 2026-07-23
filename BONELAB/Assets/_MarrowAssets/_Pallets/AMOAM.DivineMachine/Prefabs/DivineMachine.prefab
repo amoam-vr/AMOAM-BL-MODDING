@@ -70344,7 +70344,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8559491680866722797
 Transform:
   m_ObjectHideFlags: 0
@@ -70370,6 +70370,7 @@ Transform:
   - {fileID: 8232608212073303244}
   - {fileID: 6342602139312102965}
   - {fileID: 8259397361188133934}
+  - {fileID: 4882427404359115132}
   m_Father: {fileID: 3661400417740544143}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: -90}
@@ -91940,6 +91941,73 @@ Transform:
   m_Father: {fileID: 2381289939889730969}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3728007339451300202
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4882427404359115132}
+  - component: {fileID: 849296488392690500}
+  m_Layer: 0
+  m_Name: AltFirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4882427404359115132
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3728007339451300202}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -0.12500001}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8559491680866722797}
+  m_RootOrder: 13
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!114 &849296488392690500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3728007339451300202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66bf7373c7b3a3477709e0d4bfef900a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnables:
+  - crateRef:
+      _barcode:
+        _id: AMOAM.DivineMachine.Spawnable.DMSingularity
+    policyData: {fileID: 0}
+  spawnOnStart: 0
+  useSpawnEffect: 0
+  spawnForce: {x: 0, y: 0, z: 0}
+  spawnTorque: {x: 0, y: 0, z: 0}
+  randomPositionVector: {x: 0, y: 0, z: 0}
+  randomRotationVector: {x: 0, y: 0, z: 0}
+  randomForce: 0
+  spawnForceLow: {x: 0, y: 0, z: 0}
+  spawnForceHigh: {x: 0, y: 0, z: 0}
+  randomTorque: 0
+  spawnTorqueLow: {x: 0, y: 0, z: 0}
+  spawnTorqueHigh: {x: 0, y: 0, z: 0}
+  frequencey: 0
+  useCoolDown: 0
+  useRestCoolDown: 0
+  spawnEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &3731217823628255862
 GameObject:
   m_ObjectHideFlags: 0
@@ -108270,7 +108338,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: 2a82625a69d06d24d86e3d5b1fdf2991, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -108316,7 +108384,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -143859,7 +143927,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: c6a39ae5892020949890da99229393d6, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -143905,7 +143973,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -228272,51 +228340,9 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 10217104930945464}
-      _MethodName: get_position
+    - _Target: {fileID: 849296488392690500}
+      _MethodName: SpawnPrefab
       _PersistentArguments: []
-    - _Target: {fileID: 10217104930945464}
-      _MethodName: get_rotation
-      _PersistentArguments: []
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null.Instantiate
-      _PersistentArguments:
-      - _Type: 13
-        _Int: 0
-        _String: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 7564271651775862750, guid: cfd10d27bedc6e540a4c7424e8a09a75,
-          type: 3}
-      - _Type: 15
-        _Int: 4
-        _String: 
-        _X: 7
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 15
-        _Int: 5
-        _String: 
-        _X: 9
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 13
-        _Int: 0
-        _String: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
     - _Target: {fileID: 5811476773729275153}
       _MethodName: AddRelativeForce
       _PersistentArguments:
