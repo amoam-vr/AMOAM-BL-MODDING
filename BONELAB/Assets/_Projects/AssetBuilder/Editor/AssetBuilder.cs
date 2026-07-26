@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-
 class AssetBundleElement
 {
     public string name = "BundleName";
@@ -35,7 +34,7 @@ public class AssetBuilder : EditorWindow
                 });
             }
 
-            BuildPipeline.BuildAssetBundles("Assets/BUILTASSETS", buildAssets.ToArray(), BuildAssetBundleOptions.None, BuildTarget.StandaloneWindows64);
+            BuildPipeline.BuildAssetBundles("BuiltAssets", buildAssets.ToArray(), BuildAssetBundleOptions.None, BuildTarget.StandaloneWindows64);
         }
 
         for (int a = 0; a < bundles.Count; a++)
