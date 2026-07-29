@@ -40414,25 +40414,135 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 0}
     - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Debug, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null.Log
+      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.InverseLerp
       _PersistentArguments:
-      - _Type: 15
-        _Int: 3
-        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+      - _Type: 5
+        _Int: 0
+        _String: 
         _X: 0
         _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+      - _Type: 5
+        _Int: 0
+        _String: 
+        _X: 90
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 15
+        _Int: 3
+        _String: 
+        _X: 5
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
     - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Debug, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null.Log
+      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.InverseLerp
       _PersistentArguments:
+      - _Type: 5
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 5
+        _Int: 0
+        _String: 
+        _X: 90
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
       - _Type: 15
         _Int: 4
-        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        _String: 
+        _X: 5
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 0}
+      _MethodName: UnityEngine.Quaternion, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null.Lerp
+      _PersistentArguments:
+      - _Type: 9
+        _Int: 0
+        _String: 
         _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 9
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 90
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 15
+        _Int: 5
+        _String: 
+        _X: 5
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 0}
+      _MethodName: UnityEngine.Quaternion, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null.Lerp
+      _PersistentArguments:
+      - _Type: 9
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 9
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: -90
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 15
+        _Int: 6
+        _String: 
+        _X: 5
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 3709363289878493918}
+      _MethodName: set_localRotation
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 7
+        _String: 
+        _X: 9
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 867697871929058560}
+      _MethodName: set_localRotation
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 8
+        _String: 
+        _X: 9
         _Y: 0
         _Z: 0
         _W: 0
@@ -46011,11 +46121,11 @@ MonoBehaviour:
     pointCollider: {fileID: 2557623164978532525}
     maxDepth: 0.7
     aspectRatio: 1
-    stabBreakForce: 100000
+    stabBreakForce: 10000
     sharpness: 0.1
-    depthResistanceMult: 1
-    linearSpring: 1
-    linearDamp: 100
+    depthResistanceMult: 1000
+    linearSpring: 1000
+    linearDamp: 1000
     damage: 10
     stabJoints:
     - joint: {fileID: 0}
@@ -46050,11 +46160,11 @@ MonoBehaviour:
   - bladeTran: {fileID: 1787333550137825057}
     bladeCollider: {fileID: 2557623164978532525}
     bladeLength: 1
-    maxDepth: 0.1
-    bladeBreakForce: 100000
+    maxDepth: 0.05
+    bladeBreakForce: 10000
     sharpness: 0.1
-    linearSpring: 1
-    linearDamp: 1
+    linearSpring: 1000
+    linearDamp: 1000
     damage: 10
     bladeJoints:
     - joint: {fileID: 0}
@@ -46140,7 +46250,7 @@ HingeJoint:
   m_ConnectedAnchor: {x: 0.017, y: 0, z: 0.006}
   m_UseSpring: 1
   m_Spring:
-    spring: 100000
+    spring: 5000
     damper: 0
     targetPosition: 0
   m_UseMotor: 0
@@ -46150,7 +46260,7 @@ HingeJoint:
     freeSpin: 0
   m_UseLimits: 1
   m_Limits:
-    min: -60
+    min: -45
     max: 0
     bounciness: 0
     bounceMinVelocity: 0.2
@@ -203527,7 +203637,7 @@ Transform:
   m_GameObject: {fileID: 5631231952255890162}
   m_LocalRotation: {x: -0, y: -0, z: 3.264054e-14, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1797524839999666558}
@@ -235953,7 +236063,7 @@ Transform:
   m_GameObject: {fileID: 6519204096561511372}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2941935278882304876}
@@ -251352,11 +251462,11 @@ MonoBehaviour:
     pointCollider: {fileID: 590224090659903308}
     maxDepth: 0.75
     aspectRatio: 1
-    stabBreakForce: 100000
+    stabBreakForce: 10000
     sharpness: 0.1
-    depthResistanceMult: 1
-    linearSpring: 1
-    linearDamp: 100
+    depthResistanceMult: 1000
+    linearSpring: 1000
+    linearDamp: 1000
     damage: 10
     stabJoints:
     - joint: {fileID: 0}
@@ -251391,11 +251501,11 @@ MonoBehaviour:
   - bladeTran: {fileID: 3612164500682277816}
     bladeCollider: {fileID: 590224090659903308}
     bladeLength: 1
-    maxDepth: 0.1
-    bladeBreakForce: 100000
+    maxDepth: 0.05
+    bladeBreakForce: 10000
     sharpness: 0.1
-    linearSpring: 1
-    linearDamp: 1
+    linearSpring: 1000
+    linearDamp: 1000
     damage: 10
     bladeJoints:
     - joint: {fileID: 0}
@@ -251481,7 +251591,7 @@ HingeJoint:
   m_ConnectedAnchor: {x: -0.017, y: 0, z: 0.006}
   m_UseSpring: 1
   m_Spring:
-    spring: 100000
+    spring: 5000
     damper: 0
     targetPosition: 0
   m_UseMotor: 0
@@ -251492,7 +251602,7 @@ HingeJoint:
   m_UseLimits: 1
   m_Limits:
     min: 0
-    max: 60
+    max: 45
     bounciness: 0
     bounceMinVelocity: 0.2
     contactDistance: 0
