@@ -29585,6 +29585,17 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 6546018792180608394}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 1
+        _String: 
+        _X: 1
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
@@ -34811,6 +34822,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2199176386665653117}
   m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1811027953267506441
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4318303845714132754}
+  m_Layer: 0
+  m_Name: Winch
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4318303845714132754
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1811027953267506441}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8230574335389063931}
+  m_RootOrder: 11
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1814147224940179947
 GameObject:
@@ -47691,6 +47733,63 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 0}
   _Delay: 0.5
+--- !u!1 &2506784214144721870
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7542349431325422106}
+  - component: {fileID: 3402160547165243781}
+  m_Layer: 0
+  m_Name: ChainWinchSFX
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7542349431325422106
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2506784214144721870}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4984038209648001760}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3402160547165243781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2506784214144721870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b642667817294cae5b762c10461e12ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  longPlay:
+  - {fileID: 8300000, guid: 4852a7cd83f5f694aaa09aa5b98b0593, type: 3}
+  powerUp: {fileID: 0}
+  powerDown: {fileID: 0}
+  volume: 1
+  powerUpVolume: 0
+  fadeSpeed: 4
+  sourceRadius: 0.5
+  loop: 1
+  restartLoop: 0
+  playWhileInaudible: 0
+  blockTriggerExit: 0
+  spatialBlend: 1
 --- !u!1 &2539443109366282253
 GameObject:
   m_ObjectHideFlags: 0
@@ -52696,7 +52795,7 @@ GameObject:
   - component: {fileID: 5851545809466090315}
   - component: {fileID: 7243854494117921240}
   m_Layer: 0
-  m_Name: ChainLoop
+  m_Name: ChainLoopSFX
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -52730,7 +52829,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   longPlay:
-  - {fileID: 0}
+  - {fileID: 8300000, guid: 70cca3571b9b4594c9ed44d9642390c6, type: 3}
   powerUp: {fileID: 0}
   powerDown: {fileID: 0}
   volume: 1
@@ -104704,117 +104803,12 @@ MonoBehaviour:
       _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls:
-    - _Target: {fileID: 4498419206489752659}
-      _MethodName: SetActive
+    - _Target: {fileID: 8327643147797895973}
+      _MethodName: set_enabled
       _PersistentArguments:
       - _Type: 1
         _Int: 0
         _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 1967958627577629741}
-      _MethodName: SetActive
-      _PersistentArguments:
-      - _Type: 1
-        _Int: 0
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 6160320219693258666}
-      _MethodName: SetActive
-      _PersistentArguments:
-      - _Type: 1
-        _Int: 0
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 1967268906056583301}
-      _MethodName: SetActive
-      _PersistentArguments:
-      - _Type: 1
-        _Int: 1
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 1028352722990492135}
-      _MethodName: set_xMotion
-      _PersistentArguments:
-      - _Type: 4
-        _Int: 0
-        _String: UnityEngine.ConfigurableJointMotion, UnityEngine.PhysicsModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 1028352722990492135}
-      _MethodName: set_yMotion
-      _PersistentArguments:
-      - _Type: 4
-        _Int: 0
-        _String: UnityEngine.ConfigurableJointMotion, UnityEngine.PhysicsModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 1028352722990492135}
-      _MethodName: set_zMotion
-      _PersistentArguments:
-      - _Type: 4
-        _Int: 0
-        _String: UnityEngine.ConfigurableJointMotion, UnityEngine.PhysicsModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 1028352722990492135}
-      _MethodName: set_angularXMotion
-      _PersistentArguments:
-      - _Type: 4
-        _Int: 0
-        _String: UnityEngine.ConfigurableJointMotion, UnityEngine.PhysicsModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 1028352722990492135}
-      _MethodName: set_angularYMotion
-      _PersistentArguments:
-      - _Type: 4
-        _Int: 0
-        _String: UnityEngine.ConfigurableJointMotion, UnityEngine.PhysicsModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 1028352722990492135}
-      _MethodName: set_angularYMotion
-      _PersistentArguments:
-      - _Type: 4
-        _Int: 0
-        _String: UnityEngine.ConfigurableJointMotion, UnityEngine.PhysicsModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         _X: 0
         _Y: 0
         _Z: 0
@@ -231027,6 +231021,8 @@ Transform:
   - {fileID: 3223092942844597154}
   - {fileID: 4984038209648001760}
   - {fileID: 3539000957968400800}
+  - {fileID: 4318303845714132754}
+  - {fileID: 4318735345380464909}
   m_Father: {fileID: 3661400417740544143}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: -90}
@@ -237382,7 +237378,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3539000957968400800
 Transform:
   m_ObjectHideFlags: 0
@@ -274806,6 +274802,8 @@ Transform:
   m_Children:
   - {fileID: 7491040436462050180}
   - {fileID: 5851545809466090315}
+  - {fileID: 7542349431325422106}
+  - {fileID: 1118130692414848829}
   m_Father: {fileID: 8230574335389063931}
   m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -281244,6 +281242,168 @@ Transform:
   m_Father: {fileID: 4452508078932380071}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7948115508428075481
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4318735345380464909}
+  - component: {fileID: 8238028539478475342}
+  m_Layer: 0
+  m_Name: Reconnect
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4318735345380464909
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7948115508428075481}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8230574335389063931}
+  m_RootOrder: 12
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8238028539478475342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7948115508428075481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 4498419206489752659}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 1967958627577629741}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 6160320219693258666}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 1967268906056583301}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 1028352722990492135}
+      _MethodName: set_xMotion
+      _PersistentArguments:
+      - _Type: 4
+        _Int: 0
+        _String: UnityEngine.ConfigurableJointMotion, UnityEngine.PhysicsModule,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 1028352722990492135}
+      _MethodName: set_yMotion
+      _PersistentArguments:
+      - _Type: 4
+        _Int: 0
+        _String: UnityEngine.ConfigurableJointMotion, UnityEngine.PhysicsModule,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 1028352722990492135}
+      _MethodName: set_zMotion
+      _PersistentArguments:
+      - _Type: 4
+        _Int: 0
+        _String: UnityEngine.ConfigurableJointMotion, UnityEngine.PhysicsModule,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 1028352722990492135}
+      _MethodName: set_angularXMotion
+      _PersistentArguments:
+      - _Type: 4
+        _Int: 0
+        _String: UnityEngine.ConfigurableJointMotion, UnityEngine.PhysicsModule,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 1028352722990492135}
+      _MethodName: set_angularYMotion
+      _PersistentArguments:
+      - _Type: 4
+        _Int: 0
+        _String: UnityEngine.ConfigurableJointMotion, UnityEngine.PhysicsModule,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 1028352722990492135}
+      _MethodName: set_angularYMotion
+      _PersistentArguments:
+      - _Type: 4
+        _Int: 0
+        _String: UnityEngine.ConfigurableJointMotion, UnityEngine.PhysicsModule,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &7959624770354135015
 GameObject:
   m_ObjectHideFlags: 0
@@ -292572,6 +292732,59 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!1 &8319994972741649220
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1118130692414848829}
+  - component: {fileID: 7947612862126945462}
+  m_Layer: 0
+  m_Name: ChainWinchStart
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1118130692414848829
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8319994972741649220}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4984038209648001760}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7947612862126945462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8319994972741649220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3bf44ab72d5974d2785ad248265180a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioPlacementOverride: {fileID: 8319994972741649220}
+  mixerGroup: {fileID: 0}
+  audioMixerGroup: 0
+  simpleClip:
+  - {fileID: 8300000, guid: b7202d6bef1a6c24b8179ff933843c98, type: 3}
+  spatialBlend: 1
+  sourceRadius: 0.5
+  volume: 1
+  playBehavior: 2
 --- !u!1 &8326763446450322065
 GameObject:
   m_ObjectHideFlags: 0
