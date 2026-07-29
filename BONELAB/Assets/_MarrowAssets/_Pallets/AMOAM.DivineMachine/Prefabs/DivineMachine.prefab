@@ -367,14 +367,14 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 50508491773860458}
-  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0.00000028971826, y: 0.997682, z: 0.06805017, w: 0.00000011082079}
+  m_LocalPosition: {x: 0, y: 0, z: -0.024}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1490219411114031471}
   - {fileID: 5656320698158730645}
-  m_Father: {fileID: 9067361849185436675}
+  m_Father: {fileID: 2621049171445326747}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &5417376194390060524
@@ -395,7 +395,7 @@ MonoBehaviour:
   renderers: []
   trail: {fileID: 0}
   MotionBlurMesh: 0
-  RaycastDistance: 0.2
+  RaycastDistance: 0.3
   Masks:
     serializedVersion: 2
     m_Bits: 33857
@@ -40364,142 +40364,75 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _UpdateEvent:
     _PersistentCalls:
-    - _Target: {fileID: 2978363106310539731}
-      _MethodName: get_angle
+    - _Target: {fileID: 6416576103373967497}
+      _MethodName: get_forward
+      _PersistentArguments: []
+    - _Target: {fileID: 2941935278882304876}
+      _MethodName: get_forward
+      _PersistentArguments: []
+    - _Target: {fileID: 1797524839999666558}
+      _MethodName: get_forward
       _PersistentArguments: []
     - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null.InverseLerp
+      _MethodName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null.Angle
       _PersistentArguments:
-      - _Type: 5
-        _Int: 0
-        _String: 
-        _X: -60
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 5
-        _Int: 0
-        _String: 
-        _X: 60
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
       - _Type: 15
         _Int: 0
         _String: 
-        _X: 5
+        _X: 7
         _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Quaternion, UnityEngine.CoreModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.Lerp
-      _PersistentArguments:
-      - _Type: 9
-        _Int: 0
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 9
-        _Int: 0
-        _String: 
-        _X: 0
-        _Y: 60
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
       - _Type: 15
         _Int: 1
         _String: 
-        _X: 5
+        _X: 7
         _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 3709363289878493918}
-      _MethodName: set_localRotation
+    - _Target: {fileID: 0}
+      _MethodName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null.Angle
       _PersistentArguments:
+      - _Type: 15
+        _Int: 0
+        _String: 
+        _X: 7
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
       - _Type: 15
         _Int: 2
         _String: 
-        _X: 9
+        _X: 7
         _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 5257291568608487976}
-      _MethodName: get_angle
-      _PersistentArguments: []
     - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null.InverseLerp
+      _MethodName: UnityEngine.Debug, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.Log
       _PersistentArguments:
-      - _Type: 5
-        _Int: 0
-        _String: 
-        _X: 60
+      - _Type: 15
+        _Int: 3
+        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        _X: 0
         _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-      - _Type: 5
-        _Int: 0
-        _String: 
-        _X: -60
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
+    - _Target: {fileID: 0}
+      _MethodName: UnityEngine.Debug, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.Log
+      _PersistentArguments:
       - _Type: 15
         _Int: 4
-        _String: 
-        _X: 5
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Quaternion, UnityEngine.CoreModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.Lerp
-      _PersistentArguments:
-      - _Type: 9
-        _Int: 0
-        _String: 
+        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
         _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 9
-        _Int: 0
-        _String: 
-        _X: 0
-        _Y: -60
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 15
-        _Int: 5
-        _String: 
-        _X: 5
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 867697871929058560}
-      _MethodName: set_localRotation
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 6
-        _String: 
-        _X: 9
         _Y: 0
         _Z: 0
         _W: 0
@@ -110575,7 +110508,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 776429461106447341}
-  - {fileID: 7640533966760869694}
   m_Father: {fileID: 5969918893685160409}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 180}
@@ -129993,15 +129925,15 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3980179894997216776}
-  m_LocalRotation: {x: 0.7071068, y: 0.0000000842937, z: 0.0000000842937, w: 0.7071068}
+  m_LocalRotation: {x: -0, y: 0.00000011920929, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 919915836565616780}
   - {fileID: 8259028382431746050}
-  m_Father: {fileID: 3344411767178848583}
-  m_RootOrder: 1
+  m_Father: {fileID: 776429461106447341}
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4024735097740951497
 GameObject:
@@ -130860,6 +130792,7 @@ Transform:
   - {fileID: 3040657847482451269}
   - {fileID: 6197686490681305509}
   - {fileID: 8529648689802572533}
+  - {fileID: 7640533966760869694}
   m_Father: {fileID: 3344411767178848583}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
@@ -151794,6 +151727,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7000387023119959128}
+  - {fileID: 9197950683986584421}
   m_Father: {fileID: 7984472940254367896}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -224466,7 +224400,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9067361849185436675}
-  m_RootOrder: 2
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4006392842274485406
 MonoBehaviour:
@@ -261718,7 +261652,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6942982043669413447}
-  - {fileID: 9197950683986584421}
   - {fileID: 3894471876237245590}
   m_Father: {fileID: 3661400416502097648}
   m_RootOrder: 1
@@ -347644,7 +347577,7 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 5180799884619482469}
+    - _Target: {fileID: 8303961170771808892}
       _MethodName: SetActive
       _PersistentArguments:
       - _Type: 1
