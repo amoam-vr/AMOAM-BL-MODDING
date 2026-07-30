@@ -35666,7 +35666,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8246075826951390979
 Transform:
   m_ObjectHideFlags: 0
@@ -132239,6 +132239,18 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 1059502337697611600}
+      _MethodName: set_connectedBody
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: UnityEngine.Rigidbody, UnityEngine.PhysicsModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   _DestroyEvent:
     _PersistentCalls: []
 --- !u!1 &4085317943680521921
@@ -200239,48 +200251,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _TriggerEnterEvent:
     _PersistentCalls:
-    - _Target: {fileID: 0}
-      _MethodName: Find
-      _PersistentArguments:
-      - _Type: 2
-        _Int: 0
-        _String: ../PhysicsRig/ElbowRt/BodyLogSlot/BodyLog/BodyLog/BodyLog
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: SetParent
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 0
-        _String: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 1
-        _Int: 0
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: System.Type, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089.GetType
-      _PersistentArguments:
-      - _Type: 2
-        _Int: 0
-        _String: UnityEngine.Collider, UnityEngine
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
     - _Target: {fileID: 3886908576778558448}
       _MethodName: set_interactorSource
       _PersistentArguments:
@@ -200310,7 +200280,7 @@ MonoBehaviour:
         Culture=neutral, PublicKeyToken=b77a5c561934e089.Replace
       _PersistentArguments:
       - _Type: 15
-        _Int: 4
+        _Int: 1
         _String: 
         _X: 2
         _Y: 0
@@ -200338,7 +200308,7 @@ MonoBehaviour:
         Culture=neutral, PublicKeyToken=b77a5c561934e089.Replace
       _PersistentArguments:
       - _Type: 15
-        _Int: 5
+        _Int: 2
         _String: 
         _X: 2
         _Y: 0
@@ -200381,7 +200351,7 @@ MonoBehaviour:
         Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed.ToString
       _PersistentArguments:
       - _Type: 15
-        _Int: 8
+        _Int: 5
         _String: 
         _X: 3
         _Y: 0
@@ -200393,15 +200363,7 @@ MonoBehaviour:
         Culture=neutral, PublicKeyToken=b77a5c561934e089.Replace
       _PersistentArguments:
       - _Type: 15
-        _Int: 7
-        _String: 
-        _X: 2
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 15
-        _Int: 9
+        _Int: 4
         _String: 
         _X: 2
         _Y: 0
@@ -200416,12 +200378,20 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+      - _Type: 15
+        _Int: 3
+        _String: 
+        _X: 2
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
     - _Target: {fileID: 0}
       _MethodName: UnityEngine.JsonUtility, UnityEngine.JSONSerializeModule, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null.FromJsonOverwrite
       _PersistentArguments:
       - _Type: 15
-        _Int: 10
+        _Int: 7
         _String: 
         _X: 2
         _Y: 0
@@ -200474,6 +200444,18 @@ MonoBehaviour:
     - _Target: {fileID: 1911209654524794662}
       _MethodName: get_attachedRigidbody
       _PersistentArguments: []
+    - _Target: {fileID: 1059502337697611600}
+      _MethodName: set_connectedBody
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 0
+        _String: UnityEngine.Rigidbody, UnityEngine.PhysicsModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &5469786602070056648
 GameObject:
   m_ObjectHideFlags: 0
@@ -270145,6 +270127,18 @@ MonoBehaviour:
       - _Type: 1
         _Int: 0
         _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 1059502337697611600}
+      _MethodName: set_connectedBody
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: UnityEngine.Rigidbody, UnityEngine.PhysicsModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
         _X: 0
         _Y: 0
         _Z: 0
