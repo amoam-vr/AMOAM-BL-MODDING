@@ -48215,7 +48215,7 @@ GameObject:
   - component: {fileID: 5682981320102359949}
   - component: {fileID: 2405842720296546533}
   m_Layer: 0
-  m_Name: HeadVelocity
+  m_Name: HandVelocity
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -48250,14 +48250,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _Event:
     _PersistentCalls:
-    - _Target: {fileID: 2199176386665653117}
-      _MethodName: get_forward
+    - _Target: {fileID: 73482239642933292}
+      _MethodName: get_up
       _PersistentArguments: []
+    - _Target: {fileID: 0}
+      _MethodName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null.Scale
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 0
+        _String: 
+        _X: 7
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 7
+        _Int: 0
+        _String: 
+        _X: -1
+        _Y: -1
+        _Z: -1
+        _W: 0
+        _Object: {fileID: 0}
     - _Target: {fileID: 6416576103373967497}
       _MethodName: set_forward
       _PersistentArguments:
       - _Type: 15
-        _Int: 0
+        _Int: 1
         _String: 
         _X: 7
         _Y: 0
@@ -48274,7 +48294,7 @@ MonoBehaviour:
       _MethodName: set_position
       _PersistentArguments:
       - _Type: 15
-        _Int: 2
+        _Int: 3
         _String: 
         _X: 7
         _Y: 0
@@ -48285,7 +48305,7 @@ MonoBehaviour:
       _MethodName: set_rotation
       _PersistentArguments:
       - _Type: 15
-        _Int: 3
+        _Int: 4
         _String: 
         _X: 9
         _Y: 0
@@ -48302,7 +48322,7 @@ MonoBehaviour:
       _MethodName: set_position
       _PersistentArguments:
       - _Type: 15
-        _Int: 6
+        _Int: 7
         _String: 
         _X: 7
         _Y: 0
@@ -48313,7 +48333,7 @@ MonoBehaviour:
       _MethodName: set_rotation
       _PersistentArguments:
       - _Type: 15
-        _Int: 7
+        _Int: 8
         _String: 
         _X: 9
         _Y: 0
@@ -48335,16 +48355,16 @@ MonoBehaviour:
       - _Type: 7
         _Int: 0
         _String: 
-        _X: -40
-        _Y: -40
-        _Z: -10
+        _X: 40
+        _Y: 40
+        _Z: 40
         _W: 0
         _Object: {fileID: 0}
     - _Target: {fileID: 2115781775659970740}
       _MethodName: set_velocity
       _PersistentArguments:
       - _Type: 15
-        _Int: 10
+        _Int: 11
         _String: 
         _X: 7
         _Y: 0
@@ -48355,7 +48375,7 @@ MonoBehaviour:
       _MethodName: set_velocity
       _PersistentArguments:
       - _Type: 15
-        _Int: 10
+        _Int: 11
         _String: 
         _X: 7
         _Y: 0
@@ -48366,7 +48386,7 @@ MonoBehaviour:
       _MethodName: set_velocity
       _PersistentArguments:
       - _Type: 15
-        _Int: 10
+        _Int: 11
         _String: 
         _X: 7
         _Y: 0
@@ -105586,17 +105606,6 @@ MonoBehaviour:
         _Object: {fileID: 0}
     - _Target: {fileID: 6546018792180608394}
       _MethodName: SetActive
-      _PersistentArguments:
-      - _Type: 1
-        _Int: 1
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 8590165083801290131}
-      _MethodName: set_enabled
       _PersistentArguments:
       - _Type: 1
         _Int: 1
@@ -200512,6 +200521,17 @@ MonoBehaviour:
     - _Target: {fileID: 4178973046184177893}
       _MethodName: Invoke
       _PersistentArguments: []
+    - _Target: {fileID: 5469697357080926256}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   _TriggerStayEvent:
     _PersistentCalls: []
   _TriggerExitEvent:
