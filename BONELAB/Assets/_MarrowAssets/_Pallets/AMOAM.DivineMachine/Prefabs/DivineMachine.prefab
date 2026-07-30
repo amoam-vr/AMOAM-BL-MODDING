@@ -29499,7 +29499,7 @@ MonoBehaviour:
   simpleClip:
   - {fileID: 8300000, guid: 7c5b8c996795de840a36d2c1208903fe, type: 3}
   spatialBlend: 1
-  sourceRadius: 0.5
+  sourceRadius: 2
   volume: 1
   playBehavior: 2
 --- !u!1 &1673312899274622544
@@ -35000,59 +35000,11 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 6416576103373967497}
-      _MethodName: get_position
-      _PersistentArguments: []
-    - _Target: {fileID: 4318303845714132754}
-      _MethodName: get_position
-      _PersistentArguments: []
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.Distance
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 5
-        _String: 
-        _X: 7
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 15
-        _Int: 6
-        _String: 
-        _X: 7
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 8929134625891659630}
-      _MethodName: SetFloat
-      _PersistentArguments:
-      - _Type: 2
-        _Int: 0
-        _String: JointLimit
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 15
-        _Int: 7
-        _String: 
-        _X: 5
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 7899876601931363871}
-      _MethodName: Invoke
-      _PersistentArguments: []
     - _Target: {fileID: 1028352722990492135}
       _MethodName: set_angularXMotion
       _PersistentArguments:
       - _Type: 4
-        _Int: 0
+        _Int: 1
         _String: UnityEngine.ConfigurableJointMotion, UnityEngine.PhysicsModule,
           Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         _X: 0
@@ -35064,7 +35016,7 @@ MonoBehaviour:
       _MethodName: set_angularYMotion
       _PersistentArguments:
       - _Type: 4
-        _Int: 0
+        _Int: 1
         _String: UnityEngine.ConfigurableJointMotion, UnityEngine.PhysicsModule,
           Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         _X: 0
@@ -35076,7 +35028,7 @@ MonoBehaviour:
       _MethodName: set_angularZMotion
       _PersistentArguments:
       - _Type: 4
-        _Int: 0
+        _Int: 1
         _String: UnityEngine.ConfigurableJointMotion, UnityEngine.PhysicsModule,
           Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         _X: 0
@@ -35084,6 +35036,9 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 7899876601931363871}
+      _MethodName: Invoke
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls:
     - _Target: {fileID: 4498419206489752659}
@@ -35246,6 +35201,17 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 4155938718173711905}
+      _MethodName: SIMPLEPLAY
+      _PersistentArguments:
+      - _Type: 3
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   _DestroyEvent:
     _PersistentCalls: []
 --- !u!114 &1319481859486642841
@@ -35283,13 +35249,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _Event:
     _PersistentCalls:
-    - _Target: {fileID: 8929134625891659630}
-      _MethodName: GetFloat
+    - _Target: {fileID: 4318303845714132754}
+      _MethodName: get_position
+      _PersistentArguments: []
+    - _Target: {fileID: 6416576103373967497}
+      _MethodName: get_position
+      _PersistentArguments: []
+    - _Target: {fileID: 0}
+      _MethodName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null.Distance
       _PersistentArguments:
-      - _Type: 2
+      - _Type: 15
         _Int: 0
-        _String: JointLimit
-        _X: 0
+        _String: 
+        _X: 7
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 15
+        _Int: 1
+        _String: 
+        _X: 7
         _Y: 0
         _Z: 0
         _W: 0
@@ -35321,7 +35302,7 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 0}
       - _Type: 15
-        _Int: 1
+        _Int: 3
         _String: 
         _X: 5
         _Y: 0
@@ -35353,7 +35334,7 @@ MonoBehaviour:
         Culture=neutral, PublicKeyToken=null.Scale
       _PersistentArguments:
       - _Type: 15
-        _Int: 4
+        _Int: 6
         _String: 
         _X: 7
         _Y: 0
@@ -35364,7 +35345,7 @@ MonoBehaviour:
         _Int: 0
         _String: 
         _X: 0
-        _Y: 10
+        _Y: 400
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
@@ -35373,7 +35354,7 @@ MonoBehaviour:
         Culture=neutral, PublicKeyToken=null.Magnitude
       _PersistentArguments:
       - _Type: 15
-        _Int: 5
+        _Int: 7
         _String: 
         _X: 7
         _Y: 0
@@ -35385,7 +35366,7 @@ MonoBehaviour:
         PublicKeyToken=null.MoveTowards
       _PersistentArguments:
       - _Type: 15
-        _Int: 0
+        _Int: 2
         _String: 
         _X: 5
         _Y: 0
@@ -35401,7 +35382,7 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 0}
       - _Type: 15
-        _Int: 6
+        _Int: 8
         _String: 
         _X: 5
         _Y: 0
@@ -35420,9 +35401,29 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 0}
       - _Type: 15
-        _Int: 7
+        _Int: 9
         _String: 
         _X: 5
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 0}
+      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.Max
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 2
+        _String: 
+        _X: 5
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 5
+        _Int: 0
+        _String: 
+        _X: 0.5
         _Y: 0
         _Z: 0
         _W: 0
@@ -35431,7 +35432,7 @@ MonoBehaviour:
       _MethodName: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089.Equals
       _PersistentArguments:
       - _Type: 15
-        _Int: 0
+        _Int: 11
         _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
         _X: 0
         _Y: 0
@@ -35441,7 +35442,7 @@ MonoBehaviour:
       - _Type: 5
         _Int: 0
         _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-        _X: 0
+        _X: 0.5
         _Y: 0
         _Z: 0
         _W: 0
@@ -35450,7 +35451,7 @@ MonoBehaviour:
       _MethodName: SetActive
       _PersistentArguments:
       - _Type: 15
-        _Int: 9
+        _Int: 12
         _String: 
         _X: 1
         _Y: 0
@@ -48366,7 +48367,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4984038209648001760}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3402160547165243781
 MonoBehaviour:
@@ -48384,10 +48385,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 4852a7cd83f5f694aaa09aa5b98b0593, type: 3}
   powerUp: {fileID: 0}
   powerDown: {fileID: 0}
-  volume: 1
+  volume: 0.5
   powerUpVolume: 0
   fadeSpeed: 4
-  sourceRadius: 0.5
+  sourceRadius: 2
   loop: 1
   restartLoop: 0
   playWhileInaudible: 0
@@ -53417,7 +53418,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4984038209648001760}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7243854494117921240
 MonoBehaviour:
@@ -53438,7 +53439,7 @@ MonoBehaviour:
   volume: 1
   powerUpVolume: 0
   fadeSpeed: 4
-  sourceRadius: 0.5
+  sourceRadius: 2
   loop: 1
   restartLoop: 0
   playWhileInaudible: 0
@@ -100034,7 +100035,6 @@ GameObject:
   - component: {fileID: 7021397895101430209}
   - component: {fileID: 2414651943518197676}
   - component: {fileID: 6639147303708601144}
-  - component: {fileID: 7924375714900936832}
   m_Layer: 0
   m_Name: Joint
   m_TagString: Untagged
@@ -100099,14 +100099,14 @@ ConfigurableJoint:
   m_AngularYMotion: 0
   m_AngularZMotion: 0
   m_LinearLimitSpring:
-    spring: 5000
+    spring: 0
     damper: 0
   m_LinearLimit:
     limit: 0
     bounciness: 0
     contactDistance: 0
   m_AngularXLimitSpring:
-    spring: 0
+    spring: 300
     damper: 0
   m_LowAngularXLimit:
     limit: 0
@@ -100117,7 +100117,7 @@ ConfigurableJoint:
     bounciness: 0
     contactDistance: 0
   m_AngularYZLimitSpring:
-    spring: 0
+    spring: 300
     damper: 0
   m_AngularYLimit:
     limit: 0
@@ -100266,20 +100266,6 @@ MonoBehaviour:
   resetOnEnable: 0
   localColliders: []
   collidersToIgnore: []
---- !u!114 &7924375714900936832
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3354558920348099738}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: defc9e963914adff312264c1d3fdc4aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  primaryAxis: {x: 0, y: 0, z: -1}
-  secondaryAxis: {x: 1, y: 0, z: 0}
 --- !u!1 &3356763848306020839
 GameObject:
   m_ObjectHideFlags: 0
@@ -269505,9 +269491,28 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 1811027953267506441}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
     - _Target: {fileID: 0}
-      _MethodName: Invoke
-      _PersistentArguments: []
+      _MethodName: set_enabled
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   _DestroyEvent:
     _PersistentCalls: []
 --- !u!114 &2016061935128368037
@@ -275525,6 +275530,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7491040436462050180}
+  - {fileID: 7016684827973000138}
   - {fileID: 5851545809466090315}
   - {fileID: 7542349431325422106}
   - {fileID: 1118130692414848829}
@@ -293324,7 +293330,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4984038209648001760}
-  m_RootOrder: 3
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7947612862126945462
 MonoBehaviour:
@@ -293344,7 +293350,7 @@ MonoBehaviour:
   simpleClip:
   - {fileID: 8300000, guid: b7202d6bef1a6c24b8179ff933843c98, type: 3}
   spatialBlend: 1
-  sourceRadius: 0.5
+  sourceRadius: 2
   volume: 1
   playBehavior: 2
 --- !u!1 &8326763446450322065
@@ -293430,6 +293436,59 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &8328101697654441118
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7016684827973000138}
+  - component: {fileID: 4155938718173711905}
+  m_Layer: 0
+  m_Name: ReconnectSFX
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7016684827973000138
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8328101697654441118}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4984038209648001760}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4155938718173711905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8328101697654441118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3bf44ab72d5974d2785ad248265180a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioPlacementOverride: {fileID: 8328101697654441118}
+  mixerGroup: {fileID: 0}
+  audioMixerGroup: 0
+  simpleClip:
+  - {fileID: 8300000, guid: 8f8d839c08b7e60459f48d41372374e0, type: 3}
+  spatialBlend: 1
+  sourceRadius: 2
+  volume: 1
+  playBehavior: 2
 --- !u!1 &8331832184869795850
 GameObject:
   m_ObjectHideFlags: 0
