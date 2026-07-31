@@ -6594,6 +6594,37 @@ MonoBehaviour:
         _Object: {fileID: 0}
   _DestroyEvent:
     _PersistentCalls: []
+--- !u!1 &389032942960057261
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4848582275430280023}
+  m_Layer: 10
+  m_Name: ULTJSON
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4848582275430280023
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389032942960057261}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3754765835890576901}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &392825403318346151
 GameObject:
   m_ObjectHideFlags: 0
@@ -35212,6 +35243,23 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 323604748212553838}
+      _MethodName: Invoke
+      _PersistentArguments: []
+    - _Target: {fileID: 7382492981406533660}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 3493621400692388311}
+      _MethodName: Invoke
+      _PersistentArguments: []
   _DestroyEvent:
     _PersistentCalls: []
 --- !u!114 &1319481859486642841
@@ -35854,7 +35902,7 @@ MonoBehaviour:
         _Y: 0
         _Z: 0
         _W: 0
-        _Object: {fileID: 1911209654524794662}
+        _Object: {fileID: 5947563432372471435}
       - _Type: 13
         _Int: 0
         _String: UnityEngine.Collider, UnityEngine.PhysicsModule, Version=0.0.0.0,
@@ -35884,7 +35932,7 @@ MonoBehaviour:
         _Y: 0
         _Z: 0
         _W: 0
-        _Object: {fileID: 1911209654524794662}
+        _Object: {fileID: 5947563432372471435}
       - _Type: 13
         _Int: 0
         _String: UnityEngine.Collider, UnityEngine.PhysicsModule, Version=0.0.0.0,
@@ -35914,7 +35962,7 @@ MonoBehaviour:
         _Y: 0
         _Z: 0
         _W: 0
-        _Object: {fileID: 1911209654524794662}
+        _Object: {fileID: 5947563432372471435}
       - _Type: 13
         _Int: 0
         _String: UnityEngine.Collider, UnityEngine.PhysicsModule, Version=0.0.0.0,
@@ -58412,6 +58460,136 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!1 &2664985677687174098
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1565599726870251073}
+  - component: {fileID: 323604748212553838}
+  m_Layer: 0
+  m_Name: SafetyReposition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1565599726870251073
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2664985677687174098}
+  m_LocalRotation: {x: -0, y: -0.00000011920926, z: 0.00000017881389, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8230574335389063931}
+  m_RootOrder: 12
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &323604748212553838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2664985677687174098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 3573168281971853791}
+      _MethodName: get_position
+      _PersistentArguments: []
+    - _Target: {fileID: 3573168281971853791}
+      _MethodName: get_rotation
+      _PersistentArguments: []
+    - _Target: {fileID: 6416576103373967497}
+      _MethodName: set_position
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 0
+        _String: 
+        _X: 7
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 6416576103373967497}
+      _MethodName: set_rotation
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 1
+        _String: 
+        _X: 9
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 3709363289878493918}
+      _MethodName: get_position
+      _PersistentArguments: []
+    - _Target: {fileID: 3709363289878493918}
+      _MethodName: get_rotation
+      _PersistentArguments: []
+    - _Target: {fileID: 2941935278882304876}
+      _MethodName: set_position
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 4
+        _String: 
+        _X: 7
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 2941935278882304876}
+      _MethodName: set_rotation
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 5
+        _String: 
+        _X: 9
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 867697871929058560}
+      _MethodName: get_position
+      _PersistentArguments: []
+    - _Target: {fileID: 867697871929058560}
+      _MethodName: get_rotation
+      _PersistentArguments: []
+    - _Target: {fileID: 1797524839999666558}
+      _MethodName: set_position
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 8
+        _String: 
+        _X: 7
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 1797524839999666558}
+      _MethodName: set_rotation
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 9
+        _String: 
+        _X: 9
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &2671277924359127346
 GameObject:
   m_ObjectHideFlags: 0
@@ -100214,7 +100392,6 @@ Transform:
   - {fileID: 1765463256347101945}
   - {fileID: 7814978933198535578}
   - {fileID: 3163521883559381977}
-  - {fileID: 3754765835890576901}
   m_Father: {fileID: 8246075826951390979}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -105605,6 +105782,17 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 0}
     - _Target: {fileID: 6546018792180608394}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 7382492981406533660}
       _MethodName: SetActive
       _PersistentArguments:
       - _Type: 1
@@ -200310,10 +200498,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3754765835890576901}
-  - component: {fileID: 1911209654524794662}
   - component: {fileID: 4734116138251172809}
   - component: {fileID: 3886908576778558448}
   - component: {fileID: 4178973046184177893}
+  - component: {fileID: 5947563432372471435}
   m_Layer: 10
   m_Name: GetContactRB
   m_TagString: Untagged
@@ -200329,26 +200517,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5469697357080926256}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.7}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0.01, y: 0, z: -0.51}
+  m_LocalScale: {x: 8, y: 8, z: 5}
   m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6416576103373967497}
-  m_RootOrder: 5
+  m_Children:
+  - {fileID: 4848582275430280023}
+  m_Father: {fileID: 5330414712233111900}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1911209654524794662
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5469697357080926256}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 0.1, y: 0.1, z: 1.2}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &4734116138251172809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -200443,19 +200619,10 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.JsonUtility, UnityEngine.JSONSerializeModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.ToJson
-      _PersistentArguments:
-      - _Type: 13
-        _Int: 0
-        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 4178973046184177893}
-    - _Target: {fileID: 1911209654524794662}
+    - _Target: {fileID: 389032942960057261}
+      _MethodName: get_name
+      _PersistentArguments: []
+    - _Target: {fileID: 5947563432372471435}
       _MethodName: GetInstanceID
       _PersistentArguments: []
     - _Target: {fileID: 0}
@@ -200564,7 +200731,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _Event:
     _PersistentCalls:
-    - _Target: {fileID: 1911209654524794662}
+    - _Target: {fileID: 5947563432372471435}
       _MethodName: get_attachedRigidbody
       _PersistentArguments: []
     - _Target: {fileID: 1059502337697611600}
@@ -200579,6 +200746,20 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+--- !u!64 &5947563432372471435
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5469697357080926256}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -4308258756536838544, guid: bf3e2eb45e3444a498ea7fb5512fbeaa, type: 3}
 --- !u!1 &5469786602070056648
 GameObject:
   m_ObjectHideFlags: 0
@@ -232385,6 +232566,7 @@ Transform:
   - {fileID: 4984038209648001760}
   - {fileID: 3539000957968400800}
   - {fileID: 4318303845714132754}
+  - {fileID: 1565599726870251073}
   m_Father: {fileID: 3661400417740544143}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: -90}
@@ -232575,6 +232757,29 @@ MonoBehaviour:
     - _Target: {fileID: 2071863715090957719}
       _MethodName: Invoke
       _PersistentArguments: []
+    - _Target: {fileID: 0}
+      _MethodName: UnityEngine.JsonUtility, UnityEngine.JSONSerializeModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null.ToJson
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 4178973046184177893}
+    - _Target: {fileID: 389032942960057261}
+      _MethodName: set_name
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 15
+        _String: 
+        _X: 2
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
@@ -232697,6 +232902,9 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 3493621400692388311}
+      _MethodName: Invoke
+      _PersistentArguments: []
 --- !u!1 &6429469554819062000
 GameObject:
   m_ObjectHideFlags: 0
@@ -254106,6 +254314,7 @@ Transform:
   - {fileID: 8428057772229946592}
   - {fileID: 5691443039593546163}
   - {fileID: 3612164500682277816}
+  - {fileID: 5330414712233111900}
   m_Father: {fileID: 8246075826951390979}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -270077,6 +270286,9 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 3493621400692388311}
+      _MethodName: Invoke
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls:
     - _Target: {fileID: 2115781775659970740}
@@ -270258,6 +270470,9 @@ MonoBehaviour:
     - _Target: {fileID: 3493621400692388311}
       _MethodName: Invoke
       _PersistentArguments: []
+    - _Target: {fileID: 323604748212553838}
+      _MethodName: Invoke
+      _PersistentArguments: []
   _DestroyEvent:
     _PersistentCalls: []
 --- !u!114 &2016061935128368037
@@ -270286,6 +270501,38 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 0}
   _Delay: 0.4
+--- !u!1 &7382492981406533660
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5330414712233111900}
+  m_Layer: 0
+  m_Name: IsLaunched
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &5330414712233111900
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7382492981406533660}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3754765835890576901}
+  m_Father: {fileID: 2941935278882304876}
+  m_RootOrder: 5
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7382502016711344409
 GameObject:
   m_ObjectHideFlags: 0
@@ -282856,29 +283103,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _Event:
-    _PersistentCalls:
-    - _Target: {fileID: 1673312899274622544}
-      _MethodName: SetActive
-      _PersistentArguments:
-      - _Type: 1
-        _Int: 1
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 1673312899274622544}
-      _MethodName: SetActive
-      _PersistentArguments:
-      - _Type: 1
-        _Int: 0
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
+    _PersistentCalls: []
 --- !u!1 &8023345163257005933
 GameObject:
   m_ObjectHideFlags: 0
@@ -329919,6 +330144,28 @@ MonoBehaviour:
     - _Target: {fileID: 3493243022329015237}
       _MethodName: Invoke
       _PersistentArguments: []
+    - _Target: {fileID: 1673312899274622544}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 1673312899274622544}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   _DisableEvent:
     _PersistentCalls:
     - _Target: {fileID: 8100773141662525628}
