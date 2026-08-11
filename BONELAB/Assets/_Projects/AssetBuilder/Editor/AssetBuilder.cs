@@ -1,12 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using UnityEditor;
 using UnityEngine;
 
 class AssetBundleElement
 {
     public string name = "BundleName";
-    public List<string> paths = new();
+    public string path = "Assets/";
+    public List<string> assetPaths = new();
 }
 
 public class AssetBuilder : EditorWindow
@@ -30,32 +32,11 @@ public class AssetBuilder : EditorWindow
                 buildAssets.Add(new()
                 {
                     assetBundleName = bundle.name,
-                    assetNames = bundle.paths.ToArray()
+                    assetNames = bundle.assetPaths.ToArray()
                 });
             }
 
-            BuildPipeline.BuildAssetBundles("BuiltAssets", buildAssets.ToArray(), BuildAssetBundleOptions.None, BuildTarget.StandaloneWindows64);
-        }
-
-        for (int a = 0; a < bundles.Count; a++)
-        {
-            bundles[a].name = GUILayout.TextField(bundles[a].name);
-
-            for (int b = 0; b < bundles[a].paths.Count; b++)
-            {
-                GUILayout.BeginHorizontal();
-
-                GUILayout.Space(30);
-
-                bundles[a].paths[b] = GUILayout.TextField(bundles[a].paths[b]);
-
-                GUILayout.EndHorizontal();
-            }
-
-            if (GUILayout.Button("Add Path"))
-            {
-                bundles[a].paths.Add("Assets/");
-            }
+            BuildPipeline.BuildAssetBundles("BuiltAssets", buildAssets.ToArray(), BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.StandaloneWindows64);
         }
 
         GUILayout.Space(20);
@@ -64,9 +45,48 @@ public class AssetBuilder : EditorWindow
         {
             AssetBundleElement newElement = new();
 
-            newElement.paths.Add("Assets/");
-
             bundles.Add(newElement);
+        }
+
+        foreach (AssetBundleElement bundle in bundles)
+        {
+            GUILayout.Label("Bundle Name");
+
+            bundle.name = GUILayout.TextField(bundle.name);
+
+            GUILayout.Space(20);
+
+            GUILayout.Label("Folder Path");
+
+            bundle.path = GUILayout.TextField(bundle.path);
+            
+            if (GUILayout.Button("Prepare Folder"))
+            {
+                bundle.assetPaths.Clear();
+
+                SearchDirectory(bundle.path, bundle);
+            }
+
+
+            foreach (string assetPath in bundle.assetPaths)
+            {
+                GUILayout.Label(assetPath);
+            }
+
+            GUILayout.Space(20);
+        }
+    }
+
+    private void SearchDirectory(string path, AssetBundleElement targetBundle)
+    {
+        foreach (string file in Directory.GetFiles(path))
+        {
+            if (!file.EndsWith(".meta")) targetBundle.assetPaths.Add(file);
+        }
+
+        foreach (string dir in Directory.GetDirectories(path))
+        {
+            SearchDirectory(dir, targetBundle);
         }
     }
 }
