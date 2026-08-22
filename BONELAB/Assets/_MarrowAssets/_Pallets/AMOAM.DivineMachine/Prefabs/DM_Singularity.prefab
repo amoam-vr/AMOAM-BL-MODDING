@@ -97,7 +97,7 @@ GameObject:
   - component: {fileID: 5848519096583268459}
   - component: {fileID: 7206683993222936990}
   - component: {fileID: 6196118290577606593}
-  - component: {fileID: 7363884985413585463}
+  - component: {fileID: 8188888646380107923}
   m_Layer: 0
   m_Name: DM_Singularity
   m_TagString: Untagged
@@ -359,11 +359,14 @@ MonoBehaviour:
     - _Target: {fileID: 4202226343504969647}
       _MethodName: STARTSUCK
       _PersistentArguments: []
+    - _Target: {fileID: 8188888646380107923}
+      _MethodName: Invoke
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
     _PersistentCalls: []
---- !u!114 &7363884985413585463
+--- !u!114 &8188888646380107923
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -372,11 +375,57 @@ MonoBehaviour:
   m_GameObject: {fileID: 365634831186798142}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1037116038d44e041b04173dbfd5b919, type: 3}
+  m_Script: {fileID: 11500000, guid: 3f574d8b2153a0d4fa15f5de878f680c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _poolee: {fileID: 8208442949364588376}
-  secondsUntilDisable: 14
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 365634831186798137}
+      _MethodName: get_position
+      _PersistentArguments: []
+    - _Target: {fileID: 0}
+      _MethodName: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.Instantiate
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 5489866140798563965, guid: 807f457327b3f4a42a73eac184809aa7,
+          type: 3}
+      - _Type: 15
+        _Int: 0
+        _String: 
+        _X: 7
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 9
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 13
+        _Int: 0
+        _String: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 8208442949364588376}
+      _MethodName: Despawn
+      _PersistentArguments: []
+  _Delay: 14
 --- !u!1 &365634831225019047
 GameObject:
   m_ObjectHideFlags: 0
