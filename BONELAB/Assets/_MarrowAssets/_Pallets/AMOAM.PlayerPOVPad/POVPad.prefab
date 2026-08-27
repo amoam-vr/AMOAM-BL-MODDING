@@ -76,6 +76,103 @@ MonoBehaviour:
     _PersistentCalls: []
   _DestroyEvent:
     _PersistentCalls: []
+--- !u!1 &1246589444361047845
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2143268113689139995}
+  - component: {fileID: 5144749099271079966}
+  - component: {fileID: 4128204862075598972}
+  m_Layer: 0
+  m_Name: RPC_POVCHANGE
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2143268113689139995
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1246589444361047845}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4007128531420501221}
+  m_RootOrder: 8
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5144749099271079966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1246589444361047845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d4b032cbbfc34543aebeb15b2765439, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  requiresOwnership: 0
+  onVariableChangedHolder: {fileID: 4128204862075598972}
+--- !u!114 &4128204862075598972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1246589444361047845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 5144749099271079966}
+      _MethodName: GetLatestValue
+      _PersistentArguments: []
+    - _Target: {fileID: 8020225907887967427}
+      _MethodName: set_name
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 0
+        _String: 
+        _X: 2
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 5512441685563462436}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 5512441685563462436}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &1365626367427036575
 GameObject:
   m_ObjectHideFlags: 0
@@ -343,7 +440,7 @@ Transform:
   - {fileID: 3333815388861917251}
   - {fileID: 6567169547971789081}
   m_Father: {fileID: 1034868696414035581}
-  m_RootOrder: 4
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6340841481279856879
 MonoBehaviour:
@@ -500,6 +597,7 @@ GameObject:
   - component: {fileID: 2016064005579091294}
   - component: {fileID: 8229666415912470706}
   - component: {fileID: 7363555636804354775}
+  - component: {fileID: 5690546878970901357}
   m_Layer: 0
   m_Name: POVPad
   m_TagString: Untagged
@@ -527,6 +625,7 @@ Transform:
   - {fileID: 1034868696414035581}
   - {fileID: 6236127340669581873}
   - {fileID: 1745791954789717362}
+  - {fileID: 2143268113689139995}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -677,7 +776,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 8371524004926328912}
+      - m_Target: {fileID: 2309756474740083241}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -704,7 +803,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 8371524004926328912}
+      - m_Target: {fileID: 2309756474740083241}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -716,6 +815,35 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+--- !u!114 &5690546878970901357
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4007128531420501218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 101293d425e3a587299c4f79d5e14101, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  impactSoft:
+  - {fileID: 8300000, guid: f6f3ce56625a39e47957327fcaa823b1, type: 3}
+  impactHard:
+  - {fileID: 0}
+  destruction:
+  - {fileID: 8300000, guid: b5553b28f4a2a05488dc751fc336e844, type: 3}
+  jointBreak:
+  - {fileID: 8300000, guid: b5553b28f4a2a05488dc751fc336e844, type: 3}
+  altImpactColliders: []
+  altImpact: []
+  pitchMod: 1
+  bluntAttack: 0
+  bluntDamageMult: 0
+  minVelocity: 0
+  velocityClipSplit: 0
+  jointBreakVolume: 0
+  manager: {fileID: 0}
 --- !u!1 &4790544967700893283
 GameObject:
   m_ObjectHideFlags: 0
@@ -842,7 +970,7 @@ MonoBehaviour:
         _Int: 0
         _String: 
         _X: 0
-        _Y: 10
+        _Y: 100
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
@@ -902,6 +1030,7 @@ Transform:
   - {fileID: 2838253116689230278}
   - {fileID: 5685555009217845838}
   - {fileID: 8293119290701491464}
+  - {fileID: 6080089991004388970}
   - {fileID: 7915924341077322368}
   m_Father: {fileID: 4007128531420501221}
   m_RootOrder: 5
@@ -1017,6 +1146,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9f98ab91eb01e34998fb91ad9f6bed4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &5512441685563462436
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6080089991004388970}
+  m_Layer: 0
+  m_Name: NEWPOV
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &6080089991004388970
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5512441685563462436}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7873445950888868433}
+  m_Father: {fileID: 1034868696414035581}
+  m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5551881384717345326
 GameObject:
   m_ObjectHideFlags: 0
@@ -1461,6 +1622,37 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &8020225907887967427
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7873445950888868433}
+  m_Layer: 0
+  m_Name: name
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7873445950888868433
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8020225907887967427}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6080089991004388970}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8371524004926328912
 GameObject:
   m_ObjectHideFlags: 0
@@ -1558,7 +1750,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6236127340669581873
 Transform:
   m_ObjectHideFlags: 0
@@ -1731,7 +1923,7 @@ MonoBehaviour:
       _MethodName: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089.Equals
       _PersistentArguments:
       - _Type: 15
-        _Int: 1
+        _Int: 0
         _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
         _X: 0
         _Y: 0
