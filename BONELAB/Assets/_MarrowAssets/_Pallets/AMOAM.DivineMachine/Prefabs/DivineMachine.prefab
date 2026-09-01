@@ -62248,7 +62248,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2199176386665653117}
-  m_RootOrder: 9
+  m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: -73.045, y: -18, z: 0}
 --- !u!198 &1743589070133854990
 ParticleSystem:
@@ -68325,7 +68325,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2199176386665653117}
-  m_RootOrder: 6
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!96 &6558195929742912217
 TrailRenderer:
@@ -78390,7 +78390,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 8f8d839c08b7e60459f48d41372374e0, type: 3}
   spatialBlend: 1
   sourceRadius: 2
-  volume: 1
+  volume: 0.6
   playBehavior: 2
 --- !u!1 &1967268906056583301
 GameObject:
@@ -90206,14 +90206,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2341898898665001946}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: 0.005, z: 0.004}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8922030420203950217}
   - {fileID: 5642058010257335085}
-  m_Father: {fileID: 2199176386665653117}
-  m_RootOrder: 10
+  m_Father: {fileID: 6326420417143230676}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &4942938315155408736
 BoxCollider:
@@ -90226,7 +90226,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 0.11, y: 0.03, z: 0.07}
+  m_Size: {x: 0.35, y: 0.2, z: 0.2}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &3308026269597500
 MonoBehaviour:
@@ -122553,7 +122553,7 @@ GameObject:
   - component: {fileID: 2144120579849297670}
   - component: {fileID: 9111905326467029606}
   m_Layer: 0
-  m_Name: FPRenderer
+  m_Name: FirstPerson
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -122566,11 +122566,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3098044332029417368}
-  m_LocalRotation: {x: -2.8421706e-14, y: 1, z: -0.000000119209275, w: -0.00000011920929}
-  m_LocalPosition: {x: 0, y: 2.5994005, z: 0}
-  m_LocalScale: {x: 8, y: 8, z: 8}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 8782433244275811791}
+  - {fileID: 4514372949147588948}
   m_Father: {fileID: 5969918893685160409}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -122627,6 +122629,26 @@ MonoBehaviour:
       - _Type: 2
         _Int: 0
         _String: ../VRControllerRig/TrackingSpace/Headset
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 6326420417143230676}
+      _MethodName: SetParent
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 0
+        _String: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 1
+        _Int: 0
+        _String: 
         _X: 0
         _Y: 0
         _Z: 0
@@ -228446,14 +228468,12 @@ Transform:
   - {fileID: 5973122716279311832}
   - {fileID: 5732663097778348001}
   - {fileID: 8937728865342202200}
-  - {fileID: 4514372949147588948}
   - {fileID: 4608846094239952248}
   - {fileID: 2418126002617786923}
   - {fileID: 3209804854312052780}
   - {fileID: 7414405141151463604}
   - {fileID: 4664643969887695581}
   - {fileID: 1453832455440943673}
-  - {fileID: 8782433244275811791}
   m_Father: {fileID: 3733193182023960312}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -290074,7 +290094,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2199176386665653117}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 180, y: -90, z: 0}
 --- !u!1 &6419877267393460470
 GameObject:
@@ -291258,7 +291278,7 @@ MonoBehaviour:
   footstepsJog: {fileID: 11400000, guid: 32f8cfbbbfca4124297b32395fbd3195, type: 2}
   highFallOntoFeet: {fileID: 11400000, guid: aa9f03825a4957d4e93918b5107ad73c, type: 2}
   smallEffort: {fileID: 0}
-  bigEffort: {fileID: 0}
+  bigEffort: {fileID: 11400000, guid: 341f19dec76401545b31683780cd7770, type: 2}
   smallPain: {fileID: 11400000, guid: 6e75c7012edcab6489f777472a564b1c, type: 2}
   bigPain: {fileID: 11400000, guid: 6e75c7012edcab6489f777472a564b1c, type: 2}
   dying: {fileID: 11400000, guid: 3d2acf7941f2ea944b961f72cc4c3982, type: 2}
@@ -291271,7 +291291,7 @@ MonoBehaviour:
   spawn: {fileID: 0}
   surfaceDataCard:
     _barcode:
-      _id: AMOAM.DivineMachine.SurfaceDataCard.DMArmor
+      _id: null.empty.barcode
 --- !u!1 &6460865070370434385
 GameObject:
   m_ObjectHideFlags: 0
@@ -297325,7 +297345,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2199176386665653117}
-  m_RootOrder: 8
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: -73.045, y: 18, z: 0}
 --- !u!198 &506542911447898539
 ParticleSystem:
@@ -307000,12 +307020,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6756843253228516021}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2199176386665653117}
-  m_RootOrder: 3
+  m_Father: {fileID: 6326420417143230676}
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &408669214540714982
 MeshFilter:
@@ -307122,7 +307142,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 48df1e0d2a4f1e9499a9b7fe4f430449, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.6
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -347373,7 +347393,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 48df1e0d2a4f1e9499a9b7fe4f430449, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.6
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -347847,7 +347867,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2199176386665653117}
-  m_RootOrder: 7
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!96 &1934498117328536682
 TrailRenderer:
@@ -358999,7 +359019,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 8f8d839c08b7e60459f48d41372374e0, type: 3}
   spatialBlend: 1
   sourceRadius: 2
-  volume: 1
+  volume: 0.6
   playBehavior: 2
 --- !u!1 &8331832184869795850
 GameObject:
@@ -384561,7 +384581,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2199176386665653117}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!1 &8548134390742029318
 GameObject:

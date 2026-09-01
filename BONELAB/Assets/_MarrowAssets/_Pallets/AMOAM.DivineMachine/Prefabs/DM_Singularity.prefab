@@ -98,6 +98,7 @@ GameObject:
   - component: {fileID: 7206683993222936990}
   - component: {fileID: 6196118290577606593}
   - component: {fileID: 8188888646380107923}
+  - component: {fileID: 2438936314955091890}
   m_Layer: 0
   m_Name: DM_Singularity
   m_TagString: Untagged
@@ -426,6 +427,35 @@ MonoBehaviour:
       _MethodName: Despawn
       _PersistentArguments: []
   _Delay: 14
+--- !u!114 &2438936314955091890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 365634831186798142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faa4e296e5a9d63458b22f3715d61570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _UpdateEvent:
+    _PersistentCalls: []
+  _LateUpdateEvent:
+    _PersistentCalls:
+    - _Target: {fileID: 365634831186798136}
+      _MethodName: set_useGravity
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+  _FixedUpdateEvent:
+    _PersistentCalls: []
 --- !u!1 &365634831225019047
 GameObject:
   m_ObjectHideFlags: 0
