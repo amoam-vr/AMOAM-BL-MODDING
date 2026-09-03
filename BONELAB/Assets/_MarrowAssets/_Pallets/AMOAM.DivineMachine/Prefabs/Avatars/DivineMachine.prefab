@@ -18337,7 +18337,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8454368084757237494}
   - component: {fileID: 8604618236944962274}
-  m_Layer: 31
+  m_Layer: 0
   m_Name: OFF
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34424,22 +34424,14 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 8929134625891659630}
-      _MethodName: SetFloat
+    - _Target: {fileID: 5424020951943847979}
+      _MethodName: set_localPosition
       _PersistentArguments:
-      - _Type: 2
-        _Int: 0
-        _String: ScissorState
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 5
+      - _Type: 7
         _Int: 0
         _String: 
-        _X: 1
-        _Y: 0
+        _X: 0
+        _Y: 1
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
@@ -55522,18 +55514,10 @@ MonoBehaviour:
     - _Target: {fileID: 3493621400692388311}
       _MethodName: Invoke
       _PersistentArguments: []
-    - _Target: {fileID: 8929134625891659630}
-      _MethodName: SetFloat
+    - _Target: {fileID: 5424020951943847979}
+      _MethodName: set_localPosition
       _PersistentArguments:
-      - _Type: 2
-        _Int: 0
-        _String: ScissorState
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 5
+      - _Type: 7
         _Int: 0
         _String: 
         _X: 0
@@ -79704,7 +79688,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1163888826402759095}
   - component: {fileID: 384044757693837876}
-  m_Layer: 31
+  m_Layer: 0
   m_Name: ON
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -91082,7 +91066,7 @@ GameObject:
   - component: {fileID: 8782433244275811791}
   - component: {fileID: 4536710395080031056}
   - component: {fileID: 8517949947118811302}
-  m_Layer: 31
+  m_Layer: 0
   m_Name: EyelightToggle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -155938,7 +155922,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3661400416502097648}
-  - component: {fileID: 3617546870522667236}
   m_Layer: 0
   m_Name: Logic
   m_TagString: Untagged
@@ -155979,34 +155962,6 @@ Transform:
   m_Father: {fileID: 5969918893685160409}
   m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3617546870522667236
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3661400416502097649}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 003c25630808c7243847bd9149749434, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _AwakeEvent:
-    _PersistentCalls: []
-  _StartEvent:
-    _PersistentCalls: []
-  _EnableEvent:
-    _PersistentCalls: []
-  _DisableEvent:
-    _PersistentCalls:
-    - _Target: {fileID: 7257354974261425231}
-      _MethodName: Invoke
-      _PersistentArguments: []
-    - _Target: {fileID: 1645118854490635868}
-      _MethodName: Invoke
-      _PersistentArguments: []
-  _DestroyEvent:
-    _PersistentCalls: []
 --- !u!1 &3661400417740547952
 GameObject:
   m_ObjectHideFlags: 0
@@ -292429,6 +292384,7 @@ GameObject:
   - component: {fileID: 5969918893685160409}
   - component: {fileID: 304350651511661475}
   - component: {fileID: 6454424857710912354}
+  - component: {fileID: 3631506965300348334}
   m_Layer: 0
   m_Name: DivineMachine
   m_TagString: Untagged
@@ -292726,6 +292682,34 @@ MonoBehaviour:
   surfaceDataCard:
     _barcode:
       _id: null.empty.barcode
+--- !u!114 &3631506965300348334
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6454424857710912355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 003c25630808c7243847bd9149749434, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _AwakeEvent:
+    _PersistentCalls: []
+  _StartEvent:
+    _PersistentCalls: []
+  _EnableEvent:
+    _PersistentCalls: []
+  _DisableEvent:
+    _PersistentCalls:
+    - _Target: {fileID: 7257354974261425231}
+      _MethodName: Invoke
+      _PersistentArguments: []
+    - _Target: {fileID: 1645118854490635868}
+      _MethodName: Invoke
+      _PersistentArguments: []
+  _DestroyEvent:
+    _PersistentCalls: []
 --- !u!1 &6460865070370434385
 GameObject:
   m_ObjectHideFlags: 0
@@ -381456,22 +381440,14 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 3975998939681831783}
-      _MethodName: SetFloat
+    - _Target: {fileID: 5928548527344902076}
+      _MethodName: set_localPosition
       _PersistentArguments:
-      - _Type: 2
-        _Int: 0
-        _String: ScissorState
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 5
+      - _Type: 7
         _Int: 0
         _String: 
-        _X: 1
-        _Y: 0
+        _X: 0
+        _Y: 1
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
@@ -418140,18 +418116,10 @@ MonoBehaviour:
     - _Target: {fileID: 4550459082584585836}
       _MethodName: Invoke
       _PersistentArguments: []
-    - _Target: {fileID: 3975998939681831783}
-      _MethodName: SetFloat
+    - _Target: {fileID: 5928548527344902076}
+      _MethodName: set_localPosition
       _PersistentArguments:
-      - _Type: 2
-        _Int: 0
-        _String: ScissorState
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 5
+      - _Type: 7
         _Int: 0
         _String: 
         _X: 0
