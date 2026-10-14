@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: AMOAM
-  m_Shader: {fileID: -6465566751694194690, guid: 7cc9ee4f815838342bb2b1d27fda8889,
+  m_Shader: {fileID: -6465566751694194690, guid: 1556e8cb3a04e1d4d86b7fe26091748e,
     type: 3}
   m_ValidKeywords: []
   m_InvalidKeywords: []
@@ -63,7 +63,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Emission:
-        m_Texture: {fileID: 2800000, guid: 95e5d1fb015d61940aadf61282d74bac, type: 3}
+        m_Texture: {fileID: 2800000, guid: 8cd6b30360566b048bed8e4869901fef, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
@@ -76,6 +76,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _EtchingMask:
         m_Texture: {fileID: 2800000, guid: b20ef1b1d5d24e14d93a5a23530e4ad2, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GlowFlipMap:
+        m_Texture: {fileID: 2800000, guid: 792bb513509df214caf906c9c1aebbc1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _HitRamp:
@@ -174,6 +178,12 @@ Material:
     - _GlossMapScale: 0
     - _Glossiness: 1
     - _GlossyReflections: 0
+    - _GlowAmplitude: 2
+    - _GlowFrequency: 13.1
+    - _GlowLength: 100
+    - _GlowPulse: 5
+    - _GlowScale: 1000000
+    - _GlowStrength: 0.002
     - _Intensity: 0
     - _Metallic: 1
     - _MinIntensitiy: 0.1
@@ -200,6 +210,10 @@ Material:
     - _ScanlineCount: 500
     - _ScanlineIntensity: 0.7
     - _ScanlineSpeed: 0.005
+    - _ShardDensity: 0.5
+    - _ShardMult: 28.99
+    - _ShardScale: 10
+    - _ShardSpeed: 0.2
     - _Size: 1
     - _Smoothness: 1
     - _SrcBlend: 1
@@ -214,7 +228,7 @@ Material:
     - _BaseColor: {r: 0.16981131, g: 0.16981131, b: 0.16981131, a: 1}
     - _Color: {r: 1, g: 0.072049044, b: 0, a: 1}
     - _Emission: {r: 1, g: 1, b: 1, a: 1}
-    - _EmissionColor: {r: 1, g: 0.2509804, b: 0, a: 1}
+    - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
     - _EtchMotion: {r: 0, g: 0, b: 0, a: 0}
     - _EtchingColor: {r: 1, g: 0.22352941, b: 0, a: 1}
     - _Fluorescence: {r: 0.26415092, g: 0.008520998, b: 0, a: 1}
@@ -226,6 +240,8 @@ Material:
     - _PrimaryEnergyColor: {r: 1, g: 0.22473635, b: 0, a: 0}
     - _Scale: {r: 2, g: 2, b: 2, a: 0}
     - _SecondaryEnergyColor: {r: 1, g: 0.22352941, b: 0, a: 0}
+    - _ShardMult: {r: 1, g: 1.5, b: 0, a: 0}
+    - _ShardUV: {r: 100, g: 0, b: 0, a: 0}
     - _off: {r: 0, g: 0, b: 0, a: 0}
     - _ratio: {r: 1, g: 1, b: 0, a: 0}
     - _size: {r: 4.129032, g: 6.4, b: 0, a: 0}
