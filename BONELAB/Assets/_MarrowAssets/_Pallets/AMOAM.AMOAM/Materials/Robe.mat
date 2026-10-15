@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Robe
-  m_Shader: {fileID: -6465566751694194690, guid: 343441a29a944bd4cbe7b70accd615d9,
+  m_Shader: {fileID: -6465566751694194690, guid: 1556e8cb3a04e1d4d86b7fe26091748e,
     type: 3}
   m_ValidKeywords: []
   m_InvalidKeywords: []
@@ -16,7 +16,8 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
+  stringTagMap:
+    RenderType: Opaque
   disabledShaderPasses: []
   m_SavedProperties:
     serializedVersion: 3
@@ -34,6 +35,10 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ColorMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -75,6 +80,18 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _Normal:
         m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Robe_Back:
+        m_Texture: {fileID: 2800000, guid: 81532774b353a5d4d91ebf5ad9306ef8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Robe_MAS:
+        m_Texture: {fileID: 2800000, guid: 7133f3b456b40124f9b9b60fdd25fee8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Robe_Main:
+        m_Texture: {fileID: 2800000, guid: 8d5bcadcacece2c4994ac5ef00ab17c6, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_822944cd6000445995bd1a4b49160e97_Texture_1:
@@ -121,18 +138,26 @@ Material:
     m_Floats:
     - ANIME: 1
     - BRDFMAP1: 1
+    - _AlphaClip: 0
     - _AlphaCutoff: 0.5
     - _BakedMutiplier: 1
+    - _BaseMultiplier: 1
+    - _Blend: 0
     - _BlendDst: 0
     - _BlendSrc: 1
-    - _Cull: 2
+    - _CastShadows: 1
+    - _Cull: 0
     - _CustomCubemap: 1
     - _Details: 0
+    - _DstBlend: 0
     - _DualFace: 1
     - _Emission: 0
     - _EmissionFalloff: 1
     - _Float: 0
+    - _GlowScale: 1000000
+    - _GlowStrength: 0.002
     - _Intensity: 0
+    - _Is_Robe: 1
     - _Metallic: 0
     - _MinIntensitiy: 0.1
     - _Mult: 1
@@ -148,18 +173,26 @@ Material:
     - _OutlineSize: 10
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _ReceiveShadows: 1
     - _Refraction: 0.884
     - _SSROff: 0
     - _SSRTemporalMul: 1
+    - _ShardDensity: 0.5
+    - _ShardScale: 2
+    - _ShardSpeed: 0.2
     - _Size: 1
     - _Smoothness: 0
+    - _SrcBlend: 1
     - _Surface: 0
     - _UVScaler: 1
     - _WireScale: 3
+    - _WorkflowMode: 1
+    - _ZTest: 4
     - _ZWrite: 1
+    - _ZWriteControl: 0
     - _uniformfog: 0
     m_Colors:
-    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColor: {r: 0, g: 0, b: 0, a: 1}
     - _Color: {r: 1, g: 0.26666665, b: 0, a: 1}
     - _ColorMult: {r: 1, g: 0.2052784, b: 0, a: 0}
     - _Emission: {r: 1, g: 1, b: 1, a: 1}
@@ -168,6 +201,8 @@ Material:
     - _NMColor: {r: 0, g: 0, b: 0, a: 0}
     - _NMSecondary: {r: 0, g: 0, b: 0, a: 0}
     - _OutlineColor: {r: 0, g: 0, b: 0, a: 0}
+    - _ShardMult: {r: 0.5, g: 1, b: 0, a: 0}
+    - _ShardUV: {r: 1000, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []
 --- !u!114 &2038093794217337200
 MonoBehaviour:
