@@ -1129,6 +1129,63 @@ MonoBehaviour:
   LaserColor: {r: 0, g: 0, b: 0, a: 0}
   LaserPointerMeshs: []
   FrameSkip: 0
+--- !u!1 &427949408638872222
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7569995999746272337}
+  - component: {fileID: 1331502846394117315}
+  m_Layer: 0
+  m_Name: LPFX
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7569995999746272337
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 427949408638872222}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7180192778858332436}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1331502846394117315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 427949408638872222}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 894178779983145623}
+      _MethodName: SIMPLEPLAY
+      _PersistentArguments:
+      - _Type: 3
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &480349414686732261
 GameObject:
   m_ObjectHideFlags: 0
@@ -1818,14 +1875,44 @@ MonoBehaviour:
     _PersistentCalls:
     - _Target: {fileID: 1818610828487308560}
       _MethodName: Play
-      _PersistentArguments: []
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 8177035365353467236}
+      _MethodName: PowerUp
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 5283896504093274268}
+      _MethodName: set_emitting
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   _DisableEvent:
     _PersistentCalls:
     - _Target: {fileID: 1818610828487308560}
       _MethodName: Stop
       _PersistentArguments:
       - _Type: 1
-        _Int: 0
+        _Int: 1
         _String: 
         _X: 0
         _Y: 0
@@ -1836,6 +1923,28 @@ MonoBehaviour:
         _Int: 1
         _String: UnityEngine.ParticleSystemStopBehavior, UnityEngine.ParticleSystemModule,
           Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 8177035365353467236}
+      _MethodName: PowerDown
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 5283896504093274268}
+      _MethodName: set_emitting
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
         _X: 0
         _Y: 0
         _Z: 0
@@ -11597,6 +11706,7 @@ GameObject:
   - component: {fileID: 1279222661367301965}
   - component: {fileID: 9071068127001185853}
   - component: {fileID: 7030643127348086943}
+  - component: {fileID: 6269767109717044914}
   m_Layer: 10
   m_Name: RPunchEnergy
   m_TagString: Untagged
@@ -11612,7 +11722,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3689401391654064096}
   m_LocalRotation: {x: 0.7071067, y: -0.000000011818462, z: 0.000000081977575, w: 0.7071068}
-  m_LocalPosition: {x: 0.008, y: 0.014, z: 0}
+  m_LocalPosition: {x: 0.008, y: 0.01, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13183,7 +13293,7 @@ ParticleSystem:
     z:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0
+      scalar: 1
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -15570,7 +15680,7 @@ ParticleSystem:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    minVertexDistance: 0.2
+    minVertexDistance: 0.1
     textureMode: 0
     ribbonCount: 1
     shadowBias: 0.5
@@ -16400,6 +16510,31 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &6269767109717044914
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3689401391654064096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b642667817294cae5b762c10461e12ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  longPlay:
+  - {fileID: 8300000, guid: fe02ab898a213ea44b6576e0d38a5252, type: 3}
+  powerUp: {fileID: 8300000, guid: b5553b28f4a2a05488dc751fc336e844, type: 3}
+  powerDown: {fileID: 8300000, guid: b5553b28f4a2a05488dc751fc336e844, type: 3}
+  volume: 0.1
+  powerUpVolume: 0
+  fadeSpeed: 4
+  sourceRadius: 1
+  loop: 1
+  restartLoop: 1
+  playWhileInaudible: 0
+  blockTriggerExit: 0
+  spatialBlend: 1
 --- !u!1 &3936812423485874107
 GameObject:
   m_ObjectHideFlags: 0
@@ -16411,6 +16546,7 @@ GameObject:
   - component: {fileID: 8502663057066260466}
   - component: {fileID: 1818610828487308560}
   - component: {fileID: 3272513520196071919}
+  - component: {fileID: 8177035365353467236}
   m_Layer: 10
   m_Name: LPunchEnergy
   m_TagString: Untagged
@@ -16426,7 +16562,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3936812423485874107}
   m_LocalRotation: {x: 0.7071068, y: 0.0000001073908, z: 0.00000016437457, w: 0.7071068}
-  m_LocalPosition: {x: -0.008, y: 0.014, z: 0}
+  m_LocalPosition: {x: -0.008, y: 0.01, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -17997,7 +18133,7 @@ ParticleSystem:
     z:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0
+      scalar: 1
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -20384,7 +20520,7 @@ ParticleSystem:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    minVertexDistance: 0.2
+    minVertexDistance: 0.1
     textureMode: 0
     ribbonCount: 1
     shadowBias: 0.5
@@ -21214,6 +21350,31 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &8177035365353467236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3936812423485874107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b642667817294cae5b762c10461e12ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  longPlay:
+  - {fileID: 8300000, guid: fe02ab898a213ea44b6576e0d38a5252, type: 3}
+  powerUp: {fileID: 8300000, guid: b5553b28f4a2a05488dc751fc336e844, type: 3}
+  powerDown: {fileID: 8300000, guid: b5553b28f4a2a05488dc751fc336e844, type: 3}
+  volume: 0.1
+  powerUpVolume: 0
+  fadeSpeed: 4
+  sourceRadius: 1
+  loop: 1
+  restartLoop: 1
+  playWhileInaudible: 0
+  blockTriggerExit: 0
+  spatialBlend: 1
 --- !u!1 &3973432778446539059
 GameObject:
   m_ObjectHideFlags: 0
@@ -21258,7 +21419,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3bf44ab72d5974d2785ad248265180a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  audioPlacementOverride: {fileID: 5326397341064000210}
+  audioPlacementOverride: {fileID: 3973432778446539059}
   mixerGroup: {fileID: 0}
   audioMixerGroup: 0
   simpleClip:
@@ -21719,7 +21880,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 7569995999746272337}
   m_Father: {fileID: 11161871494995167}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -21937,14 +22099,44 @@ MonoBehaviour:
     _PersistentCalls:
     - _Target: {fileID: 9071068127001185853}
       _MethodName: Play
-      _PersistentArguments: []
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 6269767109717044914}
+      _MethodName: PowerUp
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 8764112411156075584}
+      _MethodName: set_emitting
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   _DisableEvent:
     _PersistentCalls:
     - _Target: {fileID: 9071068127001185853}
       _MethodName: Stop
       _PersistentArguments:
       - _Type: 1
-        _Int: 0
+        _Int: 1
         _String: 
         _X: 0
         _Y: 0
@@ -21955,6 +22147,28 @@ MonoBehaviour:
         _Int: 1
         _String: UnityEngine.ParticleSystemStopBehavior, UnityEngine.ParticleSystemModule,
           Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 6269767109717044914}
+      _MethodName: PowerDown
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 8764112411156075584}
+      _MethodName: set_emitting
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
         _X: 0
         _Y: 0
         _Z: 0
@@ -43143,7 +43357,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 6275735679489767534}
   m_Father: {fileID: 11161871494995167}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -43585,6 +43800,63 @@ Transform:
   m_Father: {fileID: 7144329695614054835}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: -90, y: 90, z: 0}
+--- !u!1 &7609742100791784447
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6275735679489767534}
+  - component: {fileID: 1797167915364893400}
+  m_Layer: 0
+  m_Name: RPFX
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6275735679489767534
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7609742100791784447}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6963150105793220824}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1797167915364893400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7609742100791784447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 9001488971343112131}
+      _MethodName: SIMPLEPLAY
+      _PersistentArguments:
+      - _Type: 3
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &7741840448975238564
 GameObject:
   m_ObjectHideFlags: 0
@@ -48669,7 +48941,7 @@ ParticleSystem:
   emitterVelocityMode: 1
   looping: 1
   prewarm: 0
-  playOnAwake: 1
+  playOnAwake: 0
   useUnscaledTime: 0
   autoRandomSeed: 1
   startDelay:
