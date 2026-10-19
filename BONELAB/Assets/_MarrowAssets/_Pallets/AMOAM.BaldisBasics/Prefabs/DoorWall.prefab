@@ -299,6 +299,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5426046845563035489}
   - component: {fileID: 7316109863383487575}
+  - component: {fileID: 4764847392826329026}
   m_Layer: 0
   m_Name: Block
   m_TagString: Untagged
@@ -334,6 +335,92 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 0.01, y: 2.2, z: 1}
   m_Center: {x: 0, y: 1.1, z: 0}
+--- !u!114 &4764847392826329026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3732337912474081758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8e0dc99dbc534d4e8bb37159f2d7429, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _CollisionEnterEvent:
+    _PersistentCalls:
+    - _Target: {fileID: 1072375488720726222}
+      _MethodName: CancelInvoke
+      _PersistentArguments: []
+    - _Target: {fileID: 1072375488720726222}
+      _MethodName: Invoke
+      _PersistentArguments:
+      - _Type: 2
+        _Int: 0
+        _String: Invoke
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 5
+        _Int: 0
+        _String: 
+        _X: 2
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 3732337912474081758}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 2539011093204965499}
+      _MethodName: set_material
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: UnityEngine.Material, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 2100000, guid: 122f467f959fd4a4aa3866221c31bad0, type: 2}
+    - _Target: {fileID: 2539011094652696120}
+      _MethodName: set_material
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: UnityEngine.Material, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 2100000, guid: 122f467f959fd4a4aa3866221c31bad0, type: 2}
+    - _Target: {fileID: 6796732726281479930}
+      _MethodName: SIMPLEPLAY
+      _PersistentArguments:
+      - _Type: 3
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+  _CollisionStayEvent:
+    _PersistentCalls: []
+  _CollisionExitEvent:
+    _PersistentCalls: []
 --- !u!1 &3803932509319767641
 GameObject:
   m_ObjectHideFlags: 0
