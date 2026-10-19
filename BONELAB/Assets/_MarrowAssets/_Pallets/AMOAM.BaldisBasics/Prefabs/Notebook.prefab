@@ -1792,6 +1792,143 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &1737147511401302947
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2009471421706627401}
+  - component: {fileID: 3818111004426636346}
+  - component: {fileID: 1863640970167054487}
+  - component: {fileID: 6578192052792204893}
+  m_Layer: 0
+  m_Name: OnGrab
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2009471421706627401
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1737147511401302947}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3176626712396000062}
+  m_RootOrder: 6
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3818111004426636346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1737147511401302947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f7f6e7921fd989459cc3571d309af22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OnIndexDown:
+    m_PersistentCalls:
+      m_Calls: []
+  OnMenuTapDown:
+    m_PersistentCalls:
+      m_Calls: []
+  OnAttach:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1863640970167054487}
+        m_TargetAssemblyTypeName: UltEvents.UltEventHolder, UltEvents
+        m_MethodName: Invoke
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnDetach:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2552485015117237480}
+        m_TargetAssemblyTypeName: UltEvents.UltEventHolder, UltEvents
+        m_MethodName: Invoke
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  Grips:
+  - {fileID: 3967096458533536991}
+  - {fileID: 5174309926726215847}
+  doNotRetriggerOnMultiGirp: 1
+--- !u!114 &1863640970167054487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1737147511401302947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 2418027125559256152}
+      _MethodName: SetBool
+      _PersistentArguments:
+      - _Type: 2
+        _Int: 0
+        _String: Bouncing
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 5307176472204508449}
+      _MethodName: Invoke
+      _PersistentArguments: []
+    - _Target: {fileID: 419688554464994531}
+      _MethodName: Invoke
+      _PersistentArguments: []
+--- !u!114 &6578192052792204893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1737147511401302947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9f98ab91eb01e34998fb91ad9f6bed4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1997250795046398314
 GameObject:
   m_ObjectHideFlags: 0
@@ -2805,6 +2942,7 @@ GameObject:
   - component: {fileID: 2418027125559256152}
   - component: {fileID: 5210061515718057577}
   - component: {fileID: 923306757118248891}
+  - component: {fileID: 4350744642578186041}
   m_Layer: 0
   m_Name: Notebook
   m_TagString: Untagged
@@ -2830,6 +2968,7 @@ Transform:
   - {fileID: 5072461170971966251}
   - {fileID: 2137496236991107639}
   - {fileID: 5262016452259775768}
+  - {fileID: 2009471421706627401}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3123,10 +3262,10 @@ MonoBehaviour:
   OnAttach:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7565654680266416306}
-        m_TargetAssemblyTypeName: UnityEngine.Rigidbody, UnityEngine
-        m_MethodName: set_isKinematic
-        m_Mode: 6
+      - m_Target: {fileID: 4350744642578186041}
+        m_TargetAssemblyTypeName: UltEvents.UltEventHolder, UltEvents
+        m_MethodName: Invoke
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -3140,7 +3279,44 @@ MonoBehaviour:
       m_Calls: []
   Grips:
   - {fileID: 3967096458533536991}
+  - {fileID: 5174309926726215847}
   doNotRetriggerOnMultiGirp: 1
+--- !u!114 &4350744642578186041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3176626712396000061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 7565654680266416306}
+      _MethodName: set_isKinematic
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 7565654680266416306}
+      _MethodName: set_inertiaTensor
+      _PersistentArguments:
+      - _Type: 7
+        _Int: 0
+        _String: 
+        _X: 0.0208
+        _Y: 0.0127
+        _Z: 0.0335
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &3239108439099559692
 GameObject:
   m_ObjectHideFlags: 0
@@ -5411,9 +5587,6 @@ GameObject:
   - component: {fileID: 1318207291618216361}
   - component: {fileID: 4547018684630728483}
   - component: {fileID: 5174309926726215847}
-  - component: {fileID: 6464730556535650626}
-  - component: {fileID: 4012632013085127628}
-  - component: {fileID: 4154966907286714301}
   m_Layer: 15
   m_Name: RGrip
   m_TagString: Untagged
@@ -5541,108 +5714,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &6464730556535650626
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4180755350028616397}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f7f6e7921fd989459cc3571d309af22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnIndexDown:
-    m_PersistentCalls:
-      m_Calls: []
-  OnMenuTapDown:
-    m_PersistentCalls:
-      m_Calls: []
-  OnAttach:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4012632013085127628}
-        m_TargetAssemblyTypeName: UltEvents.UltEventHolder, UltEvents
-        m_MethodName: Invoke
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  OnDetach:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2552485015117237480}
-        m_TargetAssemblyTypeName: UltEvents.UltEventHolder, UltEvents
-        m_MethodName: Invoke
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  Grips:
-  - {fileID: 5174309926726215847}
-  doNotRetriggerOnMultiGirp: 1
---- !u!114 &4012632013085127628
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4180755350028616397}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _Event:
-    _PersistentCalls:
-    - _Target: {fileID: 2418027125559256152}
-      _MethodName: SetBool
-      _PersistentArguments:
-      - _Type: 2
-        _Int: 0
-        _String: Bouncing
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 1
-        _Int: 0
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 5307176472204508449}
-      _MethodName: Invoke
-      _PersistentArguments: []
-    - _Target: {fileID: 419688554464994531}
-      _MethodName: Invoke
-      _PersistentArguments: []
---- !u!114 &4154966907286714301
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4180755350028616397}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9f98ab91eb01e34998fb91ad9f6bed4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &4223202764787653425
 GameObject:
   m_ObjectHideFlags: 0
@@ -7155,9 +7226,6 @@ GameObject:
   - component: {fileID: 1563199131979062967}
   - component: {fileID: 4691327878367794897}
   - component: {fileID: 3967096458533536991}
-  - component: {fileID: 3712308370110054831}
-  - component: {fileID: 5605698132276353446}
-  - component: {fileID: 9153818935796267845}
   m_Layer: 15
   m_Name: LGrip
   m_TagString: Untagged
@@ -7285,108 +7353,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &3712308370110054831
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6680958426803749623}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f7f6e7921fd989459cc3571d309af22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnIndexDown:
-    m_PersistentCalls:
-      m_Calls: []
-  OnMenuTapDown:
-    m_PersistentCalls:
-      m_Calls: []
-  OnAttach:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 5605698132276353446}
-        m_TargetAssemblyTypeName: UltEvents.UltEventHolder, UltEvents
-        m_MethodName: Invoke
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  OnDetach:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2552485015117237480}
-        m_TargetAssemblyTypeName: UltEvents.UltEventHolder, UltEvents
-        m_MethodName: Invoke
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  Grips:
-  - {fileID: 3967096458533536991}
-  doNotRetriggerOnMultiGirp: 1
---- !u!114 &5605698132276353446
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6680958426803749623}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _Event:
-    _PersistentCalls:
-    - _Target: {fileID: 2418027125559256152}
-      _MethodName: SetBool
-      _PersistentArguments:
-      - _Type: 2
-        _Int: 0
-        _String: Bouncing
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 1
-        _Int: 0
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 5307176472204508449}
-      _MethodName: Invoke
-      _PersistentArguments: []
-    - _Target: {fileID: 419688554464994531}
-      _MethodName: Invoke
-      _PersistentArguments: []
---- !u!114 &9153818935796267845
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6680958426803749623}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9f98ab91eb01e34998fb91ad9f6bed4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &6720791127899253901
 GameObject:
   m_ObjectHideFlags: 0
