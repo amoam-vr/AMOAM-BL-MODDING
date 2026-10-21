@@ -2438,11 +2438,13 @@ Transform:
   - {fileID: 65187529}
   - {fileID: 26926760}
   - {fileID: 1789379745}
+  - {fileID: 2010342884}
   - {fileID: 1013052874}
   - {fileID: 1199833096}
   - {fileID: 23723113}
-  - {fileID: 2010342884}
   - {fileID: 1255363098}
+  - {fileID: 1852539053}
+  - {fileID: 565894949}
   m_Father: {fileID: 0}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -8586,6 +8588,51 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 560506491}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &565894948
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 565894949}
+  - component: {fileID: 565894950}
+  m_Layer: 28
+  m_Name: BSodaCeiling
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &565894949
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 565894948}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -4, y: 2.5, z: 8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 151313178}
+  m_RootOrder: 31
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &565894950
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 565894948}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 80, y: 1, z: 100}
+  m_Center: {x: 0, y: 0.5, z: 0}
 --- !u!1001 &568830519
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21633,7 +21680,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _playerMarker: {fileID: 1563943241}
   _reloadLevelOnDeath: 0
-  _healthMode: 2
+  _healthMode: 1
   deathTime: 0
   OnPlayerDeath:
     _PersistentCalls:
@@ -25730,6 +25777,51 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1849898975}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1852539052
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1852539053}
+  - component: {fileID: 1852539054}
+  m_Layer: 28
+  m_Name: BSodaFloor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1852539053
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852539052}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -4, y: 0, z: 8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 151313178}
+  m_RootOrder: 30
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1852539054
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852539052}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 80, y: 1, z: 100}
+  m_Center: {x: 0, y: -0.5, z: 0}
 --- !u!1001 &1854657269
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28277,7 +28369,7 @@ Transform:
   - {fileID: 1749702827}
   - {fileID: 467106306}
   m_Father: {fileID: 151313178}
-  m_RootOrder: 28
+  m_RootOrder: 25
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2017964914
 GameObject:
