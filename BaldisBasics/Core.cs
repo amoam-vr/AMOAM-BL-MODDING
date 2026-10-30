@@ -1,4 +1,6 @@
 ﻿using MelonLoader;
+using UnityEngine.AI;
+using Object = UnityEngine.Object;
 
 [assembly: MelonInfo(typeof(BaldisBasics.Core), "Baldi's Basics", "1.0.0", "AMOAM")]
 [assembly: MelonGame("Stress Level Zero", "BONELAB")]
@@ -9,7 +11,18 @@ namespace BaldisBasics
     {
         public override void OnInitializeMelon()
         {
+            Scheduler.ScheduleInf(() =>
+            {
+                foreach (NavMeshAgent agent in Object.FindObjectsOfType<NavMeshAgent>(true))
+                {
+                    if (agent.gameObject.name.Contains("Playtime") && agent.GetComponent<PlaytimeController>() == null) agent.gameObject.AddComponent<PlaytimeController>();
+                }
+            }, 5);
+        }
 
+        public override void OnFixedUpdate()
+        {
+            Scheduler.UpdateSchedule();
         }
     }
 }
