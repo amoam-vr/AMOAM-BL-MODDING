@@ -1,5 +1,6 @@
 ﻿using Il2CppSLZ.Marrow;
 using Il2CppSLZ.SFX;
+using Il2CppUltEvents;
 using LabFusion.Marrow.Integration;
 using MelonLoader;
 using UnityEngine;
@@ -17,8 +18,12 @@ namespace BaldisBasics
         private NavMeshAgent navigator;
         private Animator animator;
         private SimpleSFX failSFX;
+        private SimpleSFX readyGoSFX;
         private GameObject jumpRopeContainer;
         private Transform jumpRopeTrigger;
+        private UltEventHolder wander;
+        private DelayedUltEventHolder reenableZone;
+        private Rigidbody rb;
 
         private float cachedPlayerSpeed = 0;
 
@@ -27,42 +32,61 @@ namespace BaldisBasics
             navigator = GetComponent<NavMeshAgent>();
             animator = GetComponent<Animator>();
             failSFX = transform.Find("SFX/JumpFail").GetComponent<SimpleSFX>();
+            readyGoSFX = transform.Find("SFX/ReadyGoSFX").GetComponent<SimpleSFX>();
             jumpRopeContainer = transform.Find("JumpRope").gameObject;
             jumpRopeTrigger = transform.Find("JumpRopeZone");
+            wander = transform.Find("Wander").GetComponent<UltEventHolder>();
+            reenableZone = GetComponent<DelayedUltEventHolder>();
+            rb = GetComponent<Rigidbody>();
 
             Transform failZone = transform.Find("JumpRope/FailZone");
+
+            // MINIGAME COMPLETED
 
             jumpRopeState = Differencer.Track(() => jumpRopeContainer.activeSelf, () =>
             {
                 if (!jumpRopeContainer.activeSelf && cachedRemap != null)
                 {
                     cachedRemap.maxVelocity = cachedPlayerSpeed;
-                    navigator.speed = 4.5f;
+
+                    navigator.enabled = true;
+                    rb.isKinematic = false;
+
+                    transform.Find("RPCs/MinigameCompleteRPC").GetComponent<RPCVector3>().SetValue(transform.position);
+
+                    wander.Invoke();
+                    reenableZone.Invoke();
                 }
             });
+
+            // MINIGAME START
 
             jumpRopeTrigger.gameObject.AddComponent<Trigger>().OnHit = (Collider hit, GameObject receiver) =>
             {
                 if (hit.transform.root.gameObject.name.Equals("RigManager(bonelab) [0]"))
                 {
-                    jumpRopeTrigger.GetComponent<Collider>().enabled = false;
+                    jumpRopeTrigger.gameObject.SetActive(false);
 
                     caughtPlayer = hit.transform.root;
+                    caughtPlayer.GetComponent<RigManager>().Teleport(failZone.position);
 
                     cachedRemap = caughtPlayer.Find("RemapHeptaRig").GetComponent<RemapRig>();
                     cachedPlayerSpeed = cachedRemap.maxVelocity;
                     cachedRemap.maxVelocity = 0.01f;
 
-                    navigator.speed = 0;
-                    
+                    navigator.enabled = false;
+                    rb.isKinematic = true;
+
                     transform.Find("AntiStop").gameObject.SetActive(false);
                     transform.Find("RPCs/CatchPlayerRPC").GetComponent<RPCVector3>().SetValue(transform.position);
 
-                    caughtPlayer.GetComponent<RigManager>().Teleport(failZone.position);
-
                     animator.SetTrigger("StartJumpRope");
+                    
+                    readyGoSFX.SIMPLEPLAY();
                 }
             };
+
+            // MINIGAME FAIL
 
             failZone.gameObject.AddComponent<Trigger>().OnHit = (Collider hit, GameObject receiver) =>
             {
@@ -70,7 +94,7 @@ namespace BaldisBasics
                 {
                     animator.SetTrigger("ResetJumpRope");
 
-                    failSFX.SIMPLEPLAY(0);
+                    failSFX.SIMPLEPLAY();
                 }
             };
         }
