@@ -1,11 +1,13 @@
 ﻿using AMachineOnAMission.Extra;
 using AMachineOnAMission.Utility;
 using Il2CppSLZ.Marrow;
+using Il2CppSLZ.Bonelab;
 using Il2CppUltEvents;
 using LabFusion.Marrow.Integration;
 using MelonLoader;
 using UnityEngine;
 using Debug = AMachineOnAMission.Utility.Debug;
+using Object = UnityEngine.Object;
 
 namespace AMachineOnAMission.Main
 {
@@ -32,6 +34,8 @@ namespace AMachineOnAMission.Main
         private Func<bool> leftFistState;
         private Func<bool> rightFistState;
         private Rigidbody feet;
+        private ScheduledAction periodic;
+        private Vector2 smoothMovement = new();
 
         private Transform physRig;
         private Transform head;
@@ -43,6 +47,7 @@ namespace AMachineOnAMission.Main
         private float moveFastSpeed = 16;
         private float jumpCharge = 0;
         private float jumpPower = 0;
+        private float acceleration = 0.1f;
 
         private bool leftHolding = false;
         private bool rightHolding = false;
@@ -85,15 +90,51 @@ namespace AMachineOnAMission.Main
             rPhysHand.maxTorque = Mathf.Infinity;
             rPhysHand._forceMultiplier = Mathf.Infinity;
 
-            JointDrive extremeJoint = new()
+            JointDrive extremeUpperJoint = new JointDrive()
             {
-                maximumForce = Mathf.Infinity,
-                m_PositionSpring = 1000000000000000,
-                m_PositionDamper = 10000
+                m_PositionSpring = 100000000000,
+                m_PositionDamper = 5000000,
+                maximumForce = Mathf.Infinity
+            };
+
+            JointDrive extremeLowerJoint = new JointDrive()
+            {
+                m_PositionSpring = 10000000000,
+                m_PositionDamper = 50000000,
+                maximumForce = Mathf.Infinity
+            };
+
+            JointDrive extremeKnee = new JointDrive()
+            {
+                m_PositionSpring = 90000000,
+                m_PositionDamper = 2000000,
+                maximumForce = Mathf.Infinity
+            };
+
+            string[] arms =
+            {
+                "ShoulderLf",
+                "ElbowLf",
+                "Hand (left)",
+                "ShoulderRt",
+                "ElbowRt",
+                "Hand (right)"
             };
 
             foreach (Servo servo in physRig.GetComponentsInChildren<Servo>())
             {
+                JointDrive extremeJoint = servo.gameObject.name == "Knee" ? extremeKnee : extremeLowerJoint;
+
+                foreach (string part in arms)
+                {
+                    if (servo.gameObject.name == part)
+                    {
+                        extremeJoint = extremeUpperJoint;
+
+                        break;
+                    }
+                }
+
                 modifiedServos.Add(new(servo));
 
                 servo.angularXDriveBase = extremeJoint;
@@ -102,6 +143,11 @@ namespace AMachineOnAMission.Main
                 servo.yDriveBase = extremeJoint;
                 servo.zDriveBase = extremeJoint;
             }
+
+            PhysicsRig physicsRig = physRig.GetComponent<PhysicsRig>();
+            physicsRig._pelvisForceInternalMult = 1000000000;
+            physicsRig._maxStepHeight = 5;
+            physTorso._spineForceMult = 1000000000;
 
             foreach (Collider col in physRig.GetComponentsInChildren<Collider>())
             {
@@ -242,23 +288,26 @@ namespace AMachineOnAMission.Main
 
             bool moveMode = Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.D);
 
-            float vertical = 0;
-            float horizontal = 0;
+            Vector2 inputMovement = new();
 
             if (moveMode)
             {
-                vertical = (Input.GetKey(KeyCode.W) ? 1 : 0) - (Input.GetKey(KeyCode.S) ? 1 : 0);
-                horizontal = (Input.GetKey(KeyCode.D) ? 1 : 0) - (Input.GetKey(KeyCode.A) ? 1 : 0);
+                inputMovement.y = (Input.GetKey(KeyCode.W) ? 1 : 0) - (Input.GetKey(KeyCode.S) ? 1 : 0);
+                inputMovement.x = (Input.GetKey(KeyCode.D) ? 1 : 0) - (Input.GetKey(KeyCode.A) ? 1 : 0);
             }
             else
             {
-                vertical = Input.GetAxis("Vertical");
-                horizontal = Input.GetAxis("Horizontal");
+                inputMovement.y = Input.GetAxisRaw("Vertical");
+                inputMovement.x = Input.GetAxisRaw("Horizontal");
             }
 
-            Vector3 movement = Vector3.ProjectOnPlane(head.forward, Vector3.up) * vertical + Vector3.ProjectOnPlane(head.right, Vector3.up) * horizontal;
+            smoothMovement = Vector2.MoveTowards(smoothMovement, inputMovement.normalized, acceleration);
 
-            if (movement.magnitude > 0.01f) MoveRBs(movement.normalized * speedMult * Mathf.Max(1, jumpPower / 2) * (1 / safeTimeScale), new(1, 0, 1));
+            Debug.Log(smoothMovement + " VS " + inputMovement);
+
+            Vector3 movement = Vector3.ProjectOnPlane(head.forward, Vector3.up) * smoothMovement.y + Vector3.ProjectOnPlane(head.right, Vector3.up) * smoothMovement.x;
+
+            if (smoothMovement.magnitude > 0.01f) MoveRBs(movement * speedMult * Mathf.Max(1, jumpPower / 2) * (1 / safeTimeScale), new(1, 0, 1));
             
             // ================================ PERFECT VERTICALITY ================================ \\
 
@@ -278,7 +327,7 @@ namespace AMachineOnAMission.Main
 
             // ================================ PERFECT MASS ================================ \\
 
-            //feet.mass = 200;
+            feet.mass = 2000;
         }
 
         public void OnDisable()
@@ -286,10 +335,12 @@ namespace AMachineOnAMission.Main
             health.curr_Health = 10;
             health.max_Health = 10;
 
-            foreach (Difference diff in diffs) { diff.Close(); }
+            periodic?.End();
+
+            foreach (Difference diff in diffs) { diff?.Close(); }
             foreach (HitCollector hc in hitCollectors) { Destroy(hc); }
-            foreach (ModifiedServo ms in modifiedServos) { ms.Reset(); }
-            foreach (ModifiedJoint mj in modifiedJoints) { mj.Reset(); }
+            foreach (ModifiedServo ms in modifiedServos) { ms?.Reset(); }
+            foreach (ModifiedJoint mj in modifiedJoints) { mj?.Reset(); }
         }
 
         private void MoveRBs(Vector3 motion, Vector3 weight)

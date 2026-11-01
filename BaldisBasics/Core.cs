@@ -23,6 +23,7 @@ namespace BaldisBasics
         public override void OnFixedUpdate()
         {
             Scheduler.UpdateSchedule();
+            Differencer.UpdateDiffs();
         }
     }
 }

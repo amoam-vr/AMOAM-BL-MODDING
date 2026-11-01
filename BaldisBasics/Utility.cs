@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using MelonLoader;
+using UnityEngine;
 
 namespace BaldisBasics
 {
@@ -79,6 +80,79 @@ namespace BaldisBasics
             schedule.Add(infSchedule);
 
             return infSchedule;
+        }
+    }
+
+    internal class Difference
+    {
+        public object? last;
+        public Func<object?> current;
+        public Action onDiff;
+        public bool running = true;
+
+        public void Close()
+        {
+            running = false;
+        }
+    }
+
+    internal static class Differencer
+    {
+        private static List<Difference> diffs = new();
+
+        public static void UpdateDiffs()
+        {
+            if (diffs.Count == 0) return;
+
+            for (int d = diffs.Count - 1; d >= 0; d--)
+            {
+                if (diffs[d] == null || !diffs[d].running) diffs.RemoveAt(d);
+            }
+
+            foreach (Difference diff in diffs)
+            {
+                if (diff.current.Invoke() != null && diff.last != null && !diff.last.Equals(diff.current.Invoke()))
+                {
+                    diff.onDiff.Invoke();
+                }
+
+                if (diff.current.Invoke() == null)
+                {
+                    if (diff.last != null) diff.onDiff.Invoke();
+                }
+
+                if (diff.last == null)
+                {
+                    if (diff.current.Invoke() != null) diff.onDiff.Invoke();
+                }
+
+                diff.last = diff.current.Invoke();
+            }
+        }
+
+        public static Difference Track(Func<object> trackingValue, Action onDifference)
+        {
+            Difference newDiff = new()
+            {
+                last = trackingValue.Invoke(),
+                current = trackingValue,
+                onDiff = onDifference
+            };
+
+            diffs.Add(newDiff);
+
+            return newDiff;
+        }
+    }
+
+    [RegisterTypeInIl2Cpp]
+    public class HitCollector : MonoBehaviour
+    {
+        public Action<Collision, GameObject> OnHit;
+
+        internal void OnCollisionEnter(Collision hit)
+        {
+            OnHit.Invoke(hit, gameObject);
         }
     }
 }
