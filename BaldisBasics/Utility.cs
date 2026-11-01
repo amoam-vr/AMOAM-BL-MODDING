@@ -146,11 +146,11 @@ namespace BaldisBasics
     }
 
     [RegisterTypeInIl2Cpp]
-    public class HitCollector : MonoBehaviour
+    public class Trigger : MonoBehaviour
     {
-        public Action<Collision, GameObject> OnHit;
+        public Action<Collider, GameObject> OnHit;
 
-        internal void OnCollisionEnter(Collision hit)
+        internal void OnTriggerEnter(Collider hit)
         {
             OnHit.Invoke(hit, gameObject);
         }

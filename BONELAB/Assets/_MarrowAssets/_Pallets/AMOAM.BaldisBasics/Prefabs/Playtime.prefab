@@ -104,7 +104,7 @@ MonoBehaviour:
   volume: 1
   powerUpVolume: 0
   fadeSpeed: 4
-  sourceRadius: 2
+  sourceRadius: 0.5
   loop: 1
   restartLoop: 0
   playWhileInaudible: 0
@@ -362,7 +362,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 2
+      scalar: 20
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -1611,8 +1611,8 @@ ParticleSystem:
     serializedVersion: 2
     enabled: 1
     mode: 1
-    timeMode: 0
-    fps: 30
+    timeMode: 2
+    fps: 11
     frameOverTime:
       serializedVersion: 2
       minMaxState: 1
@@ -1719,7 +1719,7 @@ ParticleSystem:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    speedRange: {x: 0, y: 1}
+    speedRange: {x: 0, y: 5}
     tilesX: 4
     tilesY: 2
     animationType: 0
@@ -5159,6 +5159,17 @@ MonoBehaviour:
     - _Target: {fileID: 8045726565195864286}
       _MethodName: RANDOMPLAY
       _PersistentArguments: []
+    - _Target: {fileID: 1792076788763123098}
+      _MethodName: set_speed
+      _PersistentArguments:
+      - _Type: 5
+        _Int: 0
+        _String: 
+        _X: 4.5
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &1129919597134611360
 GameObject:
   m_ObjectHideFlags: 0
@@ -5353,7 +5364,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: a14f8d2f6256f404b95dc371b58a9226, type: 3}
   - {fileID: 8300000, guid: e84dea95b396392429a7ae045959d7f9, type: 3}
   spatialBlend: 1
-  sourceRadius: 1
+  sourceRadius: 0.4
   volume: 1
   playBehavior: 0
 --- !u!1 &1658118402282039591
@@ -5369,6 +5380,7 @@ GameObject:
   - component: {fileID: 4703624843219865753}
   - component: {fileID: 3190083537374231473}
   - component: {fileID: 1964972432398998982}
+  - component: {fileID: 289037821656710176}
   m_Layer: 0
   m_Name: Playtime
   m_TagString: Untagged
@@ -5411,7 +5423,7 @@ NavMeshAgent:
   m_AgentTypeID: 0
   m_Radius: 0.5
   m_Speed: 4.5
-  m_Acceleration: 100
+  m_Acceleration: 1000
   avoidancePriority: 50
   m_AngularSpeed: 360
   m_StoppingDistance: 0
@@ -5494,6 +5506,32 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &289037821656710176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1658118402282039591}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f574d8b2153a0d4fa15f5de878f680c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 6401918734582452628}
+      _MethodName: set_enabled
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+  _Delay: 15
 --- !u!1 &2104853596441925088
 GameObject:
   m_ObjectHideFlags: 0
@@ -5510,7 +5548,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &3475389624232637369
 Transform:
   m_ObjectHideFlags: 0
@@ -5865,6 +5903,20 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 1286235859962926298}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 289037821656710176}
+      _MethodName: Invoke
+      _PersistentArguments: []
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
@@ -6182,12 +6234,7 @@ MonoBehaviour:
   mixerGroup: {fileID: 0}
   audioMixerGroup: 0
   simpleClip:
-  - {fileID: 8300000, guid: 6b1ed1afc46e79d4a8e9c39c02532e0e, type: 3}
-  - {fileID: 8300000, guid: 17128a39c56e7b14d9a51d822a6c02b2, type: 3}
-  - {fileID: 8300000, guid: 6f247c6607eab0445bab858aaab695f5, type: 3}
-  - {fileID: 8300000, guid: 1a55fc333e1b3ca46b7862f8eed37444, type: 3}
   - {fileID: 8300000, guid: deac9bde77ed8b34a97879590ad00424, type: 3}
-  - {fileID: 8300000, guid: b430cd7666b210545b3cfb95a96c7373, type: 3}
   spatialBlend: 1
   sourceRadius: 1
   volume: 1
@@ -6297,9 +6344,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _Event:
     _PersistentCalls:
+    - _Target: {fileID: 1792076788763123098}
+      _MethodName: set_speed
+      _PersistentArguments:
+      - _Type: 5
+        _Int: 0
+        _String: 
+        _X: 4.5
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
     - _Target: {fileID: 4978017001289070280}
       _MethodName: GetLatestValue
       _PersistentArguments: []
+    - _Target: {fileID: 1792076788763123098}
+      _MethodName: set_destination
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 1
+        _String: 
+        _X: 7
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &7034124632027288453
 GameObject:
   m_ObjectHideFlags: 0
@@ -6357,6 +6426,7 @@ GameObject:
   - component: {fileID: 5188952827627056197}
   - component: {fileID: 5562873624071687056}
   - component: {fileID: 2442833086305957168}
+  - component: {fileID: 8737410047801276198}
   m_Layer: 0
   m_Name: CatchPlayerRPC
   m_TagString: Untagged
@@ -6431,6 +6501,34 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 8737410047801276198}
+      _MethodName: GetLatestValue
+      _PersistentArguments: []
+    - _Target: {fileID: 1658118402282039590}
+      _MethodName: set_position
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 2
+        _String: 
+        _X: 7
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+--- !u!114 &8737410047801276198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7278616632018985755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ea7798f7e6d3ff47a2fa2465f7f2af7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  requiresOwnership: 0
+  onVariableChangedHolder: {fileID: 2442833086305957168}
 --- !u!1 &7457437503493890284
 GameObject:
   m_ObjectHideFlags: 0
@@ -6518,6 +6616,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _UpdateEvent:
+    _PersistentCalls: []
+  _LateUpdateEvent:
+    _PersistentCalls: []
+  _FixedUpdateEvent:
     _PersistentCalls:
     - _Target: {fileID: 8539533670325674767}
       _MethodName: get_localPosition
@@ -6560,7 +6662,7 @@ MonoBehaviour:
       - _Type: 5
         _Int: 0
         _String: 
-        _X: 0.005
+        _X: 0.004
         _Y: 0
         _Z: 0
         _W: 0
@@ -6579,7 +6681,7 @@ MonoBehaviour:
       - _Type: 5
         _Int: 0
         _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-        _X: 0.005
+        _X: 0.004
         _Y: 0
         _Z: 0
         _W: 0
@@ -6606,10 +6708,6 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-  _LateUpdateEvent:
-    _PersistentCalls: []
-  _FixedUpdateEvent:
-    _PersistentCalls: []
 --- !u!1 &8534598959983653429
 GameObject:
   m_ObjectHideFlags: 0
