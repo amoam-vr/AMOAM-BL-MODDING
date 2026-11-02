@@ -1,7 +1,7 @@
 ﻿using AMachineOnAMission.Extra;
 using AMachineOnAMission.Utility;
 using Il2CppSLZ.Marrow;
-using Il2CppSLZ.Bonelab;
+using Il2CppSLZ.Marrow.Warehouse;
 using Il2CppUltEvents;
 using LabFusion.Marrow.Integration;
 using MelonLoader;
@@ -24,9 +24,13 @@ namespace AMachineOnAMission.Main
         private List<Rigidbody> physRBs;
         private List<Difference> diffs = new();
 
+        private RigManager rig;
         private Player_Health health;
         private RemapRig remapRig;
+        private PhysicsRig physicsRig;
         private PhysTorso physTorso;
+        private PhysHand lPhysHand;
+        private PhysHand rPhysHand;
         private BaseController leftController;
         private BaseController rightController;
         private Haptor leftHaptor;
@@ -49,10 +53,42 @@ namespace AMachineOnAMission.Main
         private float jumpPower = 0;
         private float acceleration = 0.1f;
 
+        private bool isAMOAM = false;
         private bool leftHolding = false;
         private bool rightHolding = false;
         private bool leftPunchCooldown = false;
         private bool rightPunchCooldown = false;
+
+        private JointDrive extremeUpperJoint = new JointDrive()
+        {
+            m_PositionSpring = 100000000000,
+            m_PositionDamper = 5000000,
+            maximumForce = Mathf.Infinity
+        };
+
+        private JointDrive extremeLowerJoint = new JointDrive()
+        {
+            m_PositionSpring = 10000000000,
+            m_PositionDamper = 50000000,
+            maximumForce = Mathf.Infinity
+        };
+
+        private JointDrive extremeKnee = new JointDrive()
+        {
+            m_PositionSpring = 90000000,
+            m_PositionDamper = 2000000,
+            maximumForce = Mathf.Infinity
+        };
+
+        private string[] arms =
+        {
+            "ShoulderLf",
+            "ElbowLf",
+            "Hand (left)",
+            "ShoulderRt",
+            "ElbowRt",
+            "Hand (right)"
+        };
 
         public void Start()
         {
@@ -61,6 +97,7 @@ namespace AMachineOnAMission.Main
             health = transform.GetComponent<Player_Health>();
             remapRig = transform.Find("RemapHeptaRig").GetComponent<RemapRig>();
             physRig = transform.Find("PhysicsRig");
+            physicsRig = physRig.GetComponent<PhysicsRig>();
             head = physRig.Find("Head");
             feet = physRig.Find("Feet").GetComponent<Rigidbody>();
             leftHand = physRig.Find("Hand (left)");
@@ -70,6 +107,8 @@ namespace AMachineOnAMission.Main
             rightController = transform.Find("VRControllerRig/TrackingSpace/ControllerRt").GetComponent<BaseController>();
             leftHaptor = leftController.GetComponent<Haptor>();
             rightHaptor = rightController.GetComponent<Haptor>();
+            lPhysHand = leftHand.GetComponent<PhysHand>();
+            rPhysHand = rightHand.GetComponent<PhysHand>();
 
             physRBs = new(physRig.GetComponentsInChildren<Rigidbody>());
             ults = new(gameObject.GetComponentsInChildren<UltEventHolder>());
@@ -77,77 +116,62 @@ namespace AMachineOnAMission.Main
             rpcEvents = new(gameObject.GetComponentsInChildren<RPCEvent>());
             lifeCycles = new(gameObject.GetComponentsInChildren<LifeCycleEvents>());
 
-            // AUGMENT APPLICATION
+            // AVATAR SWITCH HOOK
 
-            health.curr_Health = Mathf.Infinity;
-            health.max_Health = Mathf.Infinity;
-
-            PhysHand lPhysHand = leftHand.GetComponent<PhysHand>();
-            lPhysHand.maxTorque = Mathf.Infinity;
-            lPhysHand._forceMultiplier = Mathf.Infinity;
-
-            PhysHand rPhysHand = rightHand.GetComponent<PhysHand>();
-            rPhysHand.maxTorque = Mathf.Infinity;
-            rPhysHand._forceMultiplier = Mathf.Infinity;
-
-            JointDrive extremeUpperJoint = new JointDrive()
+            diffs.Add(Differencer.Track(() => rig._avatar, () =>
             {
-                m_PositionSpring = 100000000000,
-                m_PositionDamper = 5000000,
-                maximumForce = Mathf.Infinity
-            };
+                isAMOAM = rig._avatar.name.Contains("AMOAM");
 
-            JointDrive extremeLowerJoint = new JointDrive()
-            {
-                m_PositionSpring = 10000000000,
-                m_PositionDamper = 50000000,
-                maximumForce = Mathf.Infinity
-            };
+                // STAT MODIFIERS
 
-            JointDrive extremeKnee = new JointDrive()
-            {
-                m_PositionSpring = 90000000,
-                m_PositionDamper = 2000000,
-                maximumForce = Mathf.Infinity
-            };
+                health.curr_Health = isAMOAM ? Mathf.Infinity : 10;
+                health.max_Health = isAMOAM ? Mathf.Infinity : 10;
 
-            string[] arms =
-            {
-                "ShoulderLf",
-                "ElbowLf",
-                "Hand (left)",
-                "ShoulderRt",
-                "ElbowRt",
-                "Hand (right)"
-            };
+                lPhysHand.maxTorque = isAMOAM ? Mathf.Infinity : 1;
+                lPhysHand._forceMultiplier = isAMOAM ? Mathf.Infinity : 1;
+                
+                rPhysHand.maxTorque = isAMOAM ? Mathf.Infinity : 1;
+                rPhysHand._forceMultiplier = isAMOAM ? Mathf.Infinity : 1;
 
-            foreach (Servo servo in physRig.GetComponentsInChildren<Servo>())
-            {
-                JointDrive extremeJoint = servo.gameObject.name == "Knee" ? extremeKnee : extremeLowerJoint;
+                physicsRig._pelvisForceInternalMult = isAMOAM ? 1000000000 : 1;
+                physicsRig._maxStepHeight = isAMOAM ? 5 : 1;
+                physTorso._spineForceMult = isAMOAM ? 1000000000 : 1;
 
-                foreach (string part in arms)
+                // COMPONENT MODIFIERS
+
+                if (!isAMOAM)
                 {
-                    if (servo.gameObject.name == part)
+                    foreach (ModifiedServo ms in modifiedServos) { ms?.Reset(); }
+                    foreach (ModifiedJoint mj in modifiedJoints) { mj?.Reset(); }
+                }
+                else
+                {
+                    foreach (Servo servo in physRig.GetComponentsInChildren<Servo>())
                     {
-                        extremeJoint = extremeUpperJoint;
+                        JointDrive extremeJoint = servo.gameObject.name == "Knee" ? extremeKnee : extremeLowerJoint;
 
-                        break;
+                        foreach (string part in arms)
+                        {
+                            if (servo.gameObject.name == part)
+                            {
+                                extremeJoint = extremeUpperJoint;
+
+                                break;
+                            }
+                        }
+
+                        modifiedServos.Add(new(servo));
+
+                        servo.angularXDriveBase = extremeJoint;
+                        servo.angularYZDriveBase = extremeJoint;
+                        servo.xDriveBase = extremeJoint;
+                        servo.yDriveBase = extremeJoint;
+                        servo.zDriveBase = extremeJoint;
                     }
                 }
+            }));
 
-                modifiedServos.Add(new(servo));
-
-                servo.angularXDriveBase = extremeJoint;
-                servo.angularYZDriveBase = extremeJoint;
-                servo.xDriveBase = extremeJoint;
-                servo.yDriveBase = extremeJoint;
-                servo.zDriveBase = extremeJoint;
-            }
-
-            PhysicsRig physicsRig = physRig.GetComponent<PhysicsRig>();
-            physicsRig._pelvisForceInternalMult = 1000000000;
-            physicsRig._maxStepHeight = 5;
-            physTorso._spineForceMult = 1000000000;
+            // COMPONENT APPLICATION
 
             foreach (Collider col in physRig.GetComponentsInChildren<Collider>())
             {
@@ -262,8 +286,8 @@ namespace AMachineOnAMission.Main
                 }
             }));
 
-            leftFistState = () => leftController.GetPrimaryInteractionButton() && leftController.GetSecondaryInteractionButton();
-            rightFistState = () => rightController.GetPrimaryInteractionButton() && rightController.GetSecondaryInteractionButton();
+            leftFistState = () => leftController.GetPrimaryInteractionButton() && leftController.GetSecondaryInteractionButton() && !leftHolding;
+            rightFistState = () => rightController.GetPrimaryInteractionButton() && rightController.GetSecondaryInteractionButton() && !rightHolding;
 
             diffs.Add(Differencer.Track(() => leftFistState.Invoke(), () =>
             {
@@ -282,6 +306,8 @@ namespace AMachineOnAMission.Main
 
         public void FixedUpdate()
         {
+            if (!isAMOAM) return;
+
             // ================================ PERFECT MOVEMENT ================================ \\
 
             float speedMult = remapRig.travState == RemapRig.TraversalState.Walk ? moveSpeed : moveFastSpeed;
@@ -302,8 +328,6 @@ namespace AMachineOnAMission.Main
             }
 
             smoothMovement = Vector2.MoveTowards(smoothMovement, inputMovement.normalized, acceleration);
-
-            Debug.Log(smoothMovement + " VS " + inputMovement);
 
             Vector3 movement = Vector3.ProjectOnPlane(head.forward, Vector3.up) * smoothMovement.y + Vector3.ProjectOnPlane(head.right, Vector3.up) * smoothMovement.x;
 
@@ -330,17 +354,19 @@ namespace AMachineOnAMission.Main
             feet.mass = 2000;
         }
 
+        public void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.M) && Input.GetKey(KeyCode.LeftControl))
+            {
+                rig.SwapAvatarCrate(new Barcode("AMOAM.AMOAM.Avatar.AMOAM"), true);
+            }
+        }
+
         public void OnDisable()
         {
-            health.curr_Health = 10;
-            health.max_Health = 10;
+            foreach (Difference diff in diffs) { diff?.Close(); }
 
             periodic?.End();
-
-            foreach (Difference diff in diffs) { diff?.Close(); }
-            foreach (HitCollector hc in hitCollectors) { Destroy(hc); }
-            foreach (ModifiedServo ms in modifiedServos) { ms?.Reset(); }
-            foreach (ModifiedJoint mj in modifiedJoints) { mj?.Reset(); }
         }
 
         private void MoveRBs(Vector3 motion, Vector3 weight)

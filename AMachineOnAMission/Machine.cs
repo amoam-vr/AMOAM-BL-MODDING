@@ -1,9 +1,13 @@
-﻿using AMachineOnAMission.Utility;
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
+using AMachineOnAMission.Utility;
 using BoneLib;
+using Il2CppSLZ.Marrow;
 using Il2CppSLZ.Marrow.Warehouse;
+using LabFusion.Player;
 using MelonLoader;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using static Il2CppSLZ.Marrow.UnityExtensions.TransformExtensions;
 using Debug = AMachineOnAMission.Utility.Debug;
 using Object = UnityEngine.Object;
 using Rig = AMachineOnAMission.Utility.Rig;
@@ -19,35 +23,50 @@ namespace AMachineOnAMission.Main
     {
         private Action FixedUpdateHook;
         private Difference? avatarSwitch;
-        private MachineController? controller;
+        private bool inScene = false;
 
         public override void OnInitializeMelon()
         {
             Debug.Log("BEGIN");
 
             FixedUpdateHook += Differencer.UpdateDiffs;
-            
-            Hooking.OnLevelLoaded += level =>
+
+            Differencer.Track(() => SceneManager.sceneCount, () =>
             {
-                avatarSwitch = Differencer.Track(() => Rig.Avatar, () =>
+                if (SceneManager.sceneCount == 1 && GameObject.Find("GameplaySystems [0]") != null)
                 {
-                    Debug.Log("AVATAR CHANGED TO: " + Regex.Replace(Rig.Avatar, ".{7}$", "").ToUpper());
+                    inScene = true;
 
-                    if (Rig.Avatar.Contains("AMOAM"))
-                    {
-                        controller = Rig.Root.gameObject.AddComponent<MachineController>();
-                    }
-                    else
-                    {
-                        if (controller != null) Object.Destroy(controller);
-                    }
-                });
-            };
+                    GameObject.Find("RigManager(bonelab) [0]").AddComponent<MachineController>();
+                }
 
-            Hooking.OnLevelUnloaded += () =>
-            {
-                avatarSwitch?.Close();
-            };
+                if (SceneManager.sceneCount > 1 && inScene)
+                {
+                    inScene = false;
+                }
+            });
+
+            //Hooking.OnLevelLoaded += level =>
+            //{
+            //    avatarSwitch = Differencer.Track(() => Rig.Avatar, () =>
+            //    {
+            //        Debug.Log("AVATAR CHANGED TO: " + Regex.Replace(Rig.Avatar, ".{7}$", "").ToUpper());
+
+            //        if (Rig.Avatar.Contains("AMOAM"))
+            //        {
+            //            controller = Rig.Root.gameObject.AddComponent<MachineController>();
+            //        }
+            //        else
+            //        {
+            //            if (controller != null) Object.Destroy(controller);
+            //        }
+            //    });
+            //};
+
+            //Hooking.OnLevelUnloaded += () =>
+            //{
+            //    avatarSwitch?.Close();
+            //};
         }
 
         public override void OnUpdate()
