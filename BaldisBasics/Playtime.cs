@@ -20,7 +20,7 @@ namespace BaldisBasics
         private SimpleSFX failSFX;
         private SimpleSFX readyGoSFX;
         private GameObject jumpRopeContainer;
-        private Transform jumpRopeTrigger;
+        private GameObject jumpRopeTrigger;
         private UltEventHolder wander;
         private DelayedUltEventHolder reenableZone;
         private Rigidbody rb;
@@ -34,12 +34,17 @@ namespace BaldisBasics
             failSFX = transform.Find("SFX/JumpFail").GetComponent<SimpleSFX>();
             readyGoSFX = transform.Find("SFX/ReadyGoSFX").GetComponent<SimpleSFX>();
             jumpRopeContainer = transform.Find("JumpRope").gameObject;
-            jumpRopeTrigger = transform.Find("JumpRopeZone");
+            jumpRopeTrigger = transform.Find("JumpRopeZone").gameObject;
             wander = transform.Find("Wander").GetComponent<UltEventHolder>();
             reenableZone = GetComponent<DelayedUltEventHolder>();
             rb = GetComponent<Rigidbody>();
 
             Transform failZone = transform.Find("JumpRope/FailZone");
+
+            //Differencer.Track(() => jumpRopeTrigger.activeSelf, () =>
+            //{
+            //    MelonLogger.Msg("JUMP ROPE TRIGGER IS " + (jumpRopeTrigger.activeSelf ? "ON" : "OFF"));
+            //});
 
             // MINIGAME COMPLETED
 
@@ -61,11 +66,11 @@ namespace BaldisBasics
 
             // MINIGAME START
 
-            jumpRopeTrigger.gameObject.AddComponent<Trigger>().OnHit = (Collider hit, GameObject receiver) =>
+            jumpRopeTrigger.AddComponent<Trigger>().OnHit = (Collider hit, GameObject receiver) =>
             {
-                if (hit.transform.root.gameObject.name.Equals("RigManager(bonelab) [0]"))
+                if (hit.transform.root.gameObject.name.Equals("RigManager(bonelab) [0]") && hit.gameObject.name.Equals("Chest"))
                 {
-                    jumpRopeTrigger.gameObject.SetActive(false);
+                    jumpRopeTrigger.SetActive(false);
 
                     caughtPlayer = hit.transform.root;
                     caughtPlayer.GetComponent<RigManager>().Teleport(failZone.position);

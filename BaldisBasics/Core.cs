@@ -1,4 +1,5 @@
 ﻿using MelonLoader;
+using UnityEngine;
 using UnityEngine.AI;
 using Object = UnityEngine.Object;
 
@@ -16,6 +17,14 @@ namespace BaldisBasics
                 foreach (NavMeshAgent agent in Object.FindObjectsOfType<NavMeshAgent>(true))
                 {
                     if (agent.gameObject.name.Contains("Playtime") && agent.GetComponent<PlaytimeController>() == null) agent.gameObject.AddComponent<PlaytimeController>();
+                }
+
+                foreach (BoxCollider col in Object.FindObjectsOfType<BoxCollider>())
+                {
+                    if (col.gameObject.name.Equals("BlueLocker") && col.gameObject.GetComponent<BlueLocker>() == null)
+                    {
+                        col.gameObject.AddComponent<BlueLocker>();
+                    }
                 }
             }, 5);
         }
