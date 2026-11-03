@@ -95,6 +95,7 @@ namespace AMachineOnAMission.Main
             // RIG COLLECTION
             Debug.Log("ATTACHING...");
 
+            rig = transform.GetComponent<RigManager>();
             health = transform.GetComponent<Player_Health>();
             remapRig = transform.Find("RemapHeptaRig").GetComponent<RemapRig>();
             physRig = transform.Find("PhysicsRig");
