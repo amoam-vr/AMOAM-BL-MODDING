@@ -1,13 +1,8 @@
-﻿using System.Text.RegularExpressions;
-using AMachineOnAMission.Utility;
-using BoneLib;
-using Il2CppSLZ.Marrow;
+﻿using AMachineOnAMission.Utility;
 using Il2CppSLZ.Marrow.Warehouse;
-using LabFusion.Player;
 using MelonLoader;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using static Il2CppSLZ.Marrow.UnityExtensions.TransformExtensions;
 using Debug = AMachineOnAMission.Utility.Debug;
 using Object = UnityEngine.Object;
 using Rig = AMachineOnAMission.Utility.Rig;
@@ -22,7 +17,6 @@ namespace AMachineOnAMission.Main
     public class Machine : MelonMod
     {
         private Action FixedUpdateHook;
-        private Difference? avatarSwitch;
         private bool inScene = false;
 
         public override void OnInitializeMelon()
@@ -30,6 +24,7 @@ namespace AMachineOnAMission.Main
             Debug.Log("BEGIN");
 
             FixedUpdateHook += Differencer.UpdateDiffs;
+            FixedUpdateHook += Scheduler.UpdateSchedule;
 
             Differencer.Track(() => SceneManager.sceneCount, () =>
             {

@@ -17,11 +17,11 @@ namespace AMachineOnAMission.Main
         private List<HitCollector> hitCollectors = new();
         private List<ModifiedServo> modifiedServos = new();
         private List<ModifiedJoint> modifiedJoints = new();
-        private List<UltEventHolder> ults;
-        private List<LifeCycleEvents> lifeCycles;
-        private List<RPCVariable> rpcVars;
-        private List<RPCEvent> rpcEvents;
-        private List<Rigidbody> physRBs;
+        private List<UltEventHolder> ults = new();
+        private List<LifeCycleEvents> lifeCycles = new();
+        private List<RPCVariable> rpcVars = new();
+        private List<RPCEvent> rpcEvents = new();
+        private List<Rigidbody> physRBs = new();
         private List<Difference> diffs = new();
 
         private RigManager rig;
@@ -93,6 +93,7 @@ namespace AMachineOnAMission.Main
         public void Start()
         {
             // RIG COLLECTION
+            Debug.Log("ATTACHING...");
 
             health = transform.GetComponent<Player_Health>();
             remapRig = transform.Find("RemapHeptaRig").GetComponent<RemapRig>();
@@ -111,15 +112,15 @@ namespace AMachineOnAMission.Main
             rPhysHand = rightHand.GetComponent<PhysHand>();
 
             physRBs = new(physRig.GetComponentsInChildren<Rigidbody>());
-            ults = new(gameObject.GetComponentsInChildren<UltEventHolder>());
-            rpcVars = new(gameObject.GetComponentsInChildren<RPCVariable>());
-            rpcEvents = new(gameObject.GetComponentsInChildren<RPCEvent>());
-            lifeCycles = new(gameObject.GetComponentsInChildren<LifeCycleEvents>());
+            
+            Debug.Log("ATTACHED");
 
             // AVATAR SWITCH HOOK
 
             diffs.Add(Differencer.Track(() => rig._avatar, () =>
             {
+                Debug.Log("AVATAR IS NOW: " + rig._avatar.name.ToUpper());
+
                 isAMOAM = rig._avatar.name.Contains("AMOAM");
 
                 // STAT MODIFIERS
@@ -143,9 +144,19 @@ namespace AMachineOnAMission.Main
                 {
                     foreach (ModifiedServo ms in modifiedServos) { ms?.Reset(); }
                     foreach (ModifiedJoint mj in modifiedJoints) { mj?.Reset(); }
+
+                    ults.Clear();
+                    rpcVars.Clear();
+                    rpcEvents.Clear();
+                    lifeCycles.Clear();
                 }
                 else
                 {
+                    ults = new(gameObject.GetComponentsInChildren<UltEventHolder>());
+                    rpcVars = new(gameObject.GetComponentsInChildren<RPCVariable>());
+                    rpcEvents = new(gameObject.GetComponentsInChildren<RPCEvent>());
+                    lifeCycles = new(gameObject.GetComponentsInChildren<LifeCycleEvents>());
+
                     foreach (Servo servo in physRig.GetComponentsInChildren<Servo>())
                     {
                         JointDrive extremeJoint = servo.gameObject.name == "Knee" ? extremeKnee : extremeLowerJoint;
