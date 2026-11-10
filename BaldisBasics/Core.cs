@@ -1,4 +1,5 @@
-﻿using MelonLoader;
+﻿using Il2CppSLZ.Marrow.Interaction;
+using MelonLoader;
 using UnityEngine;
 using UnityEngine.AI;
 using Object = UnityEngine.Object;
@@ -17,6 +18,12 @@ namespace BaldisBasics
                 foreach (NavMeshAgent agent in Object.FindObjectsOfType<NavMeshAgent>(true))
                 {
                     if (agent.gameObject.name.Contains("Playtime") && agent.GetComponent<PlaytimeController>() == null) agent.gameObject.AddComponent<PlaytimeController>();
+                    if (agent.gameObject.name.Contains("Principal") && agent.GetComponent<PrincipalController>() == null) agent.gameObject.AddComponent<PrincipalController>();
+                }
+
+                foreach (MarrowEntity me in Object.FindObjectsOfType<MarrowEntity>(true))
+                {
+                    if (me.gameObject.name.Contains("Ruler") && me.GetComponent<RulerController>() == null) me.gameObject.AddComponent<RulerController>();
                 }
 
                 foreach (BoxCollider col in Object.FindObjectsOfType<BoxCollider>())

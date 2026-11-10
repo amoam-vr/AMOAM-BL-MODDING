@@ -149,7 +149,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 383801770396566976}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: faa4e296e5a9d63458b22f3715d61570, type: 3}
   m_Name: 
@@ -5385,6 +5385,9 @@ MonoBehaviour:
   simpleClip:
   - {fileID: 8300000, guid: a14f8d2f6256f404b95dc371b58a9226, type: 3}
   - {fileID: 8300000, guid: e84dea95b396392429a7ae045959d7f9, type: 3}
+  - {fileID: 8300000, guid: b5553b28f4a2a05488dc751fc336e844, type: 3}
+  - {fileID: 8300000, guid: b5553b28f4a2a05488dc751fc336e844, type: 3}
+  - {fileID: 8300000, guid: b5553b28f4a2a05488dc751fc336e844, type: 3}
   spatialBlend: 1
   sourceRadius: 0.2
   volume: 1
@@ -5403,6 +5406,8 @@ GameObject:
   - component: {fileID: 3190083537374231473}
   - component: {fileID: 1964972432398998982}
   - component: {fileID: 289037821656710176}
+  - component: {fileID: 1293535127618482004}
+  - component: {fileID: 4946393900254330021}
   m_Layer: 0
   m_Name: Playtime
   m_TagString: Untagged
@@ -5554,6 +5559,56 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 0}
   _Delay: 15
+--- !u!114 &1293535127618482004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1658118402282039591}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f8ca78b8cb415d4196bb658b9717c1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  onServerJoinedHolder: {fileID: 4946393900254330021}
+  onServerLeftHolder: {fileID: 0}
+--- !u!114 &4946393900254330021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1658118402282039591}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 5865930684402111499}
+      _MethodName: set_enabled
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 3517970458519379425}
+      _MethodName: set_enabled
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &2104853596441925088
 GameObject:
   m_ObjectHideFlags: 0
@@ -6800,7 +6855,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8032667767851111357}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: faa4e296e5a9d63458b22f3715d61570, type: 3}
   m_Name: 

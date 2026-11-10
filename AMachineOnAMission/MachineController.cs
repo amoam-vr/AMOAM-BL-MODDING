@@ -54,6 +54,7 @@ namespace AMachineOnAMission.Main
         private float acceleration = 0.1f;
 
         private bool isAMOAM = false;
+        private bool wasAMOAM = false;
         private bool leftHolding = false;
         private bool rightHolding = false;
         private bool leftPunchCooldown = false;
@@ -90,6 +91,75 @@ namespace AMachineOnAMission.Main
             "Hand (right)"
         };
 
+        private void AvatarSwitch()
+        {
+            Debug.Log("AVATAR IS NOW: " + rig._avatar.name.ToUpper());
+
+            if (!wasAMOAM) return;
+
+            isAMOAM = rig._avatar.name.Contains("AMOAM");
+
+            // STAT MODIFIERS
+
+            health.curr_Health = isAMOAM ? Mathf.Infinity : 10;
+            health.max_Health = isAMOAM ? Mathf.Infinity : 10;
+
+            lPhysHand.maxTorque = isAMOAM ? Mathf.Infinity : 1;
+            lPhysHand._forceMultiplier = isAMOAM ? Mathf.Infinity : 1;
+
+            rPhysHand.maxTorque = isAMOAM ? Mathf.Infinity : 1;
+            rPhysHand._forceMultiplier = isAMOAM ? Mathf.Infinity : 1;
+
+            physicsRig._pelvisForceInternalMult = isAMOAM ? 1000000000 : 1;
+            physicsRig._maxStepHeight = isAMOAM ? 5 : 1;
+            physTorso._spineForceMult = isAMOAM ? 1000000000 : 1;
+
+            // COMPONENT MODIFIERS
+
+            if (!isAMOAM)
+            {
+                foreach (ModifiedServo ms in modifiedServos) { ms?.Reset(); }
+                foreach (ModifiedJoint mj in modifiedJoints) { mj?.Reset(); }
+
+                ults.Clear();
+                rpcVars.Clear();
+                rpcEvents.Clear();
+                lifeCycles.Clear();
+            }
+            else
+            {
+                ults = new(gameObject.GetComponentsInChildren<UltEventHolder>());
+                rpcVars = new(gameObject.GetComponentsInChildren<RPCVariable>());
+                rpcEvents = new(gameObject.GetComponentsInChildren<RPCEvent>());
+                lifeCycles = new(gameObject.GetComponentsInChildren<LifeCycleEvents>());
+
+                foreach (Servo servo in physRig.GetComponentsInChildren<Servo>())
+                {
+                    JointDrive extremeJoint = servo.gameObject.name == "Knee" ? extremeKnee : extremeLowerJoint;
+
+                    foreach (string part in arms)
+                    {
+                        if (servo.gameObject.name == part)
+                        {
+                            extremeJoint = extremeUpperJoint;
+
+                            break;
+                        }
+                    }
+
+                    modifiedServos.Add(new(servo));
+
+                    servo.angularXDriveBase = extremeJoint;
+                    servo.angularYZDriveBase = extremeJoint;
+                    servo.xDriveBase = extremeJoint;
+                    servo.yDriveBase = extremeJoint;
+                    servo.zDriveBase = extremeJoint;
+                }
+            }
+
+            wasAMOAM = isAMOAM;
+        }
+
         public void Start()
         {
             // RIG COLLECTION
@@ -118,70 +188,7 @@ namespace AMachineOnAMission.Main
 
             // AVATAR SWITCH HOOK
 
-            diffs.Add(Differencer.Track(() => rig._avatar, () =>
-            {
-                Debug.Log("AVATAR IS NOW: " + rig._avatar.name.ToUpper());
-
-                isAMOAM = rig._avatar.name.Contains("AMOAM");
-
-                // STAT MODIFIERS
-
-                health.curr_Health = isAMOAM ? Mathf.Infinity : 10;
-                health.max_Health = isAMOAM ? Mathf.Infinity : 10;
-
-                lPhysHand.maxTorque = isAMOAM ? Mathf.Infinity : 1;
-                lPhysHand._forceMultiplier = isAMOAM ? Mathf.Infinity : 1;
-                
-                rPhysHand.maxTorque = isAMOAM ? Mathf.Infinity : 1;
-                rPhysHand._forceMultiplier = isAMOAM ? Mathf.Infinity : 1;
-
-                physicsRig._pelvisForceInternalMult = isAMOAM ? 1000000000 : 1;
-                physicsRig._maxStepHeight = isAMOAM ? 5 : 1;
-                physTorso._spineForceMult = isAMOAM ? 1000000000 : 1;
-
-                // COMPONENT MODIFIERS
-
-                if (!isAMOAM)
-                {
-                    foreach (ModifiedServo ms in modifiedServos) { ms?.Reset(); }
-                    foreach (ModifiedJoint mj in modifiedJoints) { mj?.Reset(); }
-
-                    ults.Clear();
-                    rpcVars.Clear();
-                    rpcEvents.Clear();
-                    lifeCycles.Clear();
-                }
-                else
-                {
-                    ults = new(gameObject.GetComponentsInChildren<UltEventHolder>());
-                    rpcVars = new(gameObject.GetComponentsInChildren<RPCVariable>());
-                    rpcEvents = new(gameObject.GetComponentsInChildren<RPCEvent>());
-                    lifeCycles = new(gameObject.GetComponentsInChildren<LifeCycleEvents>());
-
-                    foreach (Servo servo in physRig.GetComponentsInChildren<Servo>())
-                    {
-                        JointDrive extremeJoint = servo.gameObject.name == "Knee" ? extremeKnee : extremeLowerJoint;
-
-                        foreach (string part in arms)
-                        {
-                            if (servo.gameObject.name == part)
-                            {
-                                extremeJoint = extremeUpperJoint;
-
-                                break;
-                            }
-                        }
-
-                        modifiedServos.Add(new(servo));
-
-                        servo.angularXDriveBase = extremeJoint;
-                        servo.angularYZDriveBase = extremeJoint;
-                        servo.xDriveBase = extremeJoint;
-                        servo.yDriveBase = extremeJoint;
-                        servo.zDriveBase = extremeJoint;
-                    }
-                }
-            }));
+            diffs.Add(Differencer.Track(() => rig._avatar, AvatarSwitch));
 
             // COMPONENT APPLICATION
 
@@ -191,7 +198,7 @@ namespace AMachineOnAMission.Main
 
                 hc.OnHit += (Collision hit, GameObject receiver) =>
                 {
-                    if (transform.root.Equals(hit.transform.root)) return;
+                    if (!isAMOAM || transform.root.Equals(hit.transform.root)) return;
                     
                     foreach (Rigidbody rb in hit.transform.root.GetComponentsInChildren<Rigidbody>())
                     {
@@ -273,6 +280,8 @@ namespace AMachineOnAMission.Main
 
             diffs.Add(Differencer.Track(() => leftHandGrip._forearmJoint, () =>
             {
+                if (!isAMOAM) return;
+                
                 leftHolding = leftHandGrip._forearmJoint != null;
 
                 if (leftHandGrip._forearmJoint != null) ProcessGrip(leftHandGrip._forearmJoint, leftHandGrip.gameObject);
@@ -280,6 +289,8 @@ namespace AMachineOnAMission.Main
 
             diffs.Add(Differencer.Track(() => rightHandGrip._forearmJoint, () =>
             {
+                if (!isAMOAM) return;
+                
                 rightHolding = rightHandGrip._forearmJoint != null;
 
                 if (rightHandGrip._forearmJoint != null) ProcessGrip(rightHandGrip._forearmJoint, rightHandGrip.gameObject);
@@ -287,6 +298,8 @@ namespace AMachineOnAMission.Main
 
             diffs.Add(Differencer.Track(() => rightController.GetAButton(), () =>
             {
+                if (!isAMOAM) return;
+                
                 if (rightController.GetAButton())
                 {
                     jumpCharge = 0;
@@ -303,17 +316,23 @@ namespace AMachineOnAMission.Main
 
             diffs.Add(Differencer.Track(() => leftFistState.Invoke(), () =>
             {
+                if (!isAMOAM) return;
+
                 SetLifeCycle("LeftFistFire", leftFistState());
                 SendRPC("LeftFistFire", leftFistState());
             }));
 
             diffs.Add(Differencer.Track(() => rightFistState.Invoke(), () =>
             {
+                if (!isAMOAM) return;
+                
                 SetLifeCycle("RightFistFire", rightFistState());
                 SendRPC("RightFistFire", rightFistState());
             }));
 
             Debug.Log("RIG COMPLETED");
+
+            AvatarSwitch();
         }
 
         public void FixedUpdate()

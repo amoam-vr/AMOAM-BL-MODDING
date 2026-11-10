@@ -57,6 +57,8 @@ GameObject:
   - component: {fileID: 3084982710110970647}
   - component: {fileID: 2183057407915263292}
   - component: {fileID: 2975277580141454155}
+  - component: {fileID: 6899084951377337746}
+  - component: {fileID: 2250454139359172637}
   m_Layer: 0
   m_Name: Principal
   m_TagString: Untagged
@@ -97,7 +99,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 8
+  m_Speed: 7
   m_Acceleration: 1000
   avoidancePriority: 50
   m_AngularSpeed: 360
@@ -150,6 +152,56 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &6899084951377337746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2669617328401881002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f8ca78b8cb415d4196bb658b9717c1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  onServerJoinedHolder: {fileID: 2250454139359172637}
+  onServerLeftHolder: {fileID: 0}
+--- !u!114 &2250454139359172637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2669617328401881002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 7163340068475251334}
+      _MethodName: set_enabled
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 206290681047393132}
+      _MethodName: set_enabled
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &3989409282427157325
 GameObject:
   m_ObjectHideFlags: 0
@@ -189,7 +241,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3989409282427157325}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: faa4e296e5a9d63458b22f3715d61570, type: 3}
   m_Name: 
@@ -5114,16 +5166,8 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 0}
     - _Target: {fileID: 4768773429750717025}
-      _MethodName: SIMPLEPLAY
-      _PersistentArguments:
-      - _Type: 3
-        _Int: 0
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
+      _MethodName: RANDOMPLAY
+      _PersistentArguments: []
     - _Target: {fileID: 3084982710110970647}
       _MethodName: set_enabled
       _PersistentArguments:
@@ -5181,7 +5225,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4768773429750717031}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -5206,10 +5250,13 @@ MonoBehaviour:
   audioMixerGroup: 0
   simpleClip:
   - {fileID: 8300000, guid: ad72035b72a5f5a4b84f8abae9f20930, type: 3}
+  - {fileID: 8300000, guid: b5553b28f4a2a05488dc751fc336e844, type: 3}
+  - {fileID: 8300000, guid: b5553b28f4a2a05488dc751fc336e844, type: 3}
+  - {fileID: 8300000, guid: b5553b28f4a2a05488dc751fc336e844, type: 3}
   spatialBlend: 1
   sourceRadius: 1
   volume: 1
-  playBehavior: 2
+  playBehavior: 0
 --- !u!1 &4768773430205440452
 GameObject:
   m_ObjectHideFlags: 0
@@ -5260,7 +5307,7 @@ MonoBehaviour:
   simpleClip:
   - {fileID: 8300000, guid: 7eab8f1242333f44ab6925d3c7a23f6e, type: 3}
   spatialBlend: 1
-  sourceRadius: 1
+  sourceRadius: 2
   volume: 1
   playBehavior: 2
 --- !u!1 &4935469923740568760
@@ -5445,7 +5492,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6734983643106569520}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: faa4e296e5a9d63458b22f3715d61570, type: 3}
   m_Name: 
