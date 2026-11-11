@@ -55,7 +55,7 @@ namespace BaldisBasics
 
                         Scheduler.Schedule(() =>
                         {
-                            ownerRig.Teleport(tpHitbox.transform.position);
+                            ownerRig.Teleport(Vector3.Scale(tpHitbox.transform.position, new(1, 0, 1)));
                             
                             Destroy(tpHitbox);
                         }, 0.1f);
