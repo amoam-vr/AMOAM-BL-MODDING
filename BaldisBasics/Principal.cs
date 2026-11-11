@@ -17,19 +17,6 @@ namespace BaldisBasics
         private Text detentionText;
         private GameObject doorLogic;
 
-        private Transform? PlayerChest
-        {
-            get
-            {
-                GameObject chest = GameObject.Find("RigManager(bonelab) [0]/PhysicsRig/Chest");
-
-                if (chest != null) return chest.transform;
-                
-                return null;
-            }
-        }
-        private RemapRig playerRemap => GameObject.Find("RigManager(bonelab) [0]/RemapHeptaRig").GetComponent<RemapRig>();
-
         internal void OnEnable()
         {
             navigator = GetComponent<NavMeshAgent>();
@@ -39,9 +26,9 @@ namespace BaldisBasics
 
             transform.Find("CaptureZone").gameObject.AddComponent<Trigger>().OnHit = (Collider hit, GameObject receiver) =>
             {
-                if (PlayerChest != null && hit.transform.Equals(PlayerChest) && chasingLocalPlayer)
+                if (Player.Chest != null && hit.transform.Equals(Player.Chest) && chasingLocalPlayer)
                 {
-                    GameObject.Find("RigManager(bonelab) [0]").GetComponent<RigManager>().Teleport(new Vector3(3, 0, 7));
+                    Player.Rig.GetComponent<RigManager>().Teleport(new Vector3(3, 0, 7));
 
                     detentionText.gameObject.SetActive(true);
                     doorLogic.SetActive(false);
@@ -57,11 +44,11 @@ namespace BaldisBasics
 
         internal void FixedUpdate()
         {
-            if (PlayerChest == null) return;
+            if (Player.Chest == null || Player.Avatar.Contains("Baldi")) return;
 
             Vector3 sight = transform.position + Vector3.up;
 
-            if (!Physics.Raycast(sight, PlayerChest.position - sight, out RaycastHit raycast, 200, 257)) return;
+            if (!Physics.Raycast(sight, Player.Chest.position - sight, out RaycastHit raycast, 200, 257)) return;
 
             detentionTime = MathF.Max(detentionTime - Time.unscaledDeltaTime, 0);
 
@@ -73,18 +60,18 @@ namespace BaldisBasics
                 doorLogic.SetActive(true);
             }
 
-            if (raycast.collider.transform.root == PlayerChest.root && playerRemap.travState == RemapRig.TraversalState.Jog && !chasingLocalPlayer && detentionTime <= 0)
+            if (raycast.collider.transform.root == Player.Chest.root && Player.RemapRig.travState == RemapRig.TraversalState.Jog && !chasingLocalPlayer && detentionTime <= 0)
             {
                 chasingLocalPlayer = true;
 
-                navigator.destination = PlayerChest.position;
+                navigator.destination = Player.Chest.position;
 
                 noRunning.SIMPLEPLAY();
             }
 
             if (chasingLocalPlayer)
             {
-                navigator.destination = PlayerChest.position;
+                navigator.destination = Player.Chest.position;
             }
         }
     }

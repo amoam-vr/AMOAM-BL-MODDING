@@ -1,8 +1,56 @@
-﻿using MelonLoader;
+﻿using Il2CppSLZ.Marrow;
+using MelonLoader;
 using UnityEngine;
 
 namespace BaldisBasics
 {
+    public static class Player
+    {
+        public static GameObject? Rig
+        {
+            get
+            {
+                return GameObject.Find("RigManager");
+            }
+        }
+
+        public static string Avatar
+        {
+            get
+            {
+                string avt = "";
+
+                if (Rig != null) avt = Rig.GetComponent<RigManager>()._avatar.gameObject.name;
+
+                return avt;
+            }
+        }
+
+        public static RemapRig? RemapRig
+        {
+            get
+            {
+                RemapRig? rr = null;
+
+                if (Rig != null) rr = Rig.transform.Find("RemapHeptaRig").GetComponent<RemapRig>();
+
+                return rr;
+            }
+        }
+
+        public static Transform? Chest
+        {
+            get
+            {
+                Transform? chest = null;
+
+                if (Rig != null) chest = Rig.transform.Find("PhysicsRig/Chest");
+
+                return chest;
+            }
+        }
+    }
+
     public class ScheduledAction
     {
         public Action action;

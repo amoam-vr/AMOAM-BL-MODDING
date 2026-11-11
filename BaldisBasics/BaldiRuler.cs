@@ -16,7 +16,7 @@ namespace BaldisBasics
         private Transform? owner;
         private SimpleSFX slap;
         private float teleportCooldown = 1.5f;
-        private float maxMoveDistance = 4;
+        private float maxMoveDistance = 6;
         private GameObject teleportHitbox;
         
         private RigManager ownerRig => owner.GetComponent<RigManager>();
@@ -46,17 +46,19 @@ namespace BaldisBasics
 
                         slap.SIMPLEPLAY();
 
-                        Physics.Raycast(ownerView.position, ownerView.forward, out RaycastHit raycast, maxMoveDistance, 1);
+                        Physics.Raycast(ownerView.position, ownerView.forward, out RaycastHit raycast, 500, 1);
 
-                        Vector3 tp = Vector3.Scale(raycast.point - (ownerView.forward * 0.5f), new Vector3(1, 0, 1));
+                        Vector3 tp = Vector3.Scale(Vector3.MoveTowards(ownerView.position, raycast.point, maxMoveDistance), new Vector3(1, 0, 1));
 
                         GameObject tpHitbox = Instantiate(teleportHitbox, tp, Quaternion.identity);
+                        tpHitbox.SetActive(true);
 
                         Scheduler.Schedule(() =>
                         {
-                            ownerRig.Teleport(tp);
-                        }, 0.05f);
-
+                            ownerRig.Teleport(tpHitbox.transform.position);
+                            
+                            Destroy(tpHitbox);
+                        }, 0.1f);
                     }
                 };
             }

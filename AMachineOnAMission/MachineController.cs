@@ -95,10 +95,10 @@ namespace AMachineOnAMission.Main
         {
             Debug.Log("AVATAR IS NOW: " + rig._avatar.name.ToUpper());
 
-            if (!wasAMOAM) return;
-
             isAMOAM = rig._avatar.name.Contains("AMOAM");
 
+            if (!wasAMOAM && !isAMOAM) return;
+            
             // STAT MODIFIERS
 
             health.curr_Health = isAMOAM ? Mathf.Infinity : 10;
