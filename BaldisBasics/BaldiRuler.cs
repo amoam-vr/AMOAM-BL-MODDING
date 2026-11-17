@@ -1,4 +1,5 @@
 ﻿using Il2CppSLZ.Marrow;
+using Il2CppSLZ.Marrow.Circuits;
 using Il2CppSLZ.SFX;
 using MelonLoader;
 using UnityEngine;
@@ -17,16 +18,20 @@ namespace BaldisBasics
         private SimpleSFX slap;
         private float teleportCooldown = 1.5f;
         private float maxMoveDistance = 6;
+        private float cachedMoveSpeed = 0;
         private GameObject teleportHitbox;
-        
+        private ValueCircuit notebooks;
+
         private RigManager ownerRig => owner.GetComponent<RigManager>();
         private Transform ownerView => owner.Find("VRControllerRig/TrackingSpace/Headset");
+        private RemapRig ownerRemap => owner.Find("RemapHeptaRig").GetComponent<RemapRig>();
 
         internal void OnEnable()
         {
             grip = transform.Find("Grip").GetComponent<Grip>();
             slap = transform.Find("Slap").GetComponent<SimpleSFX>();
             teleportHitbox = transform.Find("TeleportHitbox").gameObject;
+            notebooks = GameObject.Find("GameManager/ActiveNotebooks").GetComponent<ValueCircuit>();
 
             if (trigger == null)
             {
@@ -42,7 +47,14 @@ namespace BaldisBasics
 
                     if (hit.transform == grip.GetHand().otherHand.transform && teleportCooldown <= 0)
                     {
-                        teleportCooldown = 1.5f;
+                        if (notebooks != null)
+                        {
+                            teleportCooldown = 1.5f - notebooks.Value / 7;
+                        }
+                        else
+                        {
+                            teleportCooldown = 1.5f;
+                        }
 
                         slap.SIMPLEPLAY();
 
@@ -70,10 +82,18 @@ namespace BaldisBasics
                 if (active)
                 {
                     owner = grip.GetHand().transform.root;
+
+                    cachedMoveSpeed = ownerRemap.maxVelocity;
+
+                    ownerRemap.maxVelocity = 0.01f;
                 }
                 else
                 {
+                    if (owner != null) ownerRemap.maxVelocity = cachedMoveSpeed;
+
                     owner = null;
+
+                    cachedMoveSpeed = 0;
                 }
             });
         }

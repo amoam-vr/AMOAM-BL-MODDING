@@ -1,4 +1,5 @@
-﻿using Il2CppSLZ.Marrow.Interaction;
+﻿using Il2CppSLZ.Bonelab;
+using Il2CppSLZ.Marrow.Interaction;
 using MelonLoader;
 using UnityEngine;
 using UnityEngine.AI;
@@ -31,6 +32,14 @@ namespace BaldisBasics
                     if (col.gameObject.name.Equals("BlueLocker") && col.gameObject.GetComponent<BlueLocker>() == null)
                     {
                         col.gameObject.AddComponent<BlueLocker>();
+                    }
+                }
+
+                foreach (LaserCursor cursor in Object.FindObjectsOfType<LaserCursor>())
+                {
+                    if (cursor.gameObject.name == "BaldiCursor")
+                    {
+                        cursor.transform.parent.parent.gameObject.AddComponent<GameManager>();
                     }
                 }
             }, 5);
