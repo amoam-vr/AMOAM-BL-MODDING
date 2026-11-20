@@ -45,6 +45,8 @@ namespace BaldisBasics
                     rig = rig,
                     renderers = renderers
                 });
+
+                BBPlayer.FromRig(rig.transform).hidden = true;
             }
         }
 
@@ -60,6 +62,8 @@ namespace BaldisBasics
                     {
                         r.enabled = true;
                     }
+
+                    BBPlayer.FromRig(hiddenPlayers[hiddenPlr].rig.transform).hidden = false;
 
                     hiddenPlayers.RemoveAt(hiddenPlr);
 

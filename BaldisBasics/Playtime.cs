@@ -5,6 +5,7 @@ using LabFusion.Marrow.Integration;
 using MelonLoader;
 using UnityEngine;
 using UnityEngine.AI;
+using Random = UnityEngine.Random;
 
 namespace BaldisBasics
 {
@@ -15,15 +16,19 @@ namespace BaldisBasics
         private RemapRig? cachedRemap;
         private Difference? jumpRopeState;
         
-        private NavMeshAgent navigator;
+        public NavMeshAgent navigator;
+        public SimpleSFX randomSFX;
+        public GameObject jumpRopeTrigger;
+        public Rigidbody rb;
+        
         private Animator animator;
         private SimpleSFX failSFX;
         private SimpleSFX readyGoSFX;
         private GameObject jumpRopeContainer;
-        private GameObject jumpRopeTrigger;
         private UltEventHolder wander;
         private DelayedUltEventHolder reenableZone;
-        private Rigidbody rb;
+        private Vector3 lastPos = new();
+        private bool canWander = false;
 
         private float cachedPlayerSpeed = 0;
 
@@ -33,6 +38,7 @@ namespace BaldisBasics
             animator = GetComponent<Animator>();
             failSFX = transform.Find("SFX/JumpFail").GetComponent<SimpleSFX>();
             readyGoSFX = transform.Find("SFX/ReadyGoSFX").GetComponent<SimpleSFX>();
+            randomSFX = transform.Find("SFX/Random").GetComponent<SimpleSFX>();
             jumpRopeContainer = transform.Find("JumpRope").gameObject;
             jumpRopeTrigger = transform.Find("JumpRopeZone").gameObject;
             wander = transform.Find("Wander").GetComponent<UltEventHolder>();
@@ -102,6 +108,26 @@ namespace BaldisBasics
                     failSFX.SIMPLEPLAY();
                 }
             };
+        }
+
+        internal void FixedUpdate()
+        {
+            if (Vector3.Distance(transform.position, lastPos) < 0.004f && canWander && BBCore.IsBaldi)
+            {
+                canWander = false;
+
+                Vector3 dest = Vector3.Scale(Random.insideUnitSphere, new(100, 0, 100));
+
+                BBM.Broadcast(string.Format("SYNC_PLAYTIME:_,X:{0},Y:{1},Z:{2}", transform.position.x, transform.position.y, transform.position.z));
+                BBM.Broadcast(string.Format("PLAYTIME_WANDER:_,X:{0},Y:{1},Z:{2}", dest.x, dest.y, dest.z));
+
+                Scheduler.Schedule(() =>
+                {
+                    canWander = true;
+                }, 0.5f);
+            }
+
+            lastPos = transform.position;
         }
 
         internal void OnDisable()
