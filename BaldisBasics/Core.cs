@@ -1,7 +1,9 @@
-﻿using Il2CppSLZ.Bonelab;
+﻿using Il2Cpp;
+using Il2CppSLZ.Bonelab;
 using Il2CppSLZ.Marrow;
 using Il2CppSLZ.Marrow.Interaction;
 using Il2CppSLZ.Marrow.Warehouse;
+using Il2CppSLZ.SFX;
 using LabFusion.Entities;
 using LabFusion.Player;
 using LabFusion.SDK.Modules;
@@ -34,11 +36,16 @@ namespace BaldisBasics
                 {
                     foreach (BBPlayer bbp in players)
                     {
-                        if (bbp.rig.gameObject.name == "RigManager(bonelab) [0]") return bbp;
+                        if (bbp.rig.gameObject.name == "RigManager(bonelab) [0]")
+                        {
+                            me = bbp;
+
+                            break;
+                        }
                     }
                 }
 
-                return null;
+                return me;
             }
         }
 
@@ -59,6 +66,8 @@ namespace BaldisBasics
 
         public static bool IsBaldi => Player.Avatar.Contains("Baldi");
         
+        public int activeNotebooks = 0;
+        
         private bool gameSetup = false;
         private bool gameActive = false;
         private Difference? startButton;
@@ -67,7 +76,9 @@ namespace BaldisBasics
         private List<Transform> rtps;
         private PlaytimeController playtime;
         private PrincipalController principal;
-        private int activeNotebooks = 0;
+        private RulerController ruler;
+        private GameObject exitPhase;
+        private SimpleSFX exitPhaseSFX;
 
         public override void OnInitializeMelon()
         {
@@ -91,11 +102,11 @@ namespace BaldisBasics
 
                 foreach (MarrowEntity me in Object.FindObjectsOfType<MarrowEntity>(true))
                 {
-                    if (me.gameObject.name.Contains("Ruler") && me.GetComponent<RulerController>() == null) me.gameObject.AddComponent<RulerController>();
+                    if (me.gameObject.name.Contains("Ruler") && me.GetComponent<RulerController>() == null) ruler = me.gameObject.AddComponent<RulerController>();
                     if (me.gameObject.name.Contains("Notebook") && me.GetComponent<NotebookController>() == null) me.gameObject.AddComponent<NotebookController>();
                 }
 
-                foreach (BoxCollider col in Object.FindObjectsOfType<BoxCollider>())
+                foreach (BoxCollider col in Object.FindObjectsOfType<BoxCollider>(true))
                 {
                     if (col.gameObject.name.Equals("BlueLocker") && col.gameObject.GetComponent<BlueLocker>() == null)
                     {
@@ -103,19 +114,34 @@ namespace BaldisBasics
                     }
                 }
 
-                foreach (LaserCursor cursor in Object.FindObjectsOfType<LaserCursor>())
+                foreach (LaserCursor cursor in Object.FindObjectsOfType<LaserCursor>(true))
                 {
                     if (cursor.gameObject.name == "BaldiCursor" && !gameSetup)
                     {
                         GameSetup(cursor.transform.parent.parent);
                     }
                 }
+
+                foreach (SimpleSFX sfx in Object.FindObjectsOfType<SimpleSFX>(true))
+                {
+                    if (sfx.gameObject.name == "AllNotebooksComplete" && exitPhaseSFX == null) exitPhaseSFX = sfx;
+                }
+
+                foreach (PlayerTeleport pt in Object.FindObjectsOfType<PlayerTeleport>(true))
+                {
+                    if (pt.gameObject.name == "ExitPhase") exitPhase = pt.gameObject;
+                }
             }, 5);
         }
 
-        public void RegisterNotebook()
+        public void CompleteNotebook()
         {
-            activeNotebooks++;
+            activeNotebooks--;
+
+            if (activeNotebooks <= 0)
+            {
+
+            }
         }
 
         private void GameSetup(Transform manager)
@@ -183,7 +209,7 @@ namespace BaldisBasics
                     playtime.jumpRopeTrigger.SetActive(playtimeWandering);
                     
                     break;
-                case "PLAYTIME_WANDER":
+                case "PLAYTIME_NAVIGATE":
                     playtime.GetComponent<NavMeshAgent>().destination = new(float.Parse(data[1].Value), float.Parse(data[2].Value), float.Parse(data[3].Value));
                     playtime.randomSFX.RANDOMPLAY();
 
@@ -192,10 +218,39 @@ namespace BaldisBasics
                     playtime.transform.position = new(float.Parse(data[1].Value), float.Parse(data[2].Value), float.Parse(data[3].Value));
                     
                     break;
+                case "PRINCIPAL_NAVIGATE":
+                    principal.GetComponent<NavMeshAgent>().destination = new(float.Parse(data[1].Value), float.Parse(data[2].Value), float.Parse(data[3].Value));
+
+                    break;
+                case "PRINCIPAL_CHASING":
+                    bool chasing = bool.Parse(data[0].Value);
+
+                    principal.chasingSomeoneElse = chasing;
+                    break;
                 case "SYNC_PRINCIPAL":
                     principal.transform.position = new(float.Parse(data[1].Value), float.Parse(data[2].Value), float.Parse(data[3].Value));
                     
-                    
+                    break;
+                case "REGISTER_NOTEBOOK":
+                    activeNotebooks++;
+
+                    ruler.rulerSpeed = 0;
+
+                    break;
+                case "NOTEBOOK_FAILED":
+                    ruler.rulerSpeed += 5;
+
+                    break;
+                case "NOTEBOOK_COMPLETED":
+                    ruler.rulerSpeed += 15;
+
+                    activeNotebooks--;
+
+                    if (activeNotebooks <= 0)
+                    {
+
+                    }
+
                     break;
             }
         }

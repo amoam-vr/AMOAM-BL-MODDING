@@ -1,5 +1,4 @@
 ﻿using Il2CppSLZ.Marrow;
-using Il2CppSLZ.Marrow.Circuits;
 using Il2CppSLZ.SFX;
 using MelonLoader;
 using UnityEngine;
@@ -10,6 +9,8 @@ namespace BaldisBasics
     [RegisterTypeInIl2Cpp]
     public class RulerController : MonoBehaviour
     {
+        public float rulerSpeed = 0;
+
         private Grip grip;
         private Difference gripChange;
         private bool active = false;
@@ -20,7 +21,6 @@ namespace BaldisBasics
         private float maxMoveDistance = 6;
         private float cachedMoveSpeed = 0;
         private GameObject teleportHitbox;
-        private ValueCircuit notebooks;
 
         private RigManager ownerRig => owner.GetComponent<RigManager>();
         private Transform ownerView => owner.Find("VRControllerRig/TrackingSpace/Headset");
@@ -31,7 +31,6 @@ namespace BaldisBasics
             grip = transform.Find("Grip").GetComponent<Grip>();
             slap = transform.Find("Slap").GetComponent<SimpleSFX>();
             teleportHitbox = transform.Find("TeleportHitbox").gameObject;
-            notebooks = GameObject.Find("GameManager/ActiveNotebooks").GetComponent<ValueCircuit>();
 
             if (trigger == null)
             {
@@ -47,15 +46,8 @@ namespace BaldisBasics
 
                     if (hit.transform == grip.GetHand().otherHand.transform && teleportCooldown <= 0)
                     {
-                        if (notebooks != null)
-                        {
-                            teleportCooldown = 1.5f - notebooks.Value / 7;
-                        }
-                        else
-                        {
-                            teleportCooldown = 1.5f;
-                        }
-
+                        teleportCooldown = Mathf.Lerp(1.5f, 0.33f, Mathf.Clamp(rulerSpeed, 0, 100) / 100);
+                        
                         slap.SIMPLEPLAY();
 
                         Physics.Raycast(ownerView.position, ownerView.forward, out RaycastHit raycast, 500, 1);

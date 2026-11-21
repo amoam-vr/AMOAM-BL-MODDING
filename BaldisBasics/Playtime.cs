@@ -25,12 +25,15 @@ namespace BaldisBasics
         private SimpleSFX failSFX;
         private SimpleSFX readyGoSFX;
         private GameObject jumpRopeContainer;
-        private UltEventHolder wander;
-        private DelayedUltEventHolder reenableZone;
         private Vector3 lastPos = new();
-        private bool canWander = false;
+        private bool canWander = true;
 
         private float cachedPlayerSpeed = 0;
+
+        private void Sync()
+        {
+            BBM.Broadcast(string.Format("SYNC_PLAYTIME:_,X:{0},Y:{1},Z:{2}", transform.position.x, transform.position.y, transform.position.z));
+        }
 
         internal void OnEnable()
         {
@@ -41,8 +44,6 @@ namespace BaldisBasics
             randomSFX = transform.Find("SFX/Random").GetComponent<SimpleSFX>();
             jumpRopeContainer = transform.Find("JumpRope").gameObject;
             jumpRopeTrigger = transform.Find("JumpRopeZone").gameObject;
-            wander = transform.Find("Wander").GetComponent<UltEventHolder>();
-            reenableZone = GetComponent<DelayedUltEventHolder>();
             rb = GetComponent<Rigidbody>();
 
             Transform failZone = transform.Find("JumpRope/FailZone");
@@ -60,13 +61,7 @@ namespace BaldisBasics
                 {
                     cachedRemap.maxVelocity = cachedPlayerSpeed;
 
-                    navigator.enabled = true;
-                    rb.isKinematic = false;
-
-                    transform.Find("RPCs/MinigameCompleteRPC").GetComponent<RPCVector3>().SetValue(transform.position);
-
-                    wander.Invoke();
-                    reenableZone.Invoke();
+                    BBM.Broadcast("PLAYTIME_WANDERING:True");
                 }
             });
 
@@ -76,6 +71,10 @@ namespace BaldisBasics
             {
                 if (hit.transform.root.gameObject.name.Equals("RigManager(bonelab) [0]") && hit.gameObject.name.Equals("Chest") && !Player.Avatar.Contains("Baldi"))
                 {
+                    BBM.Broadcast("PLAYTIME_WANDERING:False");
+
+                    Sync();
+
                     jumpRopeTrigger.SetActive(false);
 
                     caughtPlayer = hit.transform.root;
@@ -87,9 +86,6 @@ namespace BaldisBasics
 
                     navigator.enabled = false;
                     rb.isKinematic = true;
-
-                    transform.Find("AntiStop").gameObject.SetActive(false);
-                    transform.Find("RPCs/CatchPlayerRPC").GetComponent<RPCVector3>().SetValue(transform.position);
 
                     animator.SetTrigger("StartJumpRope");
                     
@@ -118,8 +114,9 @@ namespace BaldisBasics
 
                 Vector3 dest = Vector3.Scale(Random.insideUnitSphere, new(100, 0, 100));
 
-                BBM.Broadcast(string.Format("SYNC_PLAYTIME:_,X:{0},Y:{1},Z:{2}", transform.position.x, transform.position.y, transform.position.z));
-                BBM.Broadcast(string.Format("PLAYTIME_WANDER:_,X:{0},Y:{1},Z:{2}", dest.x, dest.y, dest.z));
+                Sync();
+
+                BBM.Broadcast(string.Format("PLAYTIME_NAVIGATE:_,X:{0},Y:{1},Z:{2}", dest.x, dest.y, dest.z));
 
                 Scheduler.Schedule(() =>
                 {
