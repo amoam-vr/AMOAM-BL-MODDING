@@ -2,6 +2,7 @@
 using Il2CppSLZ.Bonelab;
 using Il2CppSLZ.Marrow;
 using Il2CppSLZ.Marrow.Interaction;
+using Il2CppSLZ.Marrow.Pool;
 using Il2CppSLZ.Marrow.Warehouse;
 using Il2CppSLZ.SFX;
 using LabFusion.Entities;
@@ -134,16 +135,6 @@ namespace BaldisBasics
             }, 5);
         }
 
-        public void CompleteNotebook()
-        {
-            activeNotebooks--;
-
-            if (activeNotebooks <= 0)
-            {
-
-            }
-        }
-
         private void GameSetup(Transform manager)
         {
             blackboardMenu = manager.Find("Content").gameObject;
@@ -242,13 +233,28 @@ namespace BaldisBasics
 
                     break;
                 case "NOTEBOOK_COMPLETED":
+                    foreach (NotebookController notebook in Object.FindObjectsOfType<NotebookController>(true))
+                    {
+                        if (notebook.gameObject.name.Contains(data[0].Value))
+                        {
+                            Scheduler.Schedule(() =>
+                            {
+                                notebook.GetComponent<Poolee>().Despawn();
+                            }, 1);
+                        }
+                    }
+
                     ruler.rulerSpeed += 15;
 
                     activeNotebooks--;
 
                     if (activeNotebooks <= 0)
                     {
-
+                        Scheduler.Schedule(() =>
+                        {
+                            exitPhase.SetActive(true);
+                            exitPhaseSFX.SIMPLEPLAY();
+                        }, 3);
                     }
 
                     break;
@@ -260,10 +266,6 @@ namespace BaldisBasics
             Scheduler.UpdateSchedule();
             Differencer.UpdateDiffs();
             BBM.UpdateQueue();
-
-            if (!IsBaldi) return;
-            
-
         }
     }
 }
