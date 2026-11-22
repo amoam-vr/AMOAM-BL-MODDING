@@ -1,8 +1,10 @@
 ﻿using System.Text.RegularExpressions;
 using UnityEngine;
+using MelonLoader;
 
 namespace BaldisBasics
 {
+    [RegisterTypeInIl2Cpp]
     internal class NotebookController : MonoBehaviour
     {
         public bool completed = false;
@@ -23,7 +25,7 @@ namespace BaldisBasics
 
             failEvent = Differencer.Track(() => fail.activeSelf, () =>
             {
-                BBM.Broadcast("NOTEBOOK_FAILED");
+                if (fail.activeSelf) BBM.Broadcast("NOTEBOOK_FAILED");
             });
 
             succeedEvent = Differencer.Track(() => succeed.activeSelf, () =>
@@ -33,7 +35,7 @@ namespace BaldisBasics
 
             completeEvent = Differencer.Track(() => complete.activeSelf, () =>
             {
-                BBM.Broadcast("NOTEBOOK_COMPLETED:" + Regex.Replace(gameObject.name, "\\s.*", ""));
+                if (complete.activeSelf) BBM.Broadcast("NOTEBOOK_COMPLETED:" + Regex.Replace(gameObject.name, "\\s.*", ""));
             });
         }
 

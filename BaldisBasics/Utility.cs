@@ -10,7 +10,7 @@ namespace BaldisBasics
         {
             get
             {
-                return GameObject.Find("RigManager");
+                return GameObject.Find("RigManager(bonelab) [0]");
             }
         }
 

@@ -2,7 +2,6 @@
 using Il2CppSLZ.SFX;
 using MelonLoader;
 using UnityEngine;
-using Object = UnityEngine.Object;
 
 namespace BaldisBasics
 {
@@ -37,7 +36,7 @@ namespace BaldisBasics
                 trigger = transform.Find("HitTrigger").gameObject.AddComponent<Trigger>();
                 trigger.OnHit = (Collider hit, GameObject receiver) =>
                 {
-                    if (!active) return;
+                    if (!active || !BBCore.gameActive) return;
 
                     if (hit.transform.root != owner && hit.transform.root.GetComponent<RigManager>() != null)
                     {

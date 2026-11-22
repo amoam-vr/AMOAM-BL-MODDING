@@ -1,6 +1,5 @@
 ﻿using Il2CppSLZ.Marrow;
 using Il2CppSLZ.SFX;
-using Il2CppSystem.Security.Cryptography;
 using MelonLoader;
 using UnityEngine;
 using UnityEngine.AI;
@@ -12,17 +11,35 @@ namespace BaldisBasics
     [RegisterTypeInIl2Cpp]
     public class PrincipalController : MonoBehaviour
     {
+        public NavMeshAgent navigator;
         public bool chasingLocalPlayer = false;
         public bool chasingSomeoneElse = false;
         
-        private NavMeshAgent navigator;
+        
         private SimpleSFX noRunning;
+        private SimpleSFX whistle;
         private Text detentionText;
         private GameObject doorLogic;
         private Vector3 lastPos = new();
         private float detentionTime = 15;
         private bool canWander = true;
+        private bool audioCooldown = false;
         private int chaseSync = 0;
+
+        public void WanderSFX()
+        {
+            if (!audioCooldown)
+            {
+                audioCooldown = true;
+
+                Scheduler.Schedule(() =>
+                {
+                    whistle.RANDOMPLAY();
+
+                    audioCooldown = false;
+                }, 6);
+            }
+        }
 
         private void Sync()
         {
@@ -38,6 +55,7 @@ namespace BaldisBasics
         {
             navigator = GetComponent<NavMeshAgent>();
             noRunning = transform.Find("SFX/NoRunning").GetComponent<SimpleSFX>();
+            whistle = transform.Find("SFX/Whistle").GetComponent<SimpleSFX>();
             detentionText = transform.Find("/Map/Doors/OfficeDoor/Detention/Text").GetComponent<Text>();
             doorLogic = transform.Find("/Map/Doors/OfficeDoor/Logic").gameObject;
 
@@ -81,9 +99,11 @@ namespace BaldisBasics
                 doorLogic.SetActive(true);
             }
 
-            if (raycast.collider.transform.root == Player.Chest.root && Player.RemapRig.travState == RemapRig.TraversalState.Jog && !chasingLocalPlayer && detentionTime <= 0 && !chasingSomeoneElse)
+            if (raycast.collider.transform.root == Player.Chest.root && Player.RemapRig.travState == RemapRig.TraversalState.Jog && !chasingLocalPlayer && detentionTime <= 0 && !chasingSomeoneElse && !BBCore.IsBaldi)
             {
                 BBM.Broadcast("PRINCIPAL_CHASING:True", LabFusion.Network.RelayType.ToOtherClients);
+
+                chasingLocalPlayer = true;
 
                 navigator.destination = Player.Chest.position;
 

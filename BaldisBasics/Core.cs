@@ -66,11 +66,11 @@ namespace BaldisBasics
         public static BBCore Instance;
 
         public static bool IsBaldi => Player.Avatar.Contains("Baldi");
+        public static bool gameActive = false;
         
         public int activeNotebooks = 0;
         
         private bool gameSetup = false;
-        private bool gameActive = false;
         private Difference? startButton;
         private GameObject startGame;
         private GameObject blackboardMenu;
@@ -89,6 +89,8 @@ namespace BaldisBasics
 
             BoneLib.Hooking.OnLevelUnloaded += () =>
             {
+                gameSetup = false;
+                gameActive = false;
                 startButton?.Close();
                 BBPlayer.players.Clear();
             };
@@ -130,7 +132,7 @@ namespace BaldisBasics
 
                 foreach (PlayerTeleport pt in Object.FindObjectsOfType<PlayerTeleport>(true))
                 {
-                    if (pt.gameObject.name == "ExitPhase") exitPhase = pt.gameObject;
+                    if (pt.gameObject.name == "ExitPhase" && exitPhase == null) exitPhase = pt.gameObject;
                 }
             }, 5);
         }
@@ -143,27 +145,8 @@ namespace BaldisBasics
 
             startButton = Differencer.Track(() => startGame.activeSelf, () =>
             {
-                if (startGame.activeSelf && !gameActive && IsBaldi)
-                {
-                    BBM.Broadcast("START_ROUND");
-                }
+                if (startGame.activeSelf && !gameActive && IsBaldi) BBM.Broadcast("START_ROUND");
             });
-
-            for (int plr = 0; plr < 20; plr++)
-            {
-                PlayerID id = PlayerIDManager.GetPlayerID((byte)plr);
-
-                if (id != null)
-                {
-                    NetworkPlayerManager.TryGetPlayer(id, out NetworkPlayer np);
-
-                    BBPlayer.players.Add(new()
-                    {
-                        playerSlot = (byte)plr,
-                        rig = np.MarrowEntity.transform.root
-                    });
-                }
-            }
 
             gameSetup = true;
         }
@@ -173,8 +156,6 @@ namespace BaldisBasics
             switch (data[0].Key)
             {
                 case "START_ROUND":
-                    gameActive = true;
-
                     if (IsBaldi)
                     {
                         foreach (CrateSpawner notebookSpawner in Object.FindObjectsOfType<CrateSpawner>())
@@ -187,10 +168,28 @@ namespace BaldisBasics
                         Player.Rig.GetComponent<RigManager>().Teleport(rtps[UnityEngine.Random.Range(0, 4)]);
                     }
 
+                    for (int plr = 0; plr < 20; plr++)
+                    {
+                        PlayerID id = PlayerIDManager.GetPlayerID((byte)plr);
+
+                        if (id != null)
+                        {
+                            NetworkPlayerManager.TryGetPlayer(id, out NetworkPlayer np);
+
+                            BBPlayer.players.Add(new()
+                            {
+                                playerSlot = (byte)plr,
+                                rig = np.MarrowEntity.transform.root
+                            });
+                        }
+                    }
+
                     playtime.gameObject.SetActive(true);
                     principal.gameObject.SetActive(true);
 
                     blackboardMenu.SetActive(false);
+                    gameActive = true;
+
                     break;
                 case "PLAYTIME_WANDERING":
                     bool playtimeWandering = bool.Parse(data[0].Value);
@@ -201,8 +200,8 @@ namespace BaldisBasics
                     
                     break;
                 case "PLAYTIME_NAVIGATE":
-                    playtime.GetComponent<NavMeshAgent>().destination = new(float.Parse(data[1].Value), float.Parse(data[2].Value), float.Parse(data[3].Value));
-                    playtime.randomSFX.RANDOMPLAY();
+                    playtime.navigator.destination = new(float.Parse(data[1].Value), float.Parse(data[2].Value), float.Parse(data[3].Value));
+                    playtime.WanderSFX();
 
                     break;
                 case "SYNC_PLAYTIME":
@@ -210,7 +209,8 @@ namespace BaldisBasics
                     
                     break;
                 case "PRINCIPAL_NAVIGATE":
-                    principal.GetComponent<NavMeshAgent>().destination = new(float.Parse(data[1].Value), float.Parse(data[2].Value), float.Parse(data[3].Value));
+                    principal.navigator.destination = new(float.Parse(data[1].Value), float.Parse(data[2].Value), float.Parse(data[3].Value));
+                    principal.WanderSFX();
 
                     break;
                 case "PRINCIPAL_CHASING":

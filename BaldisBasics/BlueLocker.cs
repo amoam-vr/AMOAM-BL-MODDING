@@ -17,7 +17,7 @@ namespace BaldisBasics
 
         internal void OnTriggerEnter(Collider hit)
         {
-            if (!hit.gameObject.name.Equals("Chest")) return;
+            if (!hit.gameObject.name.Equals("Chest") || !BBCore.gameActive) return;
 
             RigManager? rig = hit.transform.root.GetComponent<RigManager>();
 

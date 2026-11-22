@@ -27,8 +27,24 @@ namespace BaldisBasics
         private GameObject jumpRopeContainer;
         private Vector3 lastPos = new();
         private bool canWander = true;
+        private bool audioCooldown = false;
 
         private float cachedPlayerSpeed = 0;
+
+        public void WanderSFX()
+        {
+            if (!audioCooldown)
+            {
+                audioCooldown = true;
+
+                Scheduler.Schedule(() =>
+                {
+                    randomSFX.RANDOMPLAY();
+
+                    audioCooldown = false;
+                }, 6);
+            }
+        }
 
         private void Sync()
         {
@@ -71,6 +87,8 @@ namespace BaldisBasics
             {
                 if (hit.transform.root.gameObject.name.Equals("RigManager(bonelab) [0]") && hit.gameObject.name.Equals("Chest") && !Player.Avatar.Contains("Baldi"))
                 {
+                    if (BBPlayer.Me.hidden) return; 
+
                     BBM.Broadcast("PLAYTIME_WANDERING:False");
 
                     Sync();
