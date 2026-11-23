@@ -21,7 +21,7 @@ namespace BaldisBasics
             succeed = transform.Find("Math/SUCCEED").gameObject;
             complete = transform.Find("Math/COMPLETE").gameObject;
 
-            BBM.Broadcast("REGISTER_NOTEBOOK");
+            if (BBCore.IsBaldi) BBM.Broadcast("REGISTER_NOTEBOOK");
 
             failEvent = Differencer.Track(() => fail.activeSelf, () =>
             {

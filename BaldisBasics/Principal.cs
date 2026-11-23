@@ -61,13 +61,13 @@ namespace BaldisBasics
 
             transform.Find("CaptureZone").gameObject.AddComponent<Trigger>().OnHit = (Collider hit, GameObject receiver) =>
             {
-                if (Player.Chest != null && hit.transform.Equals(Player.Chest) && chasingLocalPlayer)
+                if (BBPlayer.Me.chest != null && hit.transform.Equals(BBPlayer.Me.chest) && chasingLocalPlayer)
                 {
                     BBM.Broadcast("PRINCIPAL_CHASING:False");
 
                     Sync();
 
-                    Player.Rig.GetComponent<RigManager>().Teleport(new Vector3(3, 0, 7));
+                    BBPlayer.Me.rig.GetComponent<RigManager>().Teleport(new Vector3(3, 0, 7));
 
                     detentionText.gameObject.SetActive(true);
                     doorLogic.SetActive(false);
@@ -83,11 +83,11 @@ namespace BaldisBasics
 
         internal void FixedUpdate()
         {
-            if (Player.Chest == null) return;
+            if (BBPlayer.Me.chest == null) return;
 
             Vector3 sight = transform.position + Vector3.up;
 
-            if (!Physics.Raycast(sight, Player.Chest.position - sight, out RaycastHit raycast, 200, 257)) return;
+            if (!Physics.Raycast(sight, BBPlayer.Me.chest.position - sight, out RaycastHit raycast, 200, 257)) return;
 
             detentionTime = MathF.Max(detentionTime - Time.unscaledDeltaTime, 0);
 
@@ -99,20 +99,20 @@ namespace BaldisBasics
                 doorLogic.SetActive(true);
             }
 
-            if (raycast.collider.transform.root == Player.Chest.root && Player.RemapRig.travState == RemapRig.TraversalState.Jog && !chasingLocalPlayer && detentionTime <= 0 && !chasingSomeoneElse && !BBCore.IsBaldi)
+            if (raycast.collider.transform.root == BBPlayer.Me.chest.root && BBPlayer.Me.remapRig.travState == RemapRig.TraversalState.Jog && !chasingLocalPlayer && detentionTime <= 0 && !chasingSomeoneElse && !BBCore.IsBaldi)
             {
                 BBM.Broadcast("PRINCIPAL_CHASING:True", LabFusion.Network.RelayType.ToOtherClients);
 
                 chasingLocalPlayer = true;
 
-                navigator.destination = Player.Chest.position;
+                navigator.destination = BBPlayer.Me.chest.position;
 
                 noRunning.SIMPLEPLAY();
             }
 
             if (chasingLocalPlayer)
             {
-                navigator.destination = Player.Chest.position;
+                navigator.destination = BBPlayer.Me.chest.position;
 
                 chaseSync = Mathf.Max(0, chaseSync - 1);
 

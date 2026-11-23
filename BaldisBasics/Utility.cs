@@ -4,52 +4,52 @@ using UnityEngine;
 
 namespace BaldisBasics
 {
-    public static class Player
-    {
-        public static GameObject? Rig
-        {
-            get
-            {
-                return GameObject.Find("RigManager(bonelab) [0]");
-            }
-        }
+    //public static class Player
+    //{
+    //    public static GameObject? Rig
+    //    {
+    //        get
+    //        {
+    //            return GameObject.Find("RigManager(bonelab) [0]");
+    //        }
+    //    }
 
-        public static string Avatar
-        {
-            get
-            {
-                string avt = "";
+    //    public static string Avatar
+    //    {
+    //        get
+    //        {
+    //            string avt = "";
 
-                if (Rig != null) avt = Rig.GetComponent<RigManager>()._avatar.gameObject.name;
+    //            if (Rig != null) avt = Rig.GetComponent<RigManager>()._avatar.gameObject.name;
 
-                return avt;
-            }
-        }
+    //            return avt;
+    //        }
+    //    }
 
-        public static RemapRig? RemapRig
-        {
-            get
-            {
-                RemapRig? rr = null;
+    //    public static RemapRig? RemapRig
+    //    {
+    //        get
+    //        {
+    //            RemapRig? rr = null;
 
-                if (Rig != null) rr = Rig.transform.Find("RemapHeptaRig").GetComponent<RemapRig>();
+    //            if (Rig != null) rr = Rig.transform.Find("RemapHeptaRig").GetComponent<RemapRig>();
 
-                return rr;
-            }
-        }
+    //            return rr;
+    //        }
+    //    }
 
-        public static Transform? Chest
-        {
-            get
-            {
-                Transform? chest = null;
+    //    public static Transform? Chest
+    //    {
+    //        get
+    //        {
+    //            Transform? chest = null;
 
-                if (Rig != null) chest = Rig.transform.Find("PhysicsRig/Chest");
+    //            if (Rig != null) chest = Rig.transform.Find("PhysicsRig/Chest");
 
-                return chest;
-            }
-        }
-    }
+    //            return chest;
+    //        }
+    //    }
+    //}
 
     public class ScheduledAction
     {

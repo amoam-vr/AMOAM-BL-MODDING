@@ -28,6 +28,7 @@ namespace BaldisBasics
         private Vector3 lastPos = new();
         private bool canWander = true;
         private bool audioCooldown = false;
+        private bool catchCooldown = false;
 
         private float cachedPlayerSpeed = 0;
 
@@ -64,11 +65,6 @@ namespace BaldisBasics
 
             Transform failZone = transform.Find("JumpRope/FailZone");
 
-            //Differencer.Track(() => jumpRopeTrigger.activeSelf, () =>
-            //{
-            //    MelonLogger.Msg("JUMP ROPE TRIGGER IS " + (jumpRopeTrigger.activeSelf ? "ON" : "OFF"));
-            //});
-
             // MINIGAME COMPLETED
 
             jumpRopeState = Differencer.Track(() => jumpRopeContainer.activeSelf, () =>
@@ -85,9 +81,11 @@ namespace BaldisBasics
 
             jumpRopeTrigger.AddComponent<Trigger>().OnHit = (Collider hit, GameObject receiver) =>
             {
-                if (hit.transform.root.gameObject.name.Equals("RigManager(bonelab) [0]") && hit.gameObject.name.Equals("Chest") && !Player.Avatar.Contains("Baldi"))
+                if (hit.transform.root.gameObject.name.Equals("RigManager(bonelab) [0]") && hit.gameObject.name.Equals("Chest") && !BBCore.IsBaldi && !catchCooldown)
                 {
-                    if (BBPlayer.Me.hidden) return; 
+                    if (BBPlayer.Me.hidden) return;
+
+                    catchCooldown = true;
 
                     BBM.Broadcast("PLAYTIME_WANDERING:False");
 
@@ -108,6 +106,11 @@ namespace BaldisBasics
                     animator.SetTrigger("StartJumpRope");
                     
                     readyGoSFX.SIMPLEPLAY();
+
+                    Scheduler.Schedule(() =>
+                    {
+                        catchCooldown = false;
+                    }, 1);
                 }
             };
 

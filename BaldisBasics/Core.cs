@@ -3,6 +3,7 @@ using Il2CppSLZ.Bonelab;
 using Il2CppSLZ.Marrow;
 using Il2CppSLZ.Marrow.Interaction;
 using Il2CppSLZ.Marrow.Pool;
+using Il2CppSLZ.Marrow.SceneStreaming;
 using Il2CppSLZ.Marrow.Warehouse;
 using Il2CppSLZ.SFX;
 using LabFusion.Entities;
@@ -25,9 +26,12 @@ namespace BaldisBasics
         public byte playerSlot;
         public bool hidden = false;
         public bool alive = false;
+        public Transform chest;
         public Transform rig;
+        public string avatar => rig.GetComponent<RigManager>()._avatar.gameObject.name;
+        public RemapRig remapRig => rig.Find("RemapHeptaRig").GetComponent<RemapRig>();
         
-        public static BBPlayer? me = null;
+        private static BBPlayer? me = null;
         
         public static BBPlayer? Me
         {
@@ -37,7 +41,7 @@ namespace BaldisBasics
                 {
                     foreach (BBPlayer bbp in players)
                     {
-                        if (bbp.rig.gameObject.name == "RigManager(bonelab) [0]")
+                        if (bbp.rig.gameObject.name.Contains("RigManager(bonelab)"))
                         {
                             me = bbp;
 
@@ -59,18 +63,31 @@ namespace BaldisBasics
 
             return null;
         }
+
+        public static BBPlayer? FromID(byte id)
+        {
+            foreach (BBPlayer bbp in players)
+            {
+                if (bbp.playerSlot == id) return bbp;
+            }
+
+            return null;
+        }
     }
 
     public class BBCore : MelonMod
     {
         public static BBCore Instance;
 
-        public static bool IsBaldi => Player.Avatar.Contains("Baldi");
+        public static bool IsBaldi => BBPlayer.Me.avatar.Contains("Baldi");
         public static bool gameActive = false;
         
         public int activeNotebooks = 0;
-        
+
+        private Transform spawn => Object.FindObjectOfType<PlayerMarker>().transform;
+
         private bool gameSetup = false;
+        private bool exiting = false;
         private Difference? startButton;
         private GameObject startGame;
         private GameObject blackboardMenu;
@@ -80,6 +97,9 @@ namespace BaldisBasics
         private RulerController ruler;
         private GameObject exitPhase;
         private SimpleSFX exitPhaseSFX;
+        private SimpleSFX escapeSFX;
+        private SimpleSFX gameOverSFX;
+        private SimpleSFX deathSFX;
 
         public override void OnInitializeMelon()
         {
@@ -111,9 +131,22 @@ namespace BaldisBasics
 
                 foreach (BoxCollider col in Object.FindObjectsOfType<BoxCollider>(true))
                 {
-                    if (col.gameObject.name.Equals("BlueLocker") && col.gameObject.GetComponent<BlueLocker>() == null)
+                    if (col.gameObject.name.Equals("BlueLocker") && col.gameObject.GetComponent<BlueLocker>() == null) col.gameObject.AddComponent<BlueLocker>();
+                    if (col.gameObject.name.Equals("Exit") && col.gameObject.GetComponent<Trigger>() == null)
                     {
-                        col.gameObject.AddComponent<BlueLocker>();
+                        col.gameObject.AddComponent<Trigger>().OnHit = (Collider hit, GameObject receiver) =>
+                        {
+                            if (exiting && hit.gameObject.name.Equals("Chest"))
+                            {
+                                BBPlayer.Me.rig.GetComponent<RigManager>().Teleport(spawn.position);
+
+                                exiting = false;
+
+                                BBM.Broadcast("PLAYER_ESCAPED:" + PlayerIDManager.LocalSmallID);
+
+                                exitPhase.SetActive(false);
+                            }
+                        };
                     }
                 }
 
@@ -128,13 +161,16 @@ namespace BaldisBasics
                 foreach (SimpleSFX sfx in Object.FindObjectsOfType<SimpleSFX>(true))
                 {
                     if (sfx.gameObject.name == "AllNotebooksComplete" && exitPhaseSFX == null) exitPhaseSFX = sfx;
+                    if (sfx.gameObject.name == "Escape" && escapeSFX == null) escapeSFX = sfx;
+                    if (sfx.gameObject.name == "GameOver" && gameOverSFX == null) gameOverSFX = sfx;
+                    if (sfx.gameObject.name == "Death" && deathSFX == null) deathSFX = sfx;
                 }
 
                 foreach (PlayerTeleport pt in Object.FindObjectsOfType<PlayerTeleport>(true))
                 {
                     if (pt.gameObject.name == "ExitPhase" && exitPhase == null) exitPhase = pt.gameObject;
                 }
-            }, 5);
+            }, 2);
         }
 
         private void GameSetup(Transform manager)
@@ -145,7 +181,7 @@ namespace BaldisBasics
 
             startButton = Differencer.Track(() => startGame.activeSelf, () =>
             {
-                if (startGame.activeSelf && !gameActive && IsBaldi) BBM.Broadcast("START_ROUND");
+                if (startGame.activeSelf && !gameActive) BBM.Broadcast("START_ROUND");
             });
 
             gameSetup = true;
@@ -156,6 +192,29 @@ namespace BaldisBasics
             switch (data[0].Key)
             {
                 case "START_ROUND":
+                    for (int plr = 0; plr < 20; plr++)
+                    {
+                        PlayerID id = PlayerIDManager.GetPlayerID((byte)plr);
+
+                        if (id != null)
+                        {
+                            NetworkPlayerManager.TryGetPlayer(id, out NetworkPlayer np);
+
+                            Transform playerRig = np.MarrowEntity.transform.root;
+
+                            BBPlayer.players.Add(new()
+                            {
+                                playerSlot = (byte)plr,
+                                rig = playerRig,
+                                chest = playerRig.Find("PhysicsRig/Chest")
+                            });
+
+                            MelonLogger.Msg("REGISTERED " + np.Username);
+                        }
+                    }
+
+                    MelonLogger.Msg("LOCAL PLAYER IS " + BBPlayer.Me.avatar.ToUpper());
+
                     if (IsBaldi)
                     {
                         foreach (CrateSpawner notebookSpawner in Object.FindObjectsOfType<CrateSpawner>())
@@ -165,23 +224,7 @@ namespace BaldisBasics
                     }
                     else
                     {
-                        Player.Rig.GetComponent<RigManager>().Teleport(rtps[UnityEngine.Random.Range(0, 4)]);
-                    }
-
-                    for (int plr = 0; plr < 20; plr++)
-                    {
-                        PlayerID id = PlayerIDManager.GetPlayerID((byte)plr);
-
-                        if (id != null)
-                        {
-                            NetworkPlayerManager.TryGetPlayer(id, out NetworkPlayer np);
-
-                            BBPlayer.players.Add(new()
-                            {
-                                playerSlot = (byte)plr,
-                                rig = np.MarrowEntity.transform.root
-                            });
-                        }
+                        BBPlayer.Me.rig.GetComponent<RigManager>().Teleport(rtps[UnityEngine.Random.Range(0, 4)]);
                     }
 
                     playtime.gameObject.SetActive(true);
@@ -196,7 +239,19 @@ namespace BaldisBasics
 
                     playtime.navigator.enabled = playtimeWandering;
                     playtime.rb.isKinematic = !playtimeWandering;
-                    playtime.jumpRopeTrigger.SetActive(playtimeWandering);
+
+                    if (playtimeWandering)
+                    {
+                        Scheduler.Schedule(() =>
+                        {
+                            playtime.jumpRopeTrigger.SetActive(true);
+
+                        }, 15);
+                    }
+                    else
+                    {
+                        playtime.jumpRopeTrigger.SetActive(false);
+                    }
                     
                     break;
                 case "PLAYTIME_NAVIGATE":
@@ -252,13 +307,66 @@ namespace BaldisBasics
                     {
                         Scheduler.Schedule(() =>
                         {
+                            exiting = true;
                             exitPhase.SetActive(true);
                             exitPhaseSFX.SIMPLEPLAY();
                         }, 3);
                     }
 
                     break;
+                case "PLAYER_ESCAPED":
+                    BBPlayer.FromID(byte.Parse(data[0].Value)).alive = false;
+
+                    if (IsBaldi) GameOverCheck();
+
+                    break;
+                case "CATCH_PLAYER":
+                    byte caughtPlayer = byte.Parse(data[0].Value);
+
+                    if (caughtPlayer == PlayerIDManager.LocalSmallID)
+                    {
+                        BBPlayer.Me.rig.GetComponent<Player_Health>().healthMode = Health.HealthMode.Mortal;
+                        BBPlayer.Me.rig.GetComponent<Player_Health>().ApplyKillDamage();
+
+                        deathSFX.SIMPLEPLAY();
+
+                        Scheduler.Schedule(() =>
+                        {
+                            BBPlayer.Me.rig.GetComponent<RigManager>().Teleport(spawn.position);
+                        }, 2);
+
+                        exitPhase.SetActive(false);
+                    }
+
+                    BBPlayer.FromID(caughtPlayer).alive = false;
+
+                    if (IsBaldi) GameOverCheck();
+
+                    break;
+                case "GAME_OVER":
+                    gameActive = false;
+
+                    playtime.gameObject.SetActive(false);
+                    principal.gameObject.SetActive(false);
+
+                    exitPhase.SetActive(false);
+
+                    gameOverSFX.SIMPLEPLAY();
+
+                    break;
             }
+        }
+
+        private void GameOverCheck()
+        {
+            int inGame = BBPlayer.players.Count;
+            
+            foreach (BBPlayer bbp in BBPlayer.players)
+            {
+                if (!bbp.alive) inGame--;
+            }
+
+            if (inGame <= 1 && IsBaldi) BBM.Broadcast("GAME_OVER");
         }
 
         public override void OnFixedUpdate()
@@ -266,6 +374,16 @@ namespace BaldisBasics
             Scheduler.UpdateSchedule();
             Differencer.UpdateDiffs();
             BBM.UpdateQueue();
+        }
+
+        public override void OnUpdate()
+        {
+            if (Input.GetKeyDown(KeyCode.L))
+            {
+                exiting = true;
+                exitPhase.SetActive(true);
+                exitPhaseSFX.SIMPLEPLAY();
+            }
         }
     }
 }

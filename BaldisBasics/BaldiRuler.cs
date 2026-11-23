@@ -13,11 +13,12 @@ namespace BaldisBasics
         private Grip grip;
         private Difference gripChange;
         private bool active = false;
+        private bool catchCooldown = false;
         private Trigger trigger;
         private Transform? owner;
         private SimpleSFX slap;
         private float teleportCooldown = 1.5f;
-        private float maxMoveDistance = 6;
+        private float maxMoveDistance = 7;
         private float cachedMoveSpeed = 0;
         private GameObject teleportHitbox;
 
@@ -38,14 +39,9 @@ namespace BaldisBasics
                 {
                     if (!active || !BBCore.gameActive) return;
 
-                    if (hit.transform.root != owner && hit.transform.root.GetComponent<RigManager>() != null)
-                    {
-                        MelonLogger.Msg("HIT SOMEONE ELSE");
-                    }
-
                     if (hit.transform == grip.GetHand().otherHand.transform && teleportCooldown <= 0)
                     {
-                        teleportCooldown = Mathf.Lerp(1.5f, 0.33f, Mathf.Clamp(rulerSpeed, 0, 100) / 100);
+                        teleportCooldown = Mathf.Lerp(1f, 0.2f, Mathf.Clamp(rulerSpeed, 0, 100) / 100);
                         
                         slap.SIMPLEPLAY();
 
@@ -92,6 +88,26 @@ namespace BaldisBasics
         internal void FixedUpdate()
         {
             teleportCooldown = Mathf.Max(0, teleportCooldown - Time.fixedDeltaTime);
+
+            if (owner != null && BBCore.IsBaldi && !catchCooldown)
+            {
+                foreach (BBPlayer player in BBPlayer.players)
+                {
+                    if (Vector3.Distance(player.chest.position, transform.position) < 0.5f && !player.hidden && player.alive)
+                    {
+                        catchCooldown = true;
+
+                        BBM.Broadcast("CATCH_PLAYER:" + (int)player.playerSlot);
+                        
+                        Scheduler.Schedule(() =>
+                        {
+                            catchCooldown = false;
+                        }, 1);
+
+                        break;
+                    }
+                }
+            }
         }
 
         internal void OnDisable()
