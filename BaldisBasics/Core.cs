@@ -206,7 +206,8 @@ namespace BaldisBasics
                             {
                                 playerSlot = (byte)plr,
                                 rig = playerRig,
-                                chest = playerRig.Find("PhysicsRig/Chest")
+                                chest = playerRig.Find("PhysicsRig/Chest"),
+                                alive = true
                             });
 
                             MelonLogger.Msg("REGISTERED " + np.Username);
@@ -374,16 +375,6 @@ namespace BaldisBasics
             Scheduler.UpdateSchedule();
             Differencer.UpdateDiffs();
             BBM.UpdateQueue();
-        }
-
-        public override void OnUpdate()
-        {
-            if (Input.GetKeyDown(KeyCode.L))
-            {
-                exiting = true;
-                exitPhase.SetActive(true);
-                exitPhaseSFX.SIMPLEPLAY();
-            }
         }
     }
 }
