@@ -293,13 +293,13 @@ namespace BaldisBasics
                     
                     break;
                 case "NOTEBOOK_FAILED":
-                    ruler.rulerSpeed += 5;
-                    MelonLogger.Msg(ruler.rulerSpeed);
+                    MelonLogger.Msg("ATTEMPTING TO SPEED UP " + ruler);
+                    ruler.SpeedUp(5);
 
                     break;
                 case "NOTEBOOK_COMPLETED":
-                    ruler.rulerSpeed += 15;
-                    MelonLogger.Msg(ruler.rulerSpeed);
+                    MelonLogger.Msg("ATTEMPTING TO SPEED UP " + ruler);
+                    ruler.SpeedUp(15);
 
                     activeNotebooks--;
 

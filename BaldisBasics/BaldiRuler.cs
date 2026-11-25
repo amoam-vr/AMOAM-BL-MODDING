@@ -9,7 +9,6 @@ namespace BaldisBasics
     public class RulerController : MonoBehaviour
     {
         public float rulerSpeed = 0;
-        public SimpleSFX? slap;
 
         private Grip grip;
         private Difference gripChange;
@@ -96,7 +95,7 @@ namespace BaldisBasics
             {
                 foreach (BBPlayer player in BBPlayer.players)
                 {
-                    if (Vector3.Distance(player.chest.position, transform.position) < 1f && !player.hidden && player.alive && !player.avatar.Contains("Baldi"))
+                    if (Vector3.Distance(player.chest.position, transform.position) < 1.5f && !player.hidden && player.alive && !player.avatar.Contains("Baldi"))
                     {
                         catchCooldown = true;
 
@@ -120,9 +119,14 @@ namespace BaldisBasics
 
         public void Slap()
         {
-            if (slap == null) slap = transform.Find("Slap").GetComponent<SimpleSFX>();
+            transform.Find("Slap").GetComponent<SimpleSFX>().SIMPLEPLAY();
+        }
 
-            slap.SIMPLEPLAY();
+        public void SpeedUp(int speed)
+        {
+            rulerSpeed = Mathf.Min(100, rulerSpeed + speed);
+            
+            MelonLogger.Msg("NEW RULER SPEED IS" + rulerSpeed);
         }
     }
 }
