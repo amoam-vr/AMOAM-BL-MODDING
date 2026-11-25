@@ -9,18 +9,18 @@ namespace BaldisBasics
     public class RulerController : MonoBehaviour
     {
         public float rulerSpeed = 0;
+        public SimpleSFX? slap;
 
         private Grip grip;
         private Difference gripChange;
-        private bool active = false;
-        private bool catchCooldown = false;
         private Trigger trigger;
         private Transform? owner;
-        private SimpleSFX slap;
-        private float teleportCooldown = 1.5f;
-        private float maxMoveDistance = 7;
-        private float cachedMoveSpeed = 0;
         private GameObject teleportHitbox;
+        private bool active = false;
+        private bool catchCooldown = false;
+        private float teleportCooldown = 0;
+        private float maxMoveDistance = 5;
+        private float cachedMoveSpeed = 0;
 
         private RigManager ownerRig => owner.GetComponent<RigManager>();
         private Transform ownerView => owner.Find("VRControllerRig/TrackingSpace/Headset");
@@ -29,7 +29,7 @@ namespace BaldisBasics
         internal void OnEnable()
         {
             grip = transform.Find("Grip").GetComponent<Grip>();
-            slap = transform.Find("Slap").GetComponent<SimpleSFX>();
+            
             teleportHitbox = transform.Find("TeleportHitbox").gameObject;
 
             if (trigger == null)
@@ -39,11 +39,12 @@ namespace BaldisBasics
                 {
                     if (!active || !BBCore.gameActive) return;
 
-                    if (hit.transform == grip.GetHand().otherHand.transform && teleportCooldown <= 0)
+                    if (hit.transform == grip.GetHand().otherHand.transform && teleportCooldown <= 0 && BBCore.IsBaldi)
                     {
                         teleportCooldown = Mathf.Lerp(1f, 0.2f, Mathf.Clamp(rulerSpeed, 0, 100) / 100);
-                        
-                        slap.SIMPLEPLAY();
+                        MelonLogger.Msg("RULER SPEED IS NOW " + rulerSpeed + " (" + teleportCooldown + " SECONDS)");
+
+                        Slap();
 
                         Physics.Raycast(ownerView.position, ownerView.forward, out RaycastHit raycast, 500, 1);
 
@@ -51,6 +52,8 @@ namespace BaldisBasics
 
                         GameObject tpHitbox = Instantiate(teleportHitbox, tp, Quaternion.identity);
                         tpHitbox.SetActive(true);
+
+                        BBM.Broadcast("RULER_SLAP", LabFusion.Network.RelayType.ToOtherClients);
 
                         Scheduler.Schedule(() =>
                         {
@@ -93,7 +96,7 @@ namespace BaldisBasics
             {
                 foreach (BBPlayer player in BBPlayer.players)
                 {
-                    if (Vector3.Distance(player.chest.position, transform.position) < 0.5f && !player.hidden && player.alive)
+                    if (Vector3.Distance(player.chest.position, transform.position) < 1f && !player.hidden && player.alive && !player.avatar.Contains("Baldi"))
                     {
                         catchCooldown = true;
 
@@ -113,6 +116,13 @@ namespace BaldisBasics
         internal void OnDisable()
         {
             gripChange.Close();
+        }
+
+        public void Slap()
+        {
+            if (slap == null) slap = transform.Find("Slap").GetComponent<SimpleSFX>();
+
+            slap.SIMPLEPLAY();
         }
     }
 }

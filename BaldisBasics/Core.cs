@@ -73,6 +73,12 @@ namespace BaldisBasics
 
             return null;
         }
+
+        public static void Reset()
+        {
+            me = null;
+            players.Clear();
+        }
     }
 
     public class BBCore : MelonMod
@@ -89,17 +95,16 @@ namespace BaldisBasics
         private bool gameSetup = false;
         private bool exiting = false;
         private Difference? startButton;
-        private GameObject startGame;
-        private GameObject blackboardMenu;
-        private List<Transform> rtps;
-        private PlaytimeController playtime;
-        private PrincipalController principal;
-        private RulerController ruler;
-        private GameObject exitPhase;
-        private SimpleSFX exitPhaseSFX;
-        private SimpleSFX escapeSFX;
-        private SimpleSFX gameOverSFX;
-        private SimpleSFX deathSFX;
+        private GameObject? startGame;
+        private GameObject? blackboardMenu;
+        private PlaytimeController? playtime;
+        private PrincipalController? principal;
+        private RulerController? ruler;
+        private GameObject? exitPhase;
+        private SimpleSFX? exitPhaseSFX;
+        private SimpleSFX? escapeSFX;
+        private SimpleSFX? gameOverSFX;
+        private SimpleSFX? deathSFX;
 
         public override void OnInitializeMelon()
         {
@@ -109,10 +114,20 @@ namespace BaldisBasics
 
             BoneLib.Hooking.OnLevelUnloaded += () =>
             {
+                startButton?.Close();
                 gameSetup = false;
                 gameActive = false;
-                startButton?.Close();
-                BBPlayer.players.Clear();
+                startGame = null;
+                blackboardMenu = null;
+                ruler = null;
+                exitPhase = null;
+                exitPhaseSFX = null;
+                escapeSFX = null;
+                gameOverSFX = null;
+                deathSFX = null;
+                playtime = null;
+                principal = null;
+                BBPlayer.Reset();
             };
 
             Scheduler.ScheduleInf(() =>
@@ -152,10 +167,7 @@ namespace BaldisBasics
 
                 foreach (LaserCursor cursor in Object.FindObjectsOfType<LaserCursor>(true))
                 {
-                    if (cursor.gameObject.name == "BaldiCursor" && !gameSetup)
-                    {
-                        GameSetup(cursor.transform.parent.parent);
-                    }
+                    if (cursor.gameObject.name == "BaldiCursor" && !gameSetup) GameSetup(cursor.transform.parent.parent);
                 }
 
                 foreach (SimpleSFX sfx in Object.FindObjectsOfType<SimpleSFX>(true))
@@ -202,37 +214,40 @@ namespace BaldisBasics
 
                             Transform playerRig = np.MarrowEntity.transform.root;
 
-                            BBPlayer.players.Add(new()
+                            BBPlayer newPlayer = new()
                             {
                                 playerSlot = (byte)plr,
                                 rig = playerRig,
                                 chest = playerRig.Find("PhysicsRig/Chest"),
                                 alive = true
-                            });
+                            };
 
+                            MelonLogger.Msg(np.Username + "'S RIG IS " + newPlayer.rig);
+                            MelonLogger.Msg(np.Username + "'S CHEST IS " + newPlayer.chest);
+                            MelonLogger.Msg(np.Username + " IS " + newPlayer.avatar);
                             MelonLogger.Msg("REGISTERED " + np.Username);
+
+                            BBPlayer.players.Add(newPlayer);
                         }
                     }
 
-                    MelonLogger.Msg("LOCAL PLAYER IS " + BBPlayer.Me.avatar.ToUpper());
-
-                    if (IsBaldi)
+                    if (!IsBaldi)
                     {
                         foreach (CrateSpawner notebookSpawner in Object.FindObjectsOfType<CrateSpawner>())
                         {
                             if (notebookSpawner.gameObject.name.Contains("Notebook")) notebookSpawner.SpawnSpawnable();
                         }
-                    }
-                    else
-                    {
-                        BBPlayer.Me.rig.GetComponent<RigManager>().Teleport(rtps[UnityEngine.Random.Range(0, 4)]);
+
+                        BBPlayer.Me.rig.GetComponent<RigManager>().Teleport(GameObject.Find("Map/GameSpawn").transform.position);
                     }
 
                     playtime.gameObject.SetActive(true);
                     principal.gameObject.SetActive(true);
-
                     blackboardMenu.SetActive(false);
+
                     gameActive = true;
+                    activeNotebooks = 7;
+                    ruler.rulerSpeed = 0;
 
                     break;
                 case "PLAYTIME_WANDERING":
@@ -246,7 +261,6 @@ namespace BaldisBasics
                         Scheduler.Schedule(() =>
                         {
                             playtime.jumpRopeTrigger.SetActive(true);
-
                         }, 15);
                     }
                     else
@@ -278,29 +292,14 @@ namespace BaldisBasics
                     principal.transform.position = new(float.Parse(data[1].Value), float.Parse(data[2].Value), float.Parse(data[3].Value));
                     
                     break;
-                case "REGISTER_NOTEBOOK":
-                    activeNotebooks++;
-
-                    ruler.rulerSpeed = 0;
-
-                    break;
                 case "NOTEBOOK_FAILED":
                     ruler.rulerSpeed += 5;
+                    MelonLogger.Msg(ruler.rulerSpeed);
 
                     break;
                 case "NOTEBOOK_COMPLETED":
-                    foreach (NotebookController notebook in Object.FindObjectsOfType<NotebookController>(true))
-                    {
-                        if (notebook.gameObject.name.Contains(data[0].Value))
-                        {
-                            Scheduler.Schedule(() =>
-                            {
-                                notebook.GetComponent<Poolee>().Despawn();
-                            }, 1);
-                        }
-                    }
-
                     ruler.rulerSpeed += 15;
+                    MelonLogger.Msg(ruler.rulerSpeed);
 
                     activeNotebooks--;
 
@@ -312,6 +311,17 @@ namespace BaldisBasics
                             exitPhase.SetActive(true);
                             exitPhaseSFX.SIMPLEPLAY();
                         }, 3);
+                    }
+
+                    foreach (NotebookController notebook in Object.FindObjectsOfType<NotebookController>(true))
+                    {
+                        if (notebook.gameObject.name.Contains(data[0].Value))
+                        {
+                            Scheduler.Schedule(() =>
+                            {
+                                notebook.GetComponent<Poolee>().Despawn();
+                            }, 1);
+                        }
                     }
 
                     break;
@@ -354,6 +364,10 @@ namespace BaldisBasics
 
                     gameOverSFX.SIMPLEPLAY();
 
+                    break;
+                case "RULER_SLAP":
+                    if (!IsBaldi) ruler.Slap();
+                    
                     break;
             }
         }

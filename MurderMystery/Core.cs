@@ -43,6 +43,16 @@ namespace MurderMystery.Core
 
     public class MurderMystery : MelonMod
     {
+        private Page mainPage;
 
+        public override void OnInitializeMelon()
+        {
+            mainPage = Page.Root.CreatePage("Murder Mystery", new(1, 0, 0));
+            mainPage.CreateFunction("START GAME", new(0, 1, 0), () =>
+            {
+
+            });
+
+        }
     }
 }
