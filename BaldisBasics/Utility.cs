@@ -1,4 +1,5 @@
-﻿using Il2CppSLZ.Marrow;
+﻿using System.Reflection;
+using Il2CppSLZ.Marrow;
 using MelonLoader;
 using UnityEngine;
 
@@ -143,6 +144,20 @@ namespace BaldisBasics
             diffs.Add(newDiff);
 
             return newDiff;
+        }
+    }
+
+    internal class BundleLoader
+    {
+        public static AssetBundle LoadBundle(string bundleName)
+        {
+            Stream? stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(bundleName);
+
+            MemoryStream ms = new();
+
+            stream.CopyTo(ms);
+
+            return AssetBundle.LoadFromMemory(ms.ToArray());
         }
     }
 

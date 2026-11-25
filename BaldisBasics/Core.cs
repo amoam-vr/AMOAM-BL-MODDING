@@ -1,4 +1,5 @@
 ﻿using Il2Cpp;
+using Il2CppInterop.Runtime;
 using Il2CppSLZ.Bonelab;
 using Il2CppSLZ.Marrow;
 using Il2CppSLZ.Marrow.Interaction;
@@ -114,7 +115,6 @@ namespace BaldisBasics
 
             BoneLib.Hooking.OnLevelUnloaded += () =>
             {
-                startButton?.Close();
                 gameSetup = false;
                 gameActive = false;
                 startGame = null;
@@ -127,6 +127,9 @@ namespace BaldisBasics
                 deathSFX = null;
                 playtime = null;
                 principal = null;
+
+                startButton?.Close();
+
                 BBPlayer.Reset();
             };
 
@@ -249,6 +252,17 @@ namespace BaldisBasics
                     activeNotebooks = 7;
                     ruler.rulerSpeed = 0;
 
+                    AssetBundle audio = BundleLoader.LoadBundle("BaldisBasics.bb_audio.bundle");
+
+                    List<AudioClip> audios = new();
+
+                    foreach (Object sound in audio.LoadAllAssets(Il2CppType.Of<AudioClip>()))
+                    {
+                        audios.Add(sound.Cast<AudioClip>());
+                    }
+
+                    AudioPlayer.SpawnAudio(audios);
+
                     break;
                 case "PLAYTIME_WANDERING":
                     bool playtimeWandering = bool.Parse(data[0].Value);
@@ -293,12 +307,10 @@ namespace BaldisBasics
                     
                     break;
                 case "NOTEBOOK_FAILED":
-                    MelonLogger.Msg("ATTEMPTING TO SPEED UP " + ruler);
                     ruler.SpeedUp(5);
 
                     break;
                 case "NOTEBOOK_COMPLETED":
-                    MelonLogger.Msg("ATTEMPTING TO SPEED UP " + ruler);
                     ruler.SpeedUp(15);
 
                     activeNotebooks--;
@@ -366,7 +378,7 @@ namespace BaldisBasics
 
                     break;
                 case "RULER_SLAP":
-                    if (!IsBaldi) ruler.Slap();
+                    if (!IsBaldi) AudioPlayer.Play("Ruler", Object.FindObjectOfType<RulerController>().transform.position);
                     
                     break;
             }

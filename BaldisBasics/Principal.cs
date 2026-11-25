@@ -43,12 +43,12 @@ namespace BaldisBasics
 
         private void Sync()
         {
-            BBM.Broadcast(string.Format("SYNC_PRINCIPAL:_,X:{0},Y:{1},Z:{2}", transform.position.x, transform.position.y, transform.position.z));
+            BBM.Broadcast(string.Format("SYNC_PRINCIPAL:_,X:{0},Y:{1},Z:{2}", transform.position.x, transform.position.y, transform.position.z), LabFusion.Network.RelayType.ToOtherClients);
         }
 
         private void SyncNav(Vector3 goTo)
         {
-            BBM.Broadcast(string.Format("PRINCIPAL_NAVIGATE:_,X:{0},Y:{1},Z:{2}", goTo.x, goTo.y, goTo.z));
+            BBM.Broadcast(string.Format("PRINCIPAL_NAVIGATE:_,X:{0},Y:{1},Z:{2}", goTo.x, goTo.y, goTo.z), LabFusion.Network.RelayType.ToOtherClients);
         }
 
         internal void OnEnable()
@@ -118,9 +118,8 @@ namespace BaldisBasics
 
                 if (chaseSync <= 0)
                 {
-                    chaseSync = 10;
+                    chaseSync = 25;
 
-                    Sync();
                     SyncNav(navigator.destination);
                 }
             }

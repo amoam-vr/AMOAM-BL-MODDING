@@ -8,7 +8,7 @@ namespace BaldisBasics
     [RegisterTypeInIl2Cpp]
     public class RulerController : MonoBehaviour
     {
-        public float rulerSpeed = 0;
+        public int rulerSpeed = 0;
 
         private Grip grip;
         private Difference gripChange;
@@ -20,6 +20,7 @@ namespace BaldisBasics
         private float teleportCooldown = 0;
         private float maxMoveDistance = 5;
         private float cachedMoveSpeed = 0;
+        private Func<int> rulerSpeedRef;
 
         private RigManager ownerRig => owner.GetComponent<RigManager>();
         private Transform ownerView => owner.Find("VRControllerRig/TrackingSpace/Headset");
@@ -27,6 +28,8 @@ namespace BaldisBasics
 
         internal void OnEnable()
         {
+            rulerSpeedRef = () => rulerSpeed;
+
             grip = transform.Find("Grip").GetComponent<Grip>();
             
             teleportHitbox = transform.Find("TeleportHitbox").gameObject;
@@ -40,10 +43,10 @@ namespace BaldisBasics
 
                     if (hit.transform == grip.GetHand().otherHand.transform && teleportCooldown <= 0 && BBCore.IsBaldi)
                     {
-                        teleportCooldown = Mathf.Lerp(1f, 0.2f, Mathf.Clamp(rulerSpeed, 0, 100) / 100);
-                        MelonLogger.Msg("RULER SPEED IS NOW " + rulerSpeed + " (" + teleportCooldown + " SECONDS)");
+                        teleportCooldown = Mathf.Lerp(1f, 0.2f, Mathf.Clamp(rulerSpeedRef.Invoke(), 0, 100) / 100);
+                        MelonLogger.Msg("RULER SPEED IS NOW " + rulerSpeedRef.Invoke() + " (" + teleportCooldown + " SECONDS)");
 
-                        Slap();
+                        transform.Find("Slap").GetComponent<SimpleSFX>().SIMPLEPLAY();
 
                         Physics.Raycast(ownerView.position, ownerView.forward, out RaycastHit raycast, 500, 1);
 
@@ -117,16 +120,9 @@ namespace BaldisBasics
             gripChange.Close();
         }
 
-        public void Slap()
-        {
-            transform.Find("Slap").GetComponent<SimpleSFX>().SIMPLEPLAY();
-        }
-
         public void SpeedUp(int speed)
         {
             rulerSpeed = Mathf.Min(100, rulerSpeed + speed);
-            
-            MelonLogger.Msg("NEW RULER SPEED IS" + rulerSpeed);
         }
     }
 }
