@@ -88,24 +88,23 @@ namespace BaldisBasics
 
         public static bool IsBaldi => BBPlayer.Me.avatar.Contains("Baldi");
         public static bool gameActive = false;
-        
-        public int activeNotebooks = 0;
+        public static int activeNotebooks = 0;
 
-        private Transform spawn => Object.FindObjectOfType<PlayerMarker>().transform;
+        private static Transform spawn => Object.FindObjectOfType<PlayerMarker>().transform;
 
-        private bool gameSetup = false;
-        private bool exiting = false;
-        private Difference? startButton;
-        private GameObject? startGame;
-        private GameObject? blackboardMenu;
-        private PlaytimeController? playtime;
-        private PrincipalController? principal;
-        private RulerController? ruler;
-        private GameObject? exitPhase;
-        private SimpleSFX? exitPhaseSFX;
-        private SimpleSFX? escapeSFX;
-        private SimpleSFX? gameOverSFX;
-        private SimpleSFX? deathSFX;
+        private static bool gameSetup = false;
+        private static bool exiting = false;
+        private static Difference? startButton;
+        private static GameObject? startGame;
+        private static GameObject? blackboardMenu;
+        private static PlaytimeController? playtime;
+        private static PrincipalController? principal;
+        private static RulerController? ruler;
+        private static GameObject? exitPhase;
+        private static SimpleSFX? exitPhaseSFX;
+        private static SimpleSFX? escapeSFX;
+        private static SimpleSFX? gameOverSFX;
+        private static SimpleSFX? deathSFX;
 
         public override void OnInitializeMelon()
         {
@@ -250,7 +249,7 @@ namespace BaldisBasics
 
                     gameActive = true;
                     activeNotebooks = 7;
-                    ruler.rulerSpeed = 0;
+                    RulerController.rulerSpeed = 0;
 
                     AssetBundle audio = BundleLoader.LoadBundle("BaldisBasics.bb_audio.bundle");
 
@@ -378,7 +377,7 @@ namespace BaldisBasics
 
                     break;
                 case "RULER_SLAP":
-                    if (!IsBaldi) AudioPlayer.Play("Ruler", Object.FindObjectOfType<RulerController>().transform.position);
+                    if (!IsBaldi) RulerController.slap.SIMPLEPLAY();
                     
                     break;
             }
@@ -401,6 +400,18 @@ namespace BaldisBasics
             Scheduler.UpdateSchedule();
             Differencer.UpdateDiffs();
             BBM.UpdateQueue();
+        }
+
+        public override void OnUpdate()
+        {
+            if (Input.GetKeyDown(KeyCode.N))
+            {
+                MelonLogger.Msg("SPEEDING UP");
+
+                ruler.SpeedUp(5);
+
+                MelonLogger.Msg("SPEED: " + RulerController.rulerSpeed);
+            }
         }
     }
 }

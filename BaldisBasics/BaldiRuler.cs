@@ -8,7 +8,10 @@ namespace BaldisBasics
     [RegisterTypeInIl2Cpp]
     public class RulerController : MonoBehaviour
     {
-        public int rulerSpeed = 0;
+        public static int rulerSpeed = 0;
+        public static SimpleSFX slap;
+        
+        private static float teleportCooldown = 0;
 
         private Grip grip;
         private Difference gripChange;
@@ -17,10 +20,8 @@ namespace BaldisBasics
         private GameObject teleportHitbox;
         private bool active = false;
         private bool catchCooldown = false;
-        private float teleportCooldown = 0;
         private float maxMoveDistance = 5;
         private float cachedMoveSpeed = 0;
-        private Func<int> rulerSpeedRef;
 
         private RigManager ownerRig => owner.GetComponent<RigManager>();
         private Transform ownerView => owner.Find("VRControllerRig/TrackingSpace/Headset");
@@ -28,10 +29,9 @@ namespace BaldisBasics
 
         internal void OnEnable()
         {
-            rulerSpeedRef = () => rulerSpeed;
-
             grip = transform.Find("Grip").GetComponent<Grip>();
-            
+            slap = transform.Find("Slap").GetComponent<SimpleSFX>();
+
             teleportHitbox = transform.Find("TeleportHitbox").gameObject;
 
             if (trigger == null)
@@ -43,10 +43,10 @@ namespace BaldisBasics
 
                     if (hit.transform == grip.GetHand().otherHand.transform && teleportCooldown <= 0 && BBCore.IsBaldi)
                     {
-                        teleportCooldown = Mathf.Lerp(1f, 0.2f, Mathf.Clamp(rulerSpeedRef.Invoke(), 0, 100) / 100);
-                        MelonLogger.Msg("RULER SPEED IS NOW " + rulerSpeedRef.Invoke() + " (" + teleportCooldown + " SECONDS)");
+                        teleportCooldown = Mathf.Lerp(1f, 0.2f, ((float)Mathf.Clamp(rulerSpeed, 0, 100)) / 100);
+                        MelonLogger.Msg("RULER SPEED IS NOW " + rulerSpeed + " (" + teleportCooldown + " SECONDS)");
 
-                        transform.Find("Slap").GetComponent<SimpleSFX>().SIMPLEPLAY();
+                        slap.SIMPLEPLAY();
 
                         Physics.Raycast(ownerView.position, ownerView.forward, out RaycastHit raycast, 500, 1);
 
