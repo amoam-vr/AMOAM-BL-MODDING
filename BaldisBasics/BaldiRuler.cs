@@ -20,7 +20,7 @@ namespace BaldisBasics
         private GameObject teleportHitbox;
         private bool active = false;
         private bool catchCooldown = false;
-        private float maxMoveDistance = 5;
+        private float maxMoveDistance = 4f;
         private float cachedMoveSpeed = 0;
 
         private RigManager ownerRig => owner.GetComponent<RigManager>();
@@ -43,7 +43,7 @@ namespace BaldisBasics
 
                     if (hit.transform == grip.GetHand().otherHand.transform && teleportCooldown <= 0 && BBCore.IsBaldi)
                     {
-                        teleportCooldown = Mathf.Lerp(1f, 0.2f, ((float)Mathf.Clamp(rulerSpeed, 0, 100)) / 100);
+                        teleportCooldown = Mathf.Lerp(1.5f, 0.5f, ((float)Mathf.Clamp(rulerSpeed, 0, 100)) / 100);
                         MelonLogger.Msg("RULER SPEED IS NOW " + rulerSpeed + " (" + teleportCooldown + " SECONDS)");
 
                         slap.SIMPLEPLAY();

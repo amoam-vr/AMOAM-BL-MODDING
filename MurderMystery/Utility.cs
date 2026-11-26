@@ -1,7 +1,8 @@
-﻿using MelonLoader;
+﻿using System.Reflection;
+using MelonLoader;
 using UnityEngine;
 
-namespace MurderMystery.Utility
+namespace MurderMystery
 {
     internal class Difference
     {
@@ -153,6 +154,20 @@ namespace MurderMystery.Utility
             schedule.Add(infSchedule);
 
             return infSchedule;
+        }
+    }
+
+    internal class BundleLoader
+    {
+        public static AssetBundle LoadBundle(string bundleName)
+        {
+            Stream? stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(bundleName);
+
+            MemoryStream ms = new();
+
+            stream.CopyTo(ms);
+
+            return AssetBundle.LoadFromMemory(ms.ToArray());
         }
     }
 }

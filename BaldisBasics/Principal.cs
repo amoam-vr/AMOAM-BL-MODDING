@@ -41,14 +41,14 @@ namespace BaldisBasics
             }
         }
 
-        private void Sync()
+        private void Sync(bool others)
         {
-            BBM.Broadcast(string.Format("SYNC_PRINCIPAL:_,X:{0},Y:{1},Z:{2}", transform.position.x, transform.position.y, transform.position.z), LabFusion.Network.RelayType.ToOtherClients);
+            BBM.Broadcast(string.Format("SYNC_PRINCIPAL:_,X:{0},Y:{1},Z:{2}", transform.position.x, transform.position.y, transform.position.z), others ? LabFusion.Network.RelayType.ToOtherClients : LabFusion.Network.RelayType.ToClients);
         }
 
-        private void SyncNav(Vector3 goTo)
+        private void SyncNav(Vector3 goTo, bool others)
         {
-            BBM.Broadcast(string.Format("PRINCIPAL_NAVIGATE:_,X:{0},Y:{1},Z:{2}", goTo.x, goTo.y, goTo.z), LabFusion.Network.RelayType.ToOtherClients);
+            BBM.Broadcast(string.Format("PRINCIPAL_NAVIGATE:_,X:{0},Y:{1},Z:{2}", goTo.x, goTo.y, goTo.z), others ? LabFusion.Network.RelayType.ToOtherClients : LabFusion.Network.RelayType.ToClients);
         }
 
         internal void OnEnable()
@@ -120,7 +120,7 @@ namespace BaldisBasics
                 {
                     chaseSync = 25;
 
-                    SyncNav(navigator.destination);
+                    SyncNav(navigator.destination, true);
                 }
             }
 
@@ -130,8 +130,8 @@ namespace BaldisBasics
 
                 Vector3 dest = Vector3.Scale(Random.insideUnitSphere, new(100, 0, 100));
 
-                Sync();
-                SyncNav(dest);
+                Sync(false);
+                SyncNav(dest, false);
 
                 Scheduler.Schedule(() =>
                 {

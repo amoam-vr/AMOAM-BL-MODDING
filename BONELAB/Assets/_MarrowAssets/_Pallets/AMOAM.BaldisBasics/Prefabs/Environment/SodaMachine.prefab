@@ -130,7 +130,6 @@ Transform:
   - {fileID: 1732779021184613647}
   - {fileID: 3836572782461561228}
   - {fileID: 3418087844722033521}
-  - {fileID: 7438565316834152007}
   - {fileID: 469659466309524755}
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -332,99 +331,6 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 5659151683088779973, guid: cc6ad21b36ca60c45ac82eadb7523df4, type: 3}
---- !u!1 &4288025165862267137
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7438565316834152007}
-  - component: {fileID: 5687484706870740535}
-  m_Layer: 0
-  m_Name: Dispense
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &7438565316834152007
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4288025165862267137}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1732779020092576342}
-  m_RootOrder: 3
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5687484706870740535
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4288025165862267137}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 003c25630808c7243847bd9149749434, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _AwakeEvent:
-    _PersistentCalls: []
-  _StartEvent:
-    _PersistentCalls: []
-  _EnableEvent:
-    _PersistentCalls:
-    - _Target: {fileID: 4288025165862267137}
-      _MethodName: SetActive
-      _PersistentArguments:
-      - _Type: 1
-        _Int: 0
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 7573249643559165220}
-      _MethodName: SetActive
-      _PersistentArguments:
-      - _Type: 1
-        _Int: 1
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 7509600624926871486}
-      _MethodName: SpawnSpawnable
-      _PersistentArguments: []
-    - _Target: {fileID: 5267756510206903302}
-      _MethodName: SIMPLEPLAY
-      _PersistentArguments:
-      - _Type: 3
-        _Int: 0
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 8412969317140093251}
-      _MethodName: Invoke
-      _PersistentArguments: []
-  _DisableEvent:
-    _PersistentCalls: []
-  _DestroyEvent:
-    _PersistentCalls: []
 --- !u!1 &5703762846494256555
 GameObject:
   m_ObjectHideFlags: 0
@@ -602,7 +508,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1732779020092576342}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7509600624926871486
 MonoBehaviour:
@@ -774,63 +680,40 @@ MonoBehaviour:
   _zone: {fileID: 5097599976974033756}
   activatorTags:
     _tags: []
-    _operator: 1
-    _crates: []
+    _operator: 0
+    _crates:
+    - _barcode:
+        _id: AMOAM.BaldisBasics.Spawnable.Quarter
   onZoneEnter:
     _PersistentCalls:
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null.GetName
-      _PersistentArguments:
-      - _Type: 14
-        _Int: 0
-        _String: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: System.Text.RegularExpressions.Regex, System, Version=4.0.0.0,
-        Culture=neutral, PublicKeyToken=b77a5c561934e089.IsMatch
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 0
-        _String: 
-        _X: 2
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 2
-        _Int: 0
-        _String: 'Quarter '
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 4
-        _Int: 0
-        _String: System.Text.RegularExpressions.RegexOptions, System, Version=4.0.0.0,
-          Culture=neutral, PublicKeyToken=b77a5c561934e089
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 4288025165862267137}
+    - _Target: {fileID: 7573249643559165220}
       _MethodName: SetActive
       _PersistentArguments:
-      - _Type: 15
+      - _Type: 1
         _Int: 1
         _String: 
-        _X: 1
+        _X: 0
         _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 7509600624926871486}
+      _MethodName: SpawnSpawnable
+      _PersistentArguments: []
+    - _Target: {fileID: 5267756510206903302}
+      _MethodName: SIMPLEPLAY
+      _PersistentArguments:
+      - _Type: 3
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 8412969317140093251}
+      _MethodName: Invoke
+      _PersistentArguments: []
   onZoneEnterOneShot:
     _PersistentCalls: []
   onZoneExit:

@@ -251,17 +251,6 @@ namespace BaldisBasics
                     activeNotebooks = 7;
                     RulerController.rulerSpeed = 0;
 
-                    AssetBundle audio = BundleLoader.LoadBundle("BaldisBasics.bb_audio.bundle");
-
-                    List<AudioClip> audios = new();
-
-                    foreach (Object sound in audio.LoadAllAssets(Il2CppType.Of<AudioClip>()))
-                    {
-                        audios.Add(sound.Cast<AudioClip>());
-                    }
-
-                    AudioPlayer.SpawnAudio(audios);
-
                     break;
                 case "PLAYTIME_WANDERING":
                     bool playtimeWandering = bool.Parse(data[0].Value);
@@ -306,11 +295,11 @@ namespace BaldisBasics
                     
                     break;
                 case "NOTEBOOK_FAILED":
-                    ruler.SpeedUp(5);
+                    ruler.SpeedUp(3);
 
                     break;
                 case "NOTEBOOK_COMPLETED":
-                    ruler.SpeedUp(15);
+                    ruler.SpeedUp(10);
 
                     activeNotebooks--;
 
@@ -400,18 +389,6 @@ namespace BaldisBasics
             Scheduler.UpdateSchedule();
             Differencer.UpdateDiffs();
             BBM.UpdateQueue();
-        }
-
-        public override void OnUpdate()
-        {
-            if (Input.GetKeyDown(KeyCode.N))
-            {
-                MelonLogger.Msg("SPEEDING UP");
-
-                ruler.SpeedUp(5);
-
-                MelonLogger.Msg("SPEED: " + RulerController.rulerSpeed);
-            }
         }
     }
 }
