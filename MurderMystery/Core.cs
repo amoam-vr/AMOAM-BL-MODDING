@@ -68,7 +68,9 @@ namespace MurderMystery
             
             gameStateBtn = mainPage.CreateFunction("START GAME", new(0, 1, 0), () =>
             {
-                SetGameState(!gameRunning);
+                ShuffleRoles(PlayerIDManager.PlayerCount);
+
+                MMM.Broadcast("SET_GAME:");
             });
 
             mainPage.CreateInt("Murderers", new(0.7f, 0.1f, 0.1f), murdererCount, 1, 1, 10, newMurderers =>
@@ -80,9 +82,15 @@ namespace MurderMystery
             {
                 detectiveCount = newDetectives;
             });
+
+            AssetBundle icons = BundleLoader.LoadBundle("MurderMystery.mm_icons.bundle");
+
+            survivorIcon = icons.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Innocent_Icon.png");
+            detectiveIcon = icons.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Detective_Icon.png");
+            murdererIcon = icons.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Murderer_Icon.png");
         }
 
-        private void SetGameState(bool running)
+        private static void SetGameState(bool running, List<int> roles)
         {
             gameRunning = running;
             gameStateBtn.ElementColor = gameRunning ? new(1, 0, 0) : new(0, 1, 0);
@@ -103,65 +111,8 @@ namespace MurderMystery
                             id = (byte)plr,
                             alive = true,
                             rig = np.MarrowEntity.transform.root,
-                            role = 0
+                            role = roles[plr]
                         };
-                    }
-                }
-
-                for (int det = 0; det < detectiveCount; det++)
-                {
-                    int assignAttempts = 50;
-
-                    while (assignAttempts > 0)
-                    {
-                        MMPlayer newDet = MMPlayer.players[Random.Range(0, MMPlayer.players.Count)];
-
-                        if (newDet.role == 0)
-                        {
-                            newDet.role = 1;
-
-                            assignAttempts = 0;
-                        }
-                        
-                        assignAttempts--;
-                    }
-                }
-
-                for (int murd = 0; murd < murdererCount; murd++)
-                {
-                    int assignAttempts = 50;
-
-                    while (assignAttempts > 0)
-                    {
-                        MMPlayer newMurd = MMPlayer.players[Random.Range(0, MMPlayer.players.Count)];
-
-                        if (newMurd.role == 0)
-                        {
-                            newMurd.role = 2;
-
-                            assignAttempts = 0;
-                        }
-                        
-                        assignAttempts--;
-                    }
-                }
-
-                foreach (MMPlayer p in MMPlayer.players)
-                {
-                    switch (p.role)
-                    {
-                        case 0:
-                            Notify("You are a Survivor", icon: survivorIcon);
-
-                            break;
-                        case 1:
-                            Notify("You are a Detective:", icon: detectiveIcon);
-
-                            break;
-                        case 2:
-                            Notify("You are a Murderer:", icon: murdererIcon);
-
-                            break;
                     }
                 }
             }
@@ -169,6 +120,69 @@ namespace MurderMystery
             {
                 MMPlayer.Reset();
             }
+        }
+
+        public static void ReceiveMessage(List<StringKey> data, PlayerID sender)
+        {
+            switch (data[0].Key)
+            {
+                case "SET_GAME":
+                    List<int> roles = new();
+                    
+                    for (int role = 0; role < data.Count - 1; role++)
+                    {
+                        roles[role] = int.Parse(data[role + 1].Value);
+                    }
+
+                    SetGameState(bool.Parse(data[0].Value), roles);
+
+                    break;
+            }
+        }
+
+        private static List<int> ShuffleRoles(int playerCount)
+        {
+            List<int> roles = new(playerCount);
+
+            for (int det = 0; det < detectiveCount; det++)
+            {
+                int assignAttempts = 50;
+
+                while (assignAttempts > 0)
+                {
+                    int roleSlot = Random.Range(0, MMPlayer.players.Count);
+
+                    if (roles[roleSlot] == 0)
+                    {
+                        roles[roleSlot] = 1;
+
+                        assignAttempts = 0;
+                    }
+
+                    assignAttempts--;
+                }
+            }
+
+            for (int murd = 0; murd < murdererCount; murd++)
+            {
+                int assignAttempts = 50;
+
+                while (assignAttempts > 0)
+                {
+                    int roleSlot = Random.Range(0, MMPlayer.players.Count);
+
+                    if (roles[roleSlot] == 0)
+                    {
+                        roles[roleSlot] = 2;
+
+                        assignAttempts = 0;
+                    }
+
+                    assignAttempts--;
+                }
+            }
+
+            return roles;
         }
 
         private static void Notify(string message, NotificationType type = NotificationType.Information, float displayTime = 1.5f, Texture2D? icon = null)

@@ -59,16 +59,12 @@ namespace MurderMystery
 
             BHMessage incoming = msg.ReadData<BHMessage>();
 
-            // MelonLogger.Msg(incoming.Message);
+            MelonLoader.MelonLogger.Msg(incoming.Message);
 
             if (msg.Sender == null) return;
             
             PlayerID sender = PlayerIDManager.GetPlayerID((byte)msg.Sender);
 
-            string senderName = MMCore.PlayerName(sender);
-
-            // MelonLogger.Msg("Sent by " + senderName + " (SmallID " + msg.Sender + ")");
-            
             // ORGANIZE MESSAGE
 
             List<StringKey> data = new();
@@ -89,7 +85,7 @@ namespace MurderMystery
                 data.Add(key);
             }
 
-            BHCore.Instance.ReceiveMessage(data, sender);
+            MMCore.ReceiveMessage(data, sender);
         }
     }
 
