@@ -3,12 +3,13 @@ using MelonLoader;
 using UnityEngine;
 using BoneLib.BoneMenu;
 using LabFusion.Entities;
-using Random = UnityEngine.Random;
 using BoneLib.Notifications;
+using Random = UnityEngine.Random;
+using LabFusion.SDK.Modules;
 
 [assembly: MelonInfo(typeof(MurderMystery.MMCore), "Murder Mystery", "1.0.0", "AMOAM")]
 [assembly: MelonGame("Stress Level Zero", "BONELAB")]
-[assembly: MelonColor(200, 20, 20, 0)]
+[assembly: MelonColor(255, 200, 20, 20)]
 
 namespace MurderMystery
 {
@@ -64,13 +65,24 @@ namespace MurderMystery
 
         public override void OnInitializeMelon()
         {
+            ModuleManager.RegisterModule<MMM>();
+
             mainPage = Page.Root.CreatePage("Murder Mystery", new(1, 0, 0));
             
             gameStateBtn = mainPage.CreateFunction("START GAME", new(0, 1, 0), () =>
             {
-                ShuffleRoles(PlayerIDManager.PlayerCount);
+                string roles = "";
+                
+                if (!gameRunning)
+                {
 
-                MMM.Broadcast("SET_GAME:");
+                    foreach (int role in ShuffleRoles(PlayerIDManager.PlayerCount))
+                    {
+                        roles += "," + role;
+                    }
+                }
+
+                MMM.Broadcast("SET_GAME:" + (!gameRunning).ToString() + roles);
             });
 
             mainPage.CreateInt("Murderers", new(0.7f, 0.1f, 0.1f), murdererCount, 1, 1, 10, newMurderers =>
@@ -84,13 +96,14 @@ namespace MurderMystery
             });
 
             AssetBundle icons = BundleLoader.LoadBundle("MurderMystery.mm_icons.bundle");
+            icons.hideFlags = HideFlags.DontUnloadUnusedAsset;
 
             survivorIcon = icons.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Innocent_Icon.png");
             detectiveIcon = icons.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Detective_Icon.png");
             murdererIcon = icons.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Murderer_Icon.png");
         }
 
-        private static void SetGameState(bool running, List<int> roles)
+        private static void SetGameState(bool running, List<int> roles = null)
         {
             gameRunning = running;
             gameStateBtn.ElementColor = gameRunning ? new(1, 0, 0) : new(0, 1, 0);
@@ -98,7 +111,7 @@ namespace MurderMystery
 
             if (gameRunning)
             {
-                for (int plr = 0; plr < 20; plr++)
+                for (int plr = 0; plr < roles.Count; plr++)
                 {
                     PlayerID? newPlayer = PlayerIDManager.GetPlayerID((byte)plr);
 
@@ -106,14 +119,30 @@ namespace MurderMystery
                     {
                         NetworkPlayerManager.TryGetPlayer(newPlayer, out NetworkPlayer np);
 
-                        MMPlayer player = new()
+                        MMPlayer.players.Add(new()
                         {
                             id = (byte)plr,
                             alive = true,
                             rig = np.MarrowEntity.transform.root,
                             role = roles[plr]
-                        };
+                        });
                     }
+                }
+
+                switch (MMPlayer.Me.role)
+                {
+                    case 0:
+                        Notify("You are a:\n <CIVILIAN", icon: survivorIcon);
+
+                        break;
+                    case 1:
+                        Notify("You are a:\n DETECTIVE", icon: detectiveIcon);
+
+                        break;
+                    case 2:
+                        Notify("You are a:\n <color=#ff0000>MURDERER</color>", icon: murdererIcon);
+
+                        break;
                 }
             }
             else
@@ -127,14 +156,24 @@ namespace MurderMystery
             switch (data[0].Key)
             {
                 case "SET_GAME":
-                    List<int> roles = new();
-                    
-                    for (int role = 0; role < data.Count - 1; role++)
+                    bool running = bool.Parse(data[0].Value);
+
+                    if (running)
                     {
-                        roles[role] = int.Parse(data[role + 1].Value);
+                        List<int> roles = new();
+
+                        for (int role = 0; role < PlayerIDManager.PlayerCount; role++)
+                        {
+                            roles.Add(int.Parse(data[role + 1].Key));
+                        }
+
+                        SetGameState(running, roles);
+                    }
+                    else
+                    {
+                        SetGameState(running);
                     }
 
-                    SetGameState(bool.Parse(data[0].Value), roles);
 
                     break;
             }
@@ -142,19 +181,24 @@ namespace MurderMystery
 
         private static List<int> ShuffleRoles(int playerCount)
         {
-            List<int> roles = new(playerCount);
+            List<int> roles = new();
 
-            for (int det = 0; det < detectiveCount; det++)
+            for (int p = 0; p < playerCount; p++)
+            {
+                roles.Add(0);
+            }
+            
+            for (int murd = 0; murd < murdererCount; murd++)
             {
                 int assignAttempts = 50;
 
                 while (assignAttempts > 0)
                 {
-                    int roleSlot = Random.Range(0, MMPlayer.players.Count);
+                    int roleSlot = Random.Range(0, playerCount);
 
                     if (roles[roleSlot] == 0)
                     {
-                        roles[roleSlot] = 1;
+                        roles[roleSlot] = 2;
 
                         assignAttempts = 0;
                     }
@@ -162,18 +206,18 @@ namespace MurderMystery
                     assignAttempts--;
                 }
             }
-
-            for (int murd = 0; murd < murdererCount; murd++)
+            
+            for (int det = 0; det < detectiveCount; det++)
             {
                 int assignAttempts = 50;
 
                 while (assignAttempts > 0)
                 {
-                    int roleSlot = Random.Range(0, MMPlayer.players.Count);
+                    int roleSlot = Random.Range(0, playerCount);
 
                     if (roles[roleSlot] == 0)
                     {
-                        roles[roleSlot] = 2;
+                        roles[roleSlot] = 1;
 
                         assignAttempts = 0;
                     }
@@ -196,6 +240,13 @@ namespace MurderMystery
                 PopupLength = displayTime,
                 CustomIcon = icon == null ? default : icon
             });
+        }
+
+        public override void OnFixedUpdate()
+        {
+            MMM.UpdateQueue();
+            Differencer.UpdateDiffs();
+            Scheduler.UpdateSchedule();
         }
     }
 }

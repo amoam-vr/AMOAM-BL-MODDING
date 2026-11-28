@@ -32,7 +32,7 @@ namespace MurderMystery
         {
             broadcastQueue.Add(() =>
             {
-                MessageRelay.RelayModule<GameBroadcaster, BHMessage>(new()
+                MessageRelay.RelayModule<GameBroadcaster, FusionMessage>(new()
                 {
                     Message = message
                 }, new MessageRoute(target, NetworkChannel.Reliable));
@@ -43,7 +43,7 @@ namespace MurderMystery
         {
             broadcastQueue.Add(() =>
             {
-                MessageRelay.RelayModule<GameBroadcaster, BHMessage>(new()
+                MessageRelay.RelayModule<GameBroadcaster, FusionMessage>(new()
                 {
                     Message = message
                 }, new MessageRoute(target, NetworkChannel.Reliable));
@@ -57,7 +57,7 @@ namespace MurderMystery
         {
             // UNWRAP MESSAGE
 
-            BHMessage incoming = msg.ReadData<BHMessage>();
+            FusionMessage incoming = msg.ReadData<FusionMessage>();
 
             MelonLoader.MelonLogger.Msg(incoming.Message);
 
@@ -95,7 +95,7 @@ namespace MurderMystery
         public string Value = "";
     }
 
-    internal class BHMessage : INetSerializable
+    internal class FusionMessage : INetSerializable
     {
         public string Message = "";
 

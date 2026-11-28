@@ -113,7 +113,7 @@ namespace MurderMystery
 
                 if (schedule[s].delay <= 0)
                 {
-                    try { schedule[s].action.Invoke(); } catch (Exception e) { MelonLoader.MelonLogger.Error("ERROR WHILE EXECUTING SCHEDULE:\n" + e.ToString()); }
+                    try { schedule[s].action.Invoke(); } catch (Exception e) { MelonLogger.Error("ERROR WHILE EXECUTING SCHEDULE:\n" + e.ToString()); }
 
                     schedule[s].delay = schedule[s].originalDelay;
                     schedule[s].executions--;
