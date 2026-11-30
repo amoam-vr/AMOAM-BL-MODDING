@@ -2,7 +2,7 @@
 using MelonLoader;
 using UnityEngine;
 
-namespace MurderMystery
+namespace MurderMystery.Utility
 {
     internal class Difference
     {

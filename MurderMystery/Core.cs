@@ -1,11 +1,12 @@
-﻿using LabFusion.Player;
+﻿using BoneLib.BoneMenu;
+using BoneLib.Notifications;
+using MurderMystery.Utility;
+using LabFusion.Entities;
+using LabFusion.Player;
+using LabFusion.SDK.Modules;
 using MelonLoader;
 using UnityEngine;
-using BoneLib.BoneMenu;
-using LabFusion.Entities;
-using BoneLib.Notifications;
 using Random = UnityEngine.Random;
-using LabFusion.SDK.Modules;
 
 [assembly: MelonInfo(typeof(MurderMystery.MMCore), "Murder Mystery", "1.0.0", "AMOAM")]
 [assembly: MelonGame("Stress Level Zero", "BONELAB")]
@@ -44,6 +45,19 @@ namespace MurderMystery
             }
         }
 
+        public static MMPlayer? FromID(byte id)
+        {
+            foreach (MMPlayer plr in players)
+            {
+                if (plr.id == id)
+                {
+                    return plr;
+                }
+            }
+
+            return null;
+        }
+
         public static void Reset()
         {
             players.Clear();
@@ -59,9 +73,10 @@ namespace MurderMystery
         private static bool gameRunning = false;
         private static int murdererCount = 1;
         private static int detectiveCount = 1;
-        private static Texture2D survivorIcon;
-        private static Texture2D detectiveIcon;
-        private static Texture2D murdererIcon;
+        private static AssetBundle icons;
+        private static Texture2D survivorIcon => icons.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Innocent_Icon.png");
+        private static Texture2D detectiveIcon => icons.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Detective_Icon.png");
+        private static Texture2D murdererIcon => icons.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Murderer_Icon.png");
 
         public override void OnInitializeMelon()
         {
@@ -95,60 +110,8 @@ namespace MurderMystery
                 detectiveCount = newDetectives;
             });
 
-            AssetBundle icons = BundleLoader.LoadBundle("MurderMystery.mm_icons.bundle");
+            icons = BundleLoader.LoadBundle("MurderMystery.mm_icons.bundle");
             icons.hideFlags = HideFlags.DontUnloadUnusedAsset;
-
-            survivorIcon = icons.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Innocent_Icon.png");
-            detectiveIcon = icons.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Detective_Icon.png");
-            murdererIcon = icons.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Murderer_Icon.png");
-        }
-
-        private static void SetGameState(bool running, List<int> roles = null)
-        {
-            gameRunning = running;
-            gameStateBtn.ElementColor = gameRunning ? new(1, 0, 0) : new(0, 1, 0);
-            gameStateBtn.ElementName = gameRunning ? "STOP GAME" : "START GAME";
-
-            if (gameRunning)
-            {
-                for (int plr = 0; plr < roles.Count; plr++)
-                {
-                    PlayerID? newPlayer = PlayerIDManager.GetPlayerID((byte)plr);
-
-                    if (newPlayer != null)
-                    {
-                        NetworkPlayerManager.TryGetPlayer(newPlayer, out NetworkPlayer np);
-
-                        MMPlayer.players.Add(new()
-                        {
-                            id = (byte)plr,
-                            alive = true,
-                            rig = np.MarrowEntity.transform.root,
-                            role = roles[plr]
-                        });
-                    }
-                }
-
-                switch (MMPlayer.Me.role)
-                {
-                    case 0:
-                        Notify("You are a:\n <CIVILIAN", icon: survivorIcon);
-
-                        break;
-                    case 1:
-                        Notify("You are a:\n DETECTIVE", icon: detectiveIcon);
-
-                        break;
-                    case 2:
-                        Notify("You are a:\n <color=#ff0000>MURDERER</color>", icon: murdererIcon);
-
-                        break;
-                }
-            }
-            else
-            {
-                MMPlayer.Reset();
-            }
         }
 
         public static void ReceiveMessage(List<StringKey> data, PlayerID sender)
@@ -167,13 +130,57 @@ namespace MurderMystery
                             roles.Add(int.Parse(data[role + 1].Key));
                         }
 
-                        SetGameState(running, roles);
+                        for (int plr = 0; plr < roles.Count; plr++)
+                        {
+                            PlayerID? newPlayer = PlayerIDManager.GetPlayerID((byte)plr);
+
+                            if (newPlayer != null)
+                            {
+                                NetworkPlayerManager.TryGetPlayer(newPlayer, out NetworkPlayer np);
+
+                                MMPlayer.players.Add(new()
+                                {
+                                    id = (byte)plr,
+                                    alive = true,
+                                    rig = np.MarrowEntity.transform.root,
+                                    role = roles[plr]
+                                });
+                            }
+                        }
+
+                        switch (MMPlayer.Me.role)
+                        {
+                            case 0:
+                                Notify("You are a:\nCIVILIAN", type: NotificationType.CustomIcon, icon: survivorIcon);
+
+                                break;
+                            case 1:
+                                Notify("You are a:\nDETECTIVE", type: NotificationType.CustomIcon, icon: detectiveIcon);
+
+                                break;
+                            case 2:
+                                Notify("You are a:\nMURDERER", type: NotificationType.CustomIcon, icon: murdererIcon);
+
+                                break;
+                        }
+
+                        gameRunning = true;
                     }
                     else
                     {
-                        SetGameState(running);
+                        MMPlayer.Reset();
+
+                        Notify("Game Ended");
+
+                        gameRunning = false;
                     }
 
+                    gameStateBtn.ElementColor = gameRunning ? new(1, 0, 0) : new(0, 1, 0);
+                    gameStateBtn.ElementName = gameRunning ? "STOP GAME" : "START GAME";
+
+                    break;
+                case "PLAYER_DIED":
+                    MMPlayer.FromID(byte.Parse(data[0].Value)).alive = false;
 
                     break;
             }
@@ -238,7 +245,7 @@ namespace MurderMystery
                 Message = message,
                 Type = type,
                 PopupLength = displayTime,
-                CustomIcon = icon == null ? default : icon
+                CustomIcon = icon
             });
         }
 
