@@ -6,7 +6,9 @@ using LabFusion.Player;
 using LabFusion.SDK.Modules;
 using MelonLoader;
 using UnityEngine;
+using Il2CppSLZ.Marrow;
 using Random = UnityEngine.Random;
+using Object = UnityEngine.Object;
 
 [assembly: MelonInfo(typeof(MurderMystery.MMCore), "Murder Mystery", "1.0.0", "AMOAM")]
 [assembly: MelonGame("Stress Level Zero", "BONELAB")]
@@ -20,6 +22,8 @@ namespace MurderMystery
         public bool alive = true;
         public int role = 0;
         public Transform rig;
+        public GameObject? corpse = null;
+        public AudioSource voice;
 
         public static List<MMPlayer> players = new();
         private static MMPlayer? me = null;
@@ -74,6 +78,7 @@ namespace MurderMystery
         private static int murdererCount = 1;
         private static int detectiveCount = 1;
         private static AssetBundle icons;
+        private static List<GameObject> corpses = new();
         private static Texture2D survivorIcon => icons.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Innocent_Icon.png");
         private static Texture2D detectiveIcon => icons.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Detective_Icon.png");
         private static Texture2D murdererIcon => icons.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Murderer_Icon.png");
@@ -138,12 +143,15 @@ namespace MurderMystery
                             {
                                 NetworkPlayerManager.TryGetPlayer(newPlayer, out NetworkPlayer np);
 
+                                Transform rig = np.MarrowEntity.transform.root;
+
                                 MMPlayer.players.Add(new()
                                 {
                                     id = (byte)plr,
                                     alive = true,
-                                    rig = np.MarrowEntity.transform.root,
-                                    role = roles[plr]
+                                    rig = rig,
+                                    role = roles[plr],
+                                    voice = rig.Find("PhysicsRig/Head").GetComponentInChildren<AudioSource>()
                                 });
                             }
                         }
@@ -164,15 +172,14 @@ namespace MurderMystery
                                 break;
                         }
 
+                        MMPlayer.Me.rig.gameObject.AddComponent<PlayerTracker>();
+                        PlayerTracker.dead = false;
+
                         gameRunning = true;
                     }
                     else
                     {
-                        MMPlayer.Reset();
-
-                        Notify("Game Ended");
-
-                        gameRunning = false;
+                        EndGame(0);
                     }
 
                     gameStateBtn.ElementColor = gameRunning ? new(1, 0, 0) : new(0, 1, 0);
@@ -180,7 +187,52 @@ namespace MurderMystery
 
                     break;
                 case "PLAYER_DIED":
-                    MMPlayer.FromID(byte.Parse(data[0].Value)).alive = false;
+                    MMPlayer victim = MMPlayer.FromID(byte.Parse(data[0].Value));
+
+                    if (victim.alive)
+                    {
+                        victim.voice.mute = true;
+
+                        Scheduler.Schedule(() =>
+                        {
+                            GameObject body = victim.rig.GetComponent<RigManager>()._avatar.gameObject;
+
+                            victim.corpse = Object.Instantiate(body, body.transform.position, body.transform.rotation, null);
+
+                            corpses.Add(victim.corpse);
+                        }, 2);
+
+                        Scheduler.Schedule(() =>
+                        {
+                            victim.voice.mute = false;
+                        }, 4);
+                    }
+
+                    victim.alive = false;
+
+                    Scheduler.Schedule(() =>
+                    {
+                        int murderersLeft = 0;
+                        int playersLeft = 0;
+
+                        foreach (MMPlayer plr in MMPlayer.players)
+                        {
+                            if (plr.alive)
+                            {
+                                playersLeft++;
+                                if (plr.role == 2) murderersLeft++;
+                            }
+                        }
+
+                        if (playersLeft == murderersLeft)
+                        {
+                            EndGame(2);
+                        }
+                        else
+                        {
+                            EndGame(1);
+                        }
+                    }, 5);
 
                     break;
             }
@@ -234,6 +286,36 @@ namespace MurderMystery
             }
 
             return roles;
+        }
+
+        private static void EndGame(int endCode)
+        {
+            Object.Destroy(PlayerTracker.Instance);
+
+            foreach (MMPlayer plr in MMPlayer.players)
+            {
+                if (plr.corpse != null) Object.Destroy(plr.corpse);
+            }
+
+            MMPlayer.Reset();
+
+            gameRunning = false;
+
+            switch (endCode)
+            {
+                case 0:
+                    Notify("Game Stopped");
+
+                    break;
+                case 1:
+                    Notify("CIVILIANS\nWIN", NotificationType.CustomIcon, icon: survivorIcon);
+
+                    break;
+                case 2:
+                    Notify("MURDERERS\nWIN", NotificationType.CustomIcon, icon: murdererIcon);
+
+                    break;
+            }
         }
 
         private static void Notify(string message, NotificationType type = NotificationType.Information, float displayTime = 1.5f, Texture2D? icon = null)
