@@ -224,14 +224,7 @@ namespace MurderMystery
                             }
                         }
 
-                        if (playersLeft == murderersLeft)
-                        {
-                            EndGame(2);
-                        }
-                        else
-                        {
-                            EndGame(1);
-                        }
+                        EndGame(playersLeft == murderersLeft ? 2 : 1);
                     }, 5);
 
                     break;
