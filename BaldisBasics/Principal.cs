@@ -37,7 +37,7 @@ namespace BaldisBasics
                     whistle.RANDOMPLAY();
 
                     audioCooldown = false;
-                }, 6);
+                }, 15);
             }
         }
 

@@ -43,7 +43,7 @@ namespace BaldisBasics
                     randomSFX.RANDOMPLAY();
 
                     audioCooldown = false;
-                }, 6);
+                }, 15);
             }
         }
 
