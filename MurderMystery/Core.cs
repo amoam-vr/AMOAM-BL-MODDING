@@ -220,11 +220,14 @@ namespace MurderMystery
                             if (plr.alive)
                             {
                                 playersLeft++;
+
                                 if (plr.role == 2) murderersLeft++;
                             }
                         }
 
-                        EndGame(playersLeft == murderersLeft ? 2 : 1);
+                        bool murderWin = playersLeft == murderersLeft;
+
+                        if (murderersLeft == 0 || murderWin) EndGame(murderWin ? 2 : 1);
                     }, 5);
 
                     break;

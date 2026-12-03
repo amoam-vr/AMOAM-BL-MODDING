@@ -13,6 +13,11 @@ namespace BaldisBasics
         
         private static float teleportCooldown = 0;
 
+        public static float maxMoveDistance = 4f;
+        public static float minRulerCooldown = 0.5f;
+        public static float maxRulerCooldown = 1.5f;
+        public static float catchDistance = 1.5f;
+
         private Grip grip;
         private Difference gripChange;
         private Trigger trigger;
@@ -20,7 +25,6 @@ namespace BaldisBasics
         private GameObject teleportHitbox;
         private bool active = false;
         private bool catchCooldown = false;
-        private float maxMoveDistance = 4f;
         private float cachedMoveSpeed = 0;
 
         private RigManager ownerRig => owner.GetComponent<RigManager>();
@@ -43,7 +47,7 @@ namespace BaldisBasics
 
                     if (hit.transform == grip.GetHand().otherHand.transform && teleportCooldown <= 0 && BBCore.IsBaldi)
                     {
-                        teleportCooldown = Mathf.Lerp(1.5f, 0.5f, ((float)Mathf.Clamp(rulerSpeed, 0, 100)) / 100);
+                        teleportCooldown = Mathf.Lerp(maxRulerCooldown, minRulerCooldown, ((float)Mathf.Clamp(rulerSpeed, 0, 100)) / 100);
                         MelonLogger.Msg("RULER SPEED IS NOW " + rulerSpeed + " (" + teleportCooldown + " SECONDS)");
 
                         slap.SIMPLEPLAY();
@@ -98,7 +102,7 @@ namespace BaldisBasics
             {
                 foreach (BBPlayer player in BBPlayer.players)
                 {
-                    if (Vector3.Distance(player.chest.position, transform.position) < 1.5f && !player.hidden && player.alive && !player.avatar.Contains("Baldi"))
+                    if (Vector3.Distance(player.chest.position, transform.position) < catchDistance && !player.hidden && player.alive && !player.avatar.Contains("Baldi"))
                     {
                         catchCooldown = true;
 

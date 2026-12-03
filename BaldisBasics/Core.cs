@@ -1,5 +1,4 @@
 ﻿using Il2Cpp;
-using Il2CppInterop.Runtime;
 using Il2CppSLZ.Bonelab;
 using Il2CppSLZ.Marrow;
 using Il2CppSLZ.Marrow.Interaction;
@@ -13,7 +12,9 @@ using LabFusion.SDK.Modules;
 using MelonLoader;
 using UnityEngine;
 using UnityEngine.AI;
+using BoneLib.BoneMenu;
 using Object = UnityEngine.Object;
+using Page = BoneLib.BoneMenu.Page;
 
 [assembly: MelonInfo(typeof(BaldisBasics.BBCore), "Baldi's Basics", "1.0.0", "AMOAM")]
 [assembly: MelonGame("Stress Level Zero", "BONELAB")]
@@ -105,12 +106,32 @@ namespace BaldisBasics
         private static SimpleSFX? escapeSFX;
         private static SimpleSFX? gameOverSFX;
         private static SimpleSFX? deathSFX;
+        private static FloatElement rulerMinimumSpeed;
+        private static FloatElement rulerMaximumSpeed;
+        private static FloatElement rulerTeleportDistance;
 
         public override void OnInitializeMelon()
         {
             Instance = this;
 
             ModuleManager.RegisterModule<BBM>();
+
+            Page mainMenu = Page.Root.CreatePage("Baldi's Basics", new(0, 1, 0));
+
+            rulerMinimumSpeed = mainMenu.CreateFloat("Fastest Ruler Speed", new(1, 1, 1), RulerController.minRulerCooldown, 0.1f, 0.1f, 5, val =>
+            {
+                BBM.Broadcast("MIN_RULER_SPEED:" + val);
+            });
+
+            rulerMaximumSpeed = mainMenu.CreateFloat("Slowest Ruler Speed", new(1, 1, 1), RulerController.maxRulerCooldown, 0.1f, 0.1f, 5, val =>
+            {
+                BBM.Broadcast("MAX_RULER_SPEED:" + val);
+            });
+
+            rulerTeleportDistance = mainMenu.CreateFloat("Ruler Teleport Distance", new(1, 1, 1), RulerController.maxMoveDistance, 1, 0.5f, 50, val =>
+            {
+                BBM.Broadcast("MAX_RULER_DISTANCE:" + val);
+            });
 
             BoneLib.Hooking.OnLevelUnloaded += () =>
             {
@@ -368,6 +389,18 @@ namespace BaldisBasics
                 case "RULER_SLAP":
                     if (!IsBaldi) RulerController.slap.SIMPLEPLAY();
                     
+                    break;
+                case "MIN_RULER_SPEED":
+                    RulerController.minRulerCooldown = rulerMinimumSpeed.Value = float.Parse(data[0].Value);
+
+                    break;
+                case "MAX_RULER_SPEED":
+                    RulerController.maxRulerCooldown = rulerMaximumSpeed.Value = float.Parse(data[0].Value);
+
+                    break;
+                case "MAX_RULER_DISTANCE":
+                    RulerController.maxMoveDistance = rulerTeleportDistance.Value = float.Parse(data[0].Value);
+
                     break;
             }
         }

@@ -65,7 +65,7 @@ namespace BaldisBasics
                 {
                     BBM.Broadcast("PRINCIPAL_CHASING:False");
 
-                    Sync();
+                    Sync(true);
 
                     BBPlayer.Me.rig.GetComponent<RigManager>().Teleport(new Vector3(3, 0, 7));
 
