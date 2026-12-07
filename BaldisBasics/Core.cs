@@ -30,6 +30,7 @@ namespace BaldisBasics
         public bool alive = false;
         public Transform chest;
         public Transform rig;
+        public Rigidbody chestRB;
         public string avatar => rig.GetComponent<RigManager>()._avatar.gameObject.name;
         public RemapRig remapRig => rig.Find("RemapHeptaRig").GetComponent<RemapRig>();
         
@@ -242,6 +243,7 @@ namespace BaldisBasics
                                 playerSlot = (byte)plr,
                                 rig = playerRig,
                                 chest = playerRig.Find("PhysicsRig/Chest"),
+                                chestRB = playerRig.Find("PhysicsRig/Chest").GetComponent<Rigidbody>(),
                                 alive = true
                             };
 
@@ -384,6 +386,11 @@ namespace BaldisBasics
                     exitPhase.SetActive(false);
 
                     gameOverSFX.SIMPLEPLAY();
+
+                    Scheduler.Schedule(() =>
+                    {
+                        BBPlayer.Me.rig.GetComponent<RigManager>().Teleport(GameObject.Find("Map/GameSpawn").transform.position);
+                    }, 4);
 
                     break;
                 case "RULER_SLAP":

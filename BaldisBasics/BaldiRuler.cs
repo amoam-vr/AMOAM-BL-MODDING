@@ -47,6 +47,13 @@ namespace BaldisBasics
 
                     if (hit.transform == grip.GetHand().otherHand.transform && teleportCooldown <= 0 && BBCore.IsBaldi)
                     {
+                        foreach (MeshCollider bsoda in FindObjectsOfType<MeshCollider>())
+                        {
+                            Transform spray = bsoda.transform.root;
+
+                            if (spray.gameObject.name.Equals("BSodaSpray") && Vector3.Distance(spray.position, transform.position) < 2) return;
+                        }
+
                         teleportCooldown = Mathf.Lerp(maxRulerCooldown, minRulerCooldown, ((float)Mathf.Clamp(rulerSpeed, 0, 100)) / 100);
                         MelonLogger.Msg("RULER SPEED IS NOW " + rulerSpeed + " (" + teleportCooldown + " SECONDS)");
 

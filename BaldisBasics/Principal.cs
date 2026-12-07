@@ -99,7 +99,7 @@ namespace BaldisBasics
                 doorLogic.SetActive(true);
             }
 
-            if (raycast.collider.transform.root == BBPlayer.Me.chest.root && BBPlayer.Me.remapRig.travState == RemapRig.TraversalState.Jog && !chasingLocalPlayer && detentionTime <= 0 && !chasingSomeoneElse && !BBCore.IsBaldi)
+            if (raycast.collider.transform.root == BBPlayer.Me.chest.root && Vector3.Scale(BBPlayer.Me.chestRB.velocity, new(1, 0, 1)).magnitude > 3 && !chasingLocalPlayer && detentionTime <= 0 && !chasingSomeoneElse && !BBCore.IsBaldi)
             {
                 BBM.Broadcast("PRINCIPAL_CHASING:True", LabFusion.Network.RelayType.ToOtherClients);
 
