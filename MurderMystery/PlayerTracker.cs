@@ -2,7 +2,6 @@
 using UnityEngine;
 using MelonLoader;
 using Il2CppSLZ.Marrow;
-using Il2CppSLZ.Marrow.SceneStreaming;
 
 namespace MurderMystery
 {
@@ -16,11 +15,9 @@ namespace MurderMystery
         internal void Awake()
         {
             Instance = this;
-
-            health.healthMode = Health.HealthMode.Invincible;
         }
 
-        internal void FixedUpdate()
+        internal void Update()
         {
             if (health.curr_Health <= 0 && !dead)
             {

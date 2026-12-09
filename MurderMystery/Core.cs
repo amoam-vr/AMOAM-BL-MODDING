@@ -9,6 +9,7 @@ using UnityEngine;
 using Il2CppSLZ.Marrow;
 using Random = UnityEngine.Random;
 using Object = UnityEngine.Object;
+using Il2CppSLZ.Marrow.SceneStreaming;
 
 [assembly: MelonInfo(typeof(MurderMystery.MMCore), "Murder Mystery", "1.0.0", "AMOAM")]
 [assembly: MelonGame("Stress Level Zero", "BONELAB")]
@@ -54,13 +55,15 @@ namespace MurderMystery
         {
             foreach (MMPlayer plr in players)
             {
-                if (plr.id == id)
-                {
-                    return plr;
-                }
+                if (plr.id == id) return plr;
             }
 
             return null;
+        }
+
+        public void Teleport(Vector3 location)
+        {
+            rig.GetComponent<RigManager>().Teleport(location);
         }
 
         public static void Reset()
@@ -73,9 +76,11 @@ namespace MurderMystery
 
     public class MMCore : MelonMod
     {
+        public static bool gameRunning = false;
+        public static GameObject specRoom;
+        
         private static Page mainPage;
         private static FunctionElement gameStateBtn;
-        private static bool gameRunning = false;
         private static int murdererCount = 1;
         private static int detectiveCount = 1;
         private static AssetBundle assets;
@@ -84,8 +89,6 @@ namespace MurderMystery
         private static Texture2D murdererIcon => assets.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Murderer_Icon.png");
         private static GameObject spectatorRoom => assets.LoadAsset<GameObject>("Assets/_Projects/MurderMystery/Prefabs/SpectatorRoom.prefab");
         
-        public static GameObject specRoom;
-
         public override void OnInitializeMelon()
         {
             ModuleManager.RegisterModule<MMM>();
@@ -185,6 +188,17 @@ namespace MurderMystery
                             specRoom.AddComponent<SpectatorLobby>();
                         }
 
+                        MMPlayer.Me.Teleport(Object.FindObjectOfType<PlayerMarker>().transform.position);
+
+                        Player_Health myHealth = MMPlayer.Me.rig.GetComponent<Player_Health>();
+                        myHealth.healthMode = Health.HealthMode.Invincible;
+                        
+                        Scheduler.Schedule(() =>
+                        {
+                            myHealth.SetFullHealth();
+                            myHealth.healthMode = Health.HealthMode.Mortal;
+                        }, 5);
+
                         gameRunning = true;
                     }
                     else
@@ -192,8 +206,8 @@ namespace MurderMystery
                         EndGame(0);
                     }
 
-                    gameStateBtn.ElementColor = gameRunning ? new(1, 0, 0) : new(0, 1, 0);
-                    gameStateBtn.ElementName = gameRunning ? "STOP GAME" : "START GAME";
+                    gameStateBtn.ElementColor = new(0, 1, 0);
+                    gameStateBtn.ElementName = "START GAME";
 
                     break;
                 case "PLAYER_DIED":
@@ -232,7 +246,7 @@ namespace MurderMystery
                                 if (plr.role == 2) murderersLeft++;
                             }
                         }
-
+                        
                         bool murderWin = playersLeft == murderersLeft;
 
                         if (murderersLeft == 0 || murderWin) EndGame(murderWin ? 2 : 1);
@@ -301,7 +315,13 @@ namespace MurderMystery
                 if (plr.corpse != null) Object.Destroy(plr.corpse);
             }
 
-            MMPlayer.Reset();
+            Scheduler.Schedule(() =>
+            {
+                MMPlayer.Me.Teleport(specRoom.transform.position);
+                
+                MMPlayer.Reset();
+            }, 5);
+
 
             gameRunning = false;
 

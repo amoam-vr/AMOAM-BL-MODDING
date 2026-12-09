@@ -59,10 +59,13 @@ namespace MurderMystery
 
         private void SwitchTarget(int targ)
         {
-            MMPlayer newTarg = MMPlayer.players[targ];
+            if (MMCore.gameRunning)
+            {
+                MMPlayer newTarg = MMPlayer.players[targ];
 
-            targetHead = newTarg.rig.Find("PhysicsRig/Head");
-            specName.text = newTarg.name;
+                targetHead = newTarg.rig.Find("PhysicsRig/Head");
+                specName.text = newTarg.name;
+            }
         }
     }
 }
