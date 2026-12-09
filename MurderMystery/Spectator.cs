@@ -6,7 +6,7 @@ using MurderMystery.Utility;
 namespace MurderMystery
 {
     [RegisterTypeInIl2Cpp]
-    internal class SpectatorTV : MonoBehaviour
+    internal class SpectatorLobby : MonoBehaviour
     {
         private Transform specCam;
         private Transform targetHead;

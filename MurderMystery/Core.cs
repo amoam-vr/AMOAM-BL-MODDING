@@ -179,7 +179,11 @@ namespace MurderMystery
                         MMPlayer.Me.rig.gameObject.AddComponent<PlayerTracker>();
                         PlayerTracker.dead = false;
 
-                        if (specRoom == null) specRoom = Object.Instantiate(spectatorRoom, new(0, -1000, 0), new(), null);
+                        if (specRoom == null)
+                        {
+                            specRoom = Object.Instantiate(spectatorRoom, new(0, -1000, 0), new(), null);
+                            specRoom.AddComponent<SpectatorLobby>();
+                        }
 
                         gameRunning = true;
                     }
