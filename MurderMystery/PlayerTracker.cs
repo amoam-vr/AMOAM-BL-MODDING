@@ -32,7 +32,7 @@ namespace MurderMystery
                 {
                     Instance.transform.Find("PhysicsRig").GetComponent<PhysicsRig>().UnRagdollRig();
                     
-                    Instance.GetComponent<RigManager>().Teleport(FindObjectOfType<PlayerMarker>().transform.position + Vector3.up);
+                    Instance.GetComponent<RigManager>().Teleport(MMCore.specRoom.transform.position);
                 }, 3);
             }
         }

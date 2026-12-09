@@ -21,6 +21,7 @@ namespace MurderMystery
         public byte id;
         public bool alive = true;
         public int role = 0;
+        public string name = "";
         public Transform rig;
         public GameObject? corpse = null;
         public AudioSource voice;
@@ -77,11 +78,13 @@ namespace MurderMystery
         private static bool gameRunning = false;
         private static int murdererCount = 1;
         private static int detectiveCount = 1;
-        private static AssetBundle icons;
-        private static List<GameObject> corpses = new();
-        private static Texture2D survivorIcon => icons.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Innocent_Icon.png");
-        private static Texture2D detectiveIcon => icons.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Detective_Icon.png");
-        private static Texture2D murdererIcon => icons.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Murderer_Icon.png");
+        private static AssetBundle assets;
+        private static Texture2D survivorIcon => assets.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Innocent_Icon.png");
+        private static Texture2D detectiveIcon => assets.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Detective_Icon.png");
+        private static Texture2D murdererIcon => assets.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Murderer_Icon.png");
+        private static GameObject spectatorRoom => assets.LoadAsset<GameObject>("Assets/_Projects/MurderMystery/Prefabs/SpectatorRoom.prefab");
+        
+        public static GameObject specRoom;
 
         public override void OnInitializeMelon()
         {
@@ -115,8 +118,8 @@ namespace MurderMystery
                 detectiveCount = newDetectives;
             });
 
-            icons = BundleLoader.LoadBundle("MurderMystery.mm_icons.bundle");
-            icons.hideFlags = HideFlags.DontUnloadUnusedAsset;
+            assets = BundleLoader.LoadBundle("MurderMystery.mm_assets.bundle");
+            assets.hideFlags = HideFlags.DontUnloadUnusedAsset;
         }
 
         public static void ReceiveMessage(List<StringKey> data, PlayerID sender)
@@ -151,7 +154,8 @@ namespace MurderMystery
                                     alive = true,
                                     rig = rig,
                                     role = roles[plr],
-                                    voice = rig.Find("PhysicsRig/Head").GetComponentInChildren<AudioSource>()
+                                    voice = rig.Find("PhysicsRig/Head").GetComponentInChildren<AudioSource>(),
+                                    name = np.Username
                                 });
                             }
                         }
@@ -174,6 +178,8 @@ namespace MurderMystery
 
                         MMPlayer.Me.rig.gameObject.AddComponent<PlayerTracker>();
                         PlayerTracker.dead = false;
+
+                        if (specRoom == null) specRoom = Object.Instantiate(spectatorRoom, new(0, -1000, 0), new(), null);
 
                         gameRunning = true;
                     }
@@ -198,8 +204,6 @@ namespace MurderMystery
                             GameObject body = victim.rig.GetComponent<RigManager>()._avatar.gameObject;
 
                             victim.corpse = Object.Instantiate(body, body.transform.position, body.transform.rotation, null);
-
-                            corpses.Add(victim.corpse);
                         }, 2);
 
                         Scheduler.Schedule(() =>
