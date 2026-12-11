@@ -77,6 +77,7 @@ namespace MurderMystery
     public class MMCore : MelonMod
     {
         public static bool gameRunning = false;
+        public static bool inLobby = false;
         public static GameObject specRoom;
         
         private static Page mainPage;
@@ -189,15 +190,19 @@ namespace MurderMystery
                         }
 
                         MMPlayer.Me.Teleport(Object.FindObjectOfType<PlayerMarker>().transform.position);
+                        inLobby = false;
 
                         Player_Health myHealth = MMPlayer.Me.rig.GetComponent<Player_Health>();
-                        myHealth.healthMode = Health.HealthMode.Invincible;
+                        float oldHealth = myHealth.max_Health;
+                        
+                        myHealth.max_Health = Mathf.Infinity;
+                        myHealth.curr_Health = Mathf.Infinity;
                         
                         Scheduler.Schedule(() =>
                         {
-                            myHealth.SetFullHealth();
-                            myHealth.healthMode = Health.HealthMode.Mortal;
-                        }, 5);
+                            myHealth.max_Health = oldHealth;
+                            myHealth.curr_Health = oldHealth;
+                        }, 10);
 
                         gameRunning = true;
                     }
@@ -206,8 +211,8 @@ namespace MurderMystery
                         EndGame(0);
                     }
 
-                    gameStateBtn.ElementColor = new(0, 1, 0);
-                    gameStateBtn.ElementName = "START GAME";
+                    gameStateBtn.ElementColor = gameRunning ? new(1, 0, 0) : new(0, 1, 0);
+                    gameStateBtn.ElementName = gameRunning ? "STOP GAME" : "START GAME";
 
                     break;
                 case "PLAYER_DIED":
@@ -320,7 +325,7 @@ namespace MurderMystery
                 MMPlayer.Me.Teleport(specRoom.transform.position);
                 
                 MMPlayer.Reset();
-            }, 5);
+            }, endCode == 0 ? 0.1f : 5);
 
 
             gameRunning = false;

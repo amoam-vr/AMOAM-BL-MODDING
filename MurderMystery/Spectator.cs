@@ -26,26 +26,12 @@ namespace MurderMystery
 
             Differencer.Track(() => nextBtn.activeSelf, () =>
             {
-                if (nextBtn.activeSelf)
-                {
-                    target++;
-
-                    if (target >= playerCount) target = 0;
-
-                    SwitchTarget(target);
-                }
+                if (nextBtn.activeSelf) SwitchTarget(true);
             });
 
             Differencer.Track(() => prevBtn.activeSelf, () =>
             {
-                if (prevBtn.activeSelf)
-                {
-                    target--;
-
-                    if (target <= 0) target = playerCount - 1;
-
-                    SwitchTarget(target);
-                }
+                if (prevBtn.activeSelf) SwitchTarget(false);
             });
         }
 
@@ -53,15 +39,38 @@ namespace MurderMystery
         {
             if (targetHead != null)
             {
-                specCam.position = targetHead.position + targetHead.forward;
+                specCam.position = targetHead.position + targetHead.forward * 0.3f;
+                specCam.rotation = targetHead.rotation;
             }
         }
 
-        private void SwitchTarget(int targ)
+        private void SwitchTarget(bool direction)
         {
             if (MMCore.gameRunning)
             {
-                MMPlayer newTarg = MMPlayer.players[targ];
+                int targetFindAttempts = 50;
+
+                while (targetFindAttempts > 0)
+                {
+                    targetFindAttempts--;
+
+                    if (direction)
+                    {
+                        target++;
+
+                        if (target >= playerCount) target = 0;
+                    }
+                    else
+                    {
+                        target--;
+
+                        if (target <= 0) target = playerCount - 1;
+                    }
+
+                    if (MMPlayer.players[target].alive) targetFindAttempts = 0;
+                }
+
+                MMPlayer newTarg = MMPlayer.players[target];
 
                 targetHead = newTarg.rig.Find("PhysicsRig/Head");
                 specName.text = newTarg.name;

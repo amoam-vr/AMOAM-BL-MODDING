@@ -29,7 +29,8 @@ namespace MurderMystery
                 {
                     Instance.transform.Find("PhysicsRig").GetComponent<PhysicsRig>().UnRagdollRig();
                     
-                    Instance.GetComponent<RigManager>().Teleport(MMCore.specRoom.transform.position);
+                    MMPlayer.Me.Teleport(MMCore.specRoom.transform.position);
+                    MMCore.inLobby = true;
                 }, 3);
             }
         }
