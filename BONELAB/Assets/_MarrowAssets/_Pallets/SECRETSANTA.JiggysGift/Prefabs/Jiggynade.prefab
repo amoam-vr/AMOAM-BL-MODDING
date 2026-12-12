@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9018764423724587669}
   - component: {fileID: 5657343808719737332}
+  - component: {fileID: 1105854314180266126}
   m_Layer: 0
   m_Name: Explode
   m_TagString: Untagged
@@ -45,8 +46,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   radius: 5
-  power: 0
-  up: 1000
+  power: 30000
+  up: 10000
+--- !u!114 &1105854314180266126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3223442999158135872}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
+    - _Target: {fileID: 0}
+      _MethodName: UltEvents.Accessors, UltEvents, Version=3.0.6.0, Culture=neutral,
+        PublicKeyToken=null.
+      _PersistentArguments: []
 --- !u!1 &7033245783190926602
 GameObject:
   m_ObjectHideFlags: 0

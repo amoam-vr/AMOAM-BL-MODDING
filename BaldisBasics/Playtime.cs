@@ -49,7 +49,7 @@ namespace BaldisBasics
 
         private void Sync()
         {
-            BBM.Broadcast(string.Format("SYNC_PLAYTIME:_,X:{0},Y:{1},Z:{2}", transform.position.x, transform.position.y, transform.position.z));
+            //BBM.Broadcast(string.Format("SYNC_PLAYTIME:_,X:{0},Y:{1},Z:{2}", transform.position.x, transform.position.y, transform.position.z));
         }
 
         internal void OnEnable()

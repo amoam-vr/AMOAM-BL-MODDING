@@ -43,7 +43,7 @@ namespace BaldisBasics
 
         private void Sync(bool others)
         {
-            BBM.Broadcast(string.Format("SYNC_PRINCIPAL:_,X:{0},Y:{1},Z:{2}", transform.position.x, transform.position.y, transform.position.z), others ? LabFusion.Network.RelayType.ToOtherClients : LabFusion.Network.RelayType.ToClients);
+            //BBM.Broadcast(string.Format("SYNC_PRINCIPAL:_,X:{0},Y:{1},Z:{2}", transform.position.x, transform.position.y, transform.position.z), others ? LabFusion.Network.RelayType.ToOtherClients : LabFusion.Network.RelayType.ToClients);
         }
 
         private void SyncNav(Vector3 goTo, bool others)

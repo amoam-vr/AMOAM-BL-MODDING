@@ -12,6 +12,7 @@ namespace BaldisBasics
         public static SimpleSFX slap;
         
         private static float teleportCooldown = 0;
+        private static Vector3 origin = new(1.125f, 1.141f, 7);
 
         public static float maxMoveDistance = 4f;
         public static float minRulerCooldown = 0.5f;
@@ -25,7 +26,7 @@ namespace BaldisBasics
         private GameObject teleportHitbox;
         private bool active = false;
         private bool catchCooldown = false;
-        private float cachedMoveSpeed = 0;
+        private float cachedMoveSpeed = 2;
 
         private RigManager ownerRig => owner.GetComponent<RigManager>();
         private Transform ownerView => owner.Find("VRControllerRig/TrackingSpace/Headset");
@@ -50,6 +51,8 @@ namespace BaldisBasics
                         foreach (MeshCollider bsoda in FindObjectsOfType<MeshCollider>())
                         {
                             Transform spray = bsoda.transform.root;
+
+                            MelonLogger.Msg("FOUND " + bsoda.name + " IS " + Vector3.Distance(spray.position, transform.position) + " METERS AWAY");
 
                             if (spray.gameObject.name.Equals("BSodaSpray") && Vector3.Distance(spray.position, transform.position) < 2) return;
                         }
@@ -86,7 +89,7 @@ namespace BaldisBasics
                 {
                     owner = grip.GetHand().transform.root;
 
-                    cachedMoveSpeed = ownerRemap.maxVelocity;
+                    cachedMoveSpeed = Mathf.Max(2, ownerRemap.maxVelocity);
 
                     ownerRemap.maxVelocity = 0.01f;
                 }
@@ -95,8 +98,6 @@ namespace BaldisBasics
                     if (owner != null) ownerRemap.maxVelocity = cachedMoveSpeed;
 
                     owner = null;
-
-                    cachedMoveSpeed = 0;
                 }
             });
         }
@@ -104,6 +105,14 @@ namespace BaldisBasics
         internal void FixedUpdate()
         {
             teleportCooldown = Mathf.Max(0, teleportCooldown - Time.fixedDeltaTime);
+
+            if (transform.position.y < -1)
+            {
+                transform.position = origin;
+                transform.rotation = new();
+
+                if (ownerRemap != null) ownerRemap.maxVelocity = cachedMoveSpeed;
+            }
 
             if (owner != null && BBCore.IsBaldi && !catchCooldown)
             {

@@ -113,12 +113,12 @@ MonoBehaviour:
     collisionDetection: 0
     constraints: 0
     centerOfMass: {x: 0, y: 0, z: 0}
-    inertiaTensor: {x: 0.012938047, y: 0.012938047, z: 0.012938047}
+    inertiaTensor: {x: 0.008541668, y: 0.010416667, z: 0.008541668}
     inertiaTensorRotation: {x: 0, y: 0, z: 0, w: 1}
     initalVelocity: {x: 0, y: 0, z: 0}
     initialAngularVelocity: {x: 0, y: 0, z: 0}
   _colliders:
-  - {fileID: 2631226334943890407}
+  - {fileID: 3631044758303035430}
   _trackers:
   - {fileID: 7550669061484126422}
   _triggers:
@@ -127,7 +127,7 @@ MonoBehaviour:
   _collidersToIgnore: []
   _bounds:
     m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0.15, y: 0.15, z: 0.15}
+    m_Extent: {x: 0.125, y: 0.1, z: 0.125}
   trackerSettings:
     layers: 0
     settings: []
@@ -189,7 +189,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7863766529993539857}
-  - component: {fileID: 2631226334943890407}
+  - component: {fileID: 3631044758303035430}
   m_Layer: 10
   m_Name: Collider
   m_TagString: Untagged
@@ -212,8 +212,8 @@ Transform:
   m_Father: {fileID: 831035913238974343}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &2631226334943890407
-SphereCollider:
+--- !u!65 &3631044758303035430
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -223,7 +223,7 @@ SphereCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.15
+  m_Size: {x: 0.25, y: 0.2, z: 0.25}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4642730315879964894
 GameObject:
@@ -281,10 +281,10 @@ BoxCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4642730315879964894}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 0.3, y: 0.3, z: 0.3}
+  m_Size: {x: 0.25, y: 0.2, z: 0.25}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4981215239814483226
 GameObject:

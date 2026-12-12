@@ -25,7 +25,14 @@ namespace MurderMystery
         public string name = "";
         public Transform rig;
         public GameObject? corpse = null;
-        public AudioSource voice;
+        public List<AudioSource> voice;
+        public void ToggleVoice(bool enabled)
+        {
+            foreach (AudioSource v in voice)
+            {
+                v.mute = !enabled;
+            }
+        }
 
         public static List<MMPlayer> players = new();
         private static MMPlayer? me = null;
@@ -158,7 +165,7 @@ namespace MurderMystery
                                     alive = true,
                                     rig = rig,
                                     role = roles[plr],
-                                    voice = rig.Find("PhysicsRig/Head").GetComponentInChildren<AudioSource>(),
+                                    voice = new(rig.Find("PhysicsRig/Head").GetComponentsInChildren<AudioSource>()),
                                     name = np.Username
                                 });
                             }
@@ -220,7 +227,7 @@ namespace MurderMystery
 
                     if (victim.alive)
                     {
-                        victim.voice.mute = true;
+                        victim.ToggleVoice(false);
 
                         Scheduler.Schedule(() =>
                         {
@@ -231,7 +238,7 @@ namespace MurderMystery
 
                         Scheduler.Schedule(() =>
                         {
-                            victim.voice.mute = false;
+                            victim.ToggleVoice(true);
                         }, 4);
                     }
 
