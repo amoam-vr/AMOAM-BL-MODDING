@@ -15,6 +15,7 @@ using UnityEngine.AI;
 using BoneLib.BoneMenu;
 using Object = UnityEngine.Object;
 using Page = BoneLib.BoneMenu.Page;
+using Il2CppSLZ.Marrow.Zones;
 
 [assembly: MelonInfo(typeof(BaldisBasics.BBCore), "Baldi's Basics", "1.0.0", "AMOAM")]
 [assembly: MelonGame("Stress Level Zero", "BONELAB")]
@@ -205,6 +206,13 @@ namespace BaldisBasics
                 foreach (PlayerTeleport pt in Object.FindObjectsOfType<PlayerTeleport>(true))
                 {
                     if (pt.gameObject.name == "ExitPhase" && exitPhase == null) exitPhase = pt.gameObject;
+                }
+
+                foreach (ZoneEvents ze in Object.FindObjectsOfType<ZoneEvents>(true))
+                {
+                    GameObject vendingMachine = ze.transform.root.gameObject;
+
+                    if (vendingMachine.name.Equals("SodaMachine") && vendingMachine.GetComponent<VendingMachine>() == null) vendingMachine.AddComponent<VendingMachine>();
                 }
             }, 2);
         }
@@ -407,6 +415,18 @@ namespace BaldisBasics
                     break;
                 case "MAX_RULER_DISTANCE":
                     RulerController.maxMoveDistance = rulerTeleportDistance.Value = float.Parse(data[0].Value);
+
+                    break;
+                case "VEND_SODA":
+                    Vector3 coinslot = new(float.Parse(data[1].Value), float.Parse(data[2].Value), float.Parse(data[3].Value));
+
+                    foreach (Poolee coin in Object.FindObjectsOfType<Poolee>(false))
+                    {
+                        if (Vector3.Distance(coin.transform.position, coinslot) < 0.5f)
+                        {
+                            coin.Despawn();
+                        }
+                    }
 
                     break;
             }
