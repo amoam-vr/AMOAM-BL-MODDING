@@ -29,7 +29,8 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
+  stringTagMap:
+    RenderType: Opaque
   disabledShaderPasses: []
   m_SavedProperties:
     serializedVersion: 3
@@ -118,6 +119,18 @@ Material:
         m_Texture: {fileID: 2800000, guid: 95e5d1fb015d61940aadf61282d74bac, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _Robe_Back:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Robe_MAS:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Robe_Main:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _SecondaryEnergy:
         m_Texture: {fileID: 2800000, guid: c0df0564e82c9f04aa4ff03ff04376f4, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -159,6 +172,7 @@ Material:
     - _BlendMode: 0
     - _BlendSrc: 1
     - _BumpScale: 1
+    - _CastShadows: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _CoatSmoothness: 1
@@ -183,8 +197,9 @@ Material:
     - _GlowLength: 100
     - _GlowPulse: 5
     - _GlowScale: 10000000
-    - _GlowStrength: 0.002
+    - _GlowStrength: 0.001
     - _Intensity: 0
+    - _Is_Robe: 0
     - _Metallic: 1
     - _MinIntensitiy: 0.1
     - _NMMultiplier: 1
@@ -221,7 +236,10 @@ Material:
     - _UVScaler: 1
     - _Voronoi: 10
     - _WireScale: 3
+    - _WorkflowMode: 1
+    - _ZTest: 4
     - _ZWrite: 1
+    - _ZWriteControl: 0
     - _uniformfog: 0
     m_Colors:
     - _Absorbance: {r: 1, g: 0.122600615, b: 0.032075405, a: 1}
@@ -240,7 +258,7 @@ Material:
     - _PrimaryEnergyColor: {r: 1, g: 0.22473635, b: 0, a: 0}
     - _Scale: {r: 2, g: 2, b: 2, a: 0}
     - _SecondaryEnergyColor: {r: 1, g: 0.22352941, b: 0, a: 0}
-    - _ShardMult: {r: 1, g: 1.5, b: 0, a: 0}
+    - _ShardMult: {r: 1.3, g: 1.5, b: 0, a: 0}
     - _ShardUV: {r: 100, g: 0, b: 0, a: 0}
     - _off: {r: 0, g: 0, b: 0, a: 0}
     - _ratio: {r: 1, g: 1, b: 0, a: 0}

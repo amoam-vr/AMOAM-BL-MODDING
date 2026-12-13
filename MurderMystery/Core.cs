@@ -1,15 +1,16 @@
 ﻿using BoneLib.BoneMenu;
 using BoneLib.Notifications;
+using MelonLoader;
 using MurderMystery.Utility;
 using LabFusion.Entities;
 using LabFusion.Player;
 using LabFusion.SDK.Modules;
-using MelonLoader;
-using UnityEngine;
 using Il2CppSLZ.Marrow;
+using Il2CppSLZ.Marrow.SceneStreaming;
+using UnityEngine;
+using UnityEngine.UI;
 using Random = UnityEngine.Random;
 using Object = UnityEngine.Object;
-using Il2CppSLZ.Marrow.SceneStreaming;
 
 [assembly: MelonInfo(typeof(MurderMystery.MMCore), "Murder Mystery", "1.0.0", "AMOAM")]
 [assembly: MelonGame("Stress Level Zero", "BONELAB")]
@@ -26,6 +27,7 @@ namespace MurderMystery
         public Transform rig;
         public GameObject? corpse = null;
         public List<AudioSource> voice;
+
         public void ToggleVoice(bool enabled)
         {
             foreach (AudioSource v in voice)
@@ -83,20 +85,31 @@ namespace MurderMystery
 
     public class MMCore : MelonMod
     {
+        private enum Side
+        {
+            Left,
+            Right
+        }
+
         public static bool gameRunning = false;
         public static bool inLobby = false;
         public static GameObject specRoom;
         
-        private static Page mainPage;
-        private static FunctionElement gameStateBtn;
         private static int murdererCount = 1;
         private static int detectiveCount = 1;
+        private static Page mainPage;
+        private static FunctionElement gameStateBtn;
         private static AssetBundle assets;
+        private static GameObject timer;
+        private static Text timerLabel;
+        private static Side tSide;
+
         private static Texture2D survivorIcon => assets.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Innocent_Icon.png");
         private static Texture2D detectiveIcon => assets.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Detective_Icon.png");
         private static Texture2D murdererIcon => assets.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Murderer_Icon.png");
         private static GameObject spectatorRoom => assets.LoadAsset<GameObject>("Assets/_Projects/MurderMystery/Prefabs/SpectatorRoom.prefab");
-        
+        private static GameObject timerAsset => assets.LoadAsset<GameObject>("Assets/_Projects/MurderMystery/Prefabs/Timer.prefab");
+
         public override void OnInitializeMelon()
         {
             ModuleManager.RegisterModule<MMM>();
@@ -109,7 +122,6 @@ namespace MurderMystery
                 
                 if (!gameRunning)
                 {
-
                     foreach (int role in ShuffleRoles(PlayerIDManager.PlayerCount))
                     {
                         roles += "," + role;
@@ -127,6 +139,16 @@ namespace MurderMystery
             mainPage.CreateInt("Detectives", new(0.1f, 0.1f, 0.7f), detectiveCount, 1, 1, 10, newDetectives =>
             {
                 detectiveCount = newDetectives;
+            });
+
+            mainPage.CreateEnum("Timer Side", new(1, 1, 1), tSide, newSide =>
+            {
+
+            });
+
+            mainPage.CreateFunction("Run Timer", new(0, 1, 1), () =>
+            {
+
             });
 
             assets = BundleLoader.LoadBundle("MurderMystery.mm_assets.bundle");
@@ -187,6 +209,17 @@ namespace MurderMystery
                                 break;
                         }
 
+                        if (timer == null)
+                        {
+                            bool side = tSide == Side.Left;
+
+                            timer = Object.Instantiate(timerAsset, Vector3.zero, new(), MMPlayer.Me.rig.Find(side ? "PhysicsRig/ElbowLf" : "PhysicsRig/ElbowRt"));
+                            timer.transform.localPosition = side ? new() : new();
+                            timer.transform.localRotation = side ? Quaternion.EulerAngles(0, 0, 0) : Quaternion.EulerAngles(0, 0, 0);
+
+                            timerLabel = timer.transform.Find("Canvas/Text").GetComponent<Text>();
+                        }
+
                         MMPlayer.Me.rig.gameObject.AddComponent<PlayerTracker>();
                         PlayerTracker.dead = false;
 
@@ -200,7 +233,7 @@ namespace MurderMystery
                         inLobby = false;
 
                         Player_Health myHealth = MMPlayer.Me.rig.GetComponent<Player_Health>();
-                        float oldHealth = myHealth.max_Health;
+                        float oldHealth = Mathf.Min(myHealth.max_Health, 15);
                         
                         myHealth.max_Health = Mathf.Infinity;
                         myHealth.curr_Health = Mathf.Infinity;
@@ -320,7 +353,8 @@ namespace MurderMystery
 
         private static void EndGame(int endCode)
         {
-            Object.Destroy(PlayerTracker.Instance);
+            if (PlayerTracker.Instance != null) Object.Destroy(PlayerTracker.Instance);
+            if (timer != null) Object.Destroy(timer);
 
             foreach (MMPlayer plr in MMPlayer.players)
             {

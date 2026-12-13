@@ -95,7 +95,7 @@ namespace AMachineOnAMission.Main
         {
             Debug.Log("AVATAR IS NOW: " + rig._avatar.name.ToUpper());
 
-            isAMOAM = rig._avatar.name.Contains("AMOAM");
+            isAMOAM = rig._avatar.name.Contains("AMOAM_V3");
 
             if (!wasAMOAM && !isAMOAM) return;
             

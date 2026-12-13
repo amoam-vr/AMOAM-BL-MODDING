@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &2637052047368752768
+--- !u!1 &1850881855325018336
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,9 +8,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1856572797104566628}
-  - component: {fileID: 3957957100234944720}
-  - component: {fileID: 3747323229255939178}
+  - component: {fileID: 6271177912379518582}
+  - component: {fileID: 3088043077837515122}
+  - component: {fileID: 1976626479902631370}
   m_Layer: 26
   m_Name: Tracker[PunchForce]
   m_TagString: Untagged
@@ -18,13 +18,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1856572797104566628
+--- !u!4 &6271177912379518582
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2637052047368752768}
+  m_GameObject: {fileID: 1850881855325018336}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -33,13 +33,13 @@ Transform:
   m_Father: {fileID: 5612877259700145272}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3957957100234944720
+--- !u!114 &3088043077837515122
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2637052047368752768}
+  m_GameObject: {fileID: 1850881855325018336}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 08db89f5ee16c594f98f029108310785, type: 3}
@@ -47,19 +47,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _entity: {fileID: 0}
   _body: {fileID: 2857246551221922465}
-  _collider: {fileID: 3747323229255939178}
---- !u!65 &3747323229255939178
+  _collider: {fileID: 1976626479902631370}
+--- !u!65 &1976626479902631370
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2637052047368752768}
+  m_GameObject: {fileID: 1850881855325018336}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 0.3, y: 0.3, z: 0.05}
+  m_Size: {x: 0.5, y: 0.5, z: 0.05}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4422481205439043880
 GameObject:
@@ -228,7 +228,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1856572797104566628}
+  - {fileID: 6271177912379518582}
   m_Father: {fileID: 2657367215685653499}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -274,7 +274,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 0.3, y: 0.3, z: 0.05}
+  m_Size: {x: 0.5, y: 0.5, z: 0.05}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &2670661598577152098
 Rigidbody:
@@ -360,13 +360,13 @@ MonoBehaviour:
   _colliders:
   - {fileID: 3755857943327174638}
   _trackers:
-  - {fileID: 3957957100234944720}
+  - {fileID: 3088043077837515122}
   _triggers: []
   _bodiesToIgnore: []
   _collidersToIgnore: []
   _bounds:
     m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0.15, y: 0.15, z: 0.025}
+    m_Extent: {x: 0.25, y: 0.25, z: 0.025}
   trackerSettings:
     layers: 0
     settings: []
