@@ -23,10 +23,5 @@ namespace BaldisBasics
                 }
             });
         }
-
-        internal void OnDisable()
-        {
-            onCoined.Close();
-        }
     }
 }

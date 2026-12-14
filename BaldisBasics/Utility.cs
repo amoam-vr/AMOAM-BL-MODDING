@@ -41,7 +41,7 @@ namespace BaldisBasics
 
                 if (schedule[s].delay <= 0)
                 {
-                    try { schedule[s].action.Invoke(); } catch (Exception e) { MelonLoader.MelonLogger.Error("ERROR WHILE EXECUTING SCHEDULE:\n" + e.ToString()); }
+                    try { schedule[s].action.Invoke(); } catch (Exception e) { MelonLogger.Error("ERROR WHILE EXECUTING SCHEDULE:\n" + e.ToString()); }
 
                     schedule[s].delay = schedule[s].originalDelay;
                     schedule[s].executions--;
@@ -75,8 +75,7 @@ namespace BaldisBasics
             {
                 action = action,
                 delay = time,
-                originalDelay = time,
-                infinite = true
+                originalDelay = time
             };
 
             schedule.Add(infSchedule);
@@ -91,6 +90,8 @@ namespace BaldisBasics
         public Func<object?> current;
         public Action onDiff;
         public bool running = true;
+        public bool closeOnError = true;
+        public string identifier;
 
         public void Close()
         {
@@ -113,32 +114,48 @@ namespace BaldisBasics
 
             foreach (Difference diff in diffs)
             {
-                if (diff.current.Invoke() != null && diff.last != null && !diff.last.Equals(diff.current.Invoke()))
+                object? current = null;
+
+                try
+                {
+                    current = diff.current.Invoke();
+                }
+                catch (Exception e)
+                {
+                    MelonLogger.Warning("DIFFERENCE HAS CLOSED: " + e.ToString());
+
+                    diff.Close();
+
+                    continue;
+                }
+
+                if (current != null && diff.last != null && !diff.last.Equals(current))
                 {
                     diff.onDiff.Invoke();
                 }
 
-                if (diff.current.Invoke() == null)
+                if (current == null)
                 {
                     if (diff.last != null) diff.onDiff.Invoke();
                 }
 
                 if (diff.last == null)
                 {
-                    if (diff.current.Invoke() != null) diff.onDiff.Invoke();
+                    if (current != null) diff.onDiff.Invoke();
                 }
 
-                diff.last = diff.current.Invoke();
+                diff.last = current;
             }
         }
 
-        public static Difference Track(Func<object> trackingValue, Action onDifference)
+        public static Difference Track(Func<object> trackingValue, Action onDifference, bool closeOnException = true)
         {
             Difference newDiff = new()
             {
                 last = trackingValue.Invoke(),
                 current = trackingValue,
-                onDiff = onDifference
+                onDiff = onDifference,
+                closeOnError = closeOnException
             };
 
             diffs.Add(newDiff);

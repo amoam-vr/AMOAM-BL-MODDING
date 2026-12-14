@@ -147,10 +147,5 @@ namespace BaldisBasics
 
             lastPos = transform.position;
         }
-
-        internal void OnDisable()
-        {
-            jumpRopeState?.Close();
-        }
     }
 }

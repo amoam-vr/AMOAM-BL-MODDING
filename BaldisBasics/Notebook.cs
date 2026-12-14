@@ -8,9 +8,6 @@ namespace BaldisBasics
     internal class NotebookController : MonoBehaviour
     {
         public bool completed = false;
-        private Difference failEvent;
-        private Difference succeedEvent;
-        private Difference completeEvent;
         private GameObject fail;
         private GameObject succeed;
         private GameObject complete;
@@ -23,27 +20,20 @@ namespace BaldisBasics
 
             if (BBCore.IsBaldi) BBM.Broadcast("REGISTER_NOTEBOOK");
 
-            failEvent = Differencer.Track(() => fail.activeSelf, () =>
+            Differencer.Track(() => fail.activeSelf, () =>
             {
                 if (fail.activeSelf) BBM.Broadcast("NOTEBOOK_FAILED");
             });
 
-            succeedEvent = Differencer.Track(() => succeed.activeSelf, () =>
+            Differencer.Track(() => succeed.activeSelf, () =>
             {
 
             });
 
-            completeEvent = Differencer.Track(() => complete.activeSelf, () =>
+            Differencer.Track(() => complete.activeSelf, () =>
             {
                 if (complete.activeSelf) BBM.Broadcast("NOTEBOOK_COMPLETED:" + Regex.Replace(gameObject.name, "\\s.*", ""));
             });
-        }
-
-        internal void OnDisable()
-        {
-            failEvent.Close();
-            succeedEvent.Close();
-            completeEvent.Close();
         }
     }
 }

@@ -150,8 +150,6 @@ namespace BaldisBasics
                 playtime = null;
                 principal = null;
 
-                startButton?.Close();
-
                 BBPlayer.Reset();
             };
 
