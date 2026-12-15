@@ -13,8 +13,6 @@ namespace MurderMystery
         private GameObject nextBtn;
         private GameObject prevBtn;
         private Text specName;
-        private Difference next;
-        private Difference prev;
 
         private int target = 0;
         private int playerCount => MMPlayer.players.Count;
@@ -26,21 +24,15 @@ namespace MurderMystery
             nextBtn = transform.Find("SpecMenu/Canvas/Next/NEXT").gameObject;
             prevBtn = transform.Find("SpecMenu/Canvas/Prev/PREV").gameObject;
 
-            next = Differencer.Track(() => nextBtn.activeSelf, () =>
+            Differencer.Track(() => nextBtn.activeSelf, () =>
             {
                 if (nextBtn.activeSelf) SwitchTarget(true);
             });
 
-            prev = Differencer.Track(() => prevBtn.activeSelf, () =>
+            Differencer.Track(() => prevBtn.activeSelf, () =>
             {
                 if (prevBtn.activeSelf) SwitchTarget(false);
             });
-        }
-
-        internal void OnDisable()
-        {
-            next.Close();
-            prev.Close();
         }
 
         internal void Update()

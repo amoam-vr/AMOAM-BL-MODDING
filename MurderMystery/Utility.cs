@@ -32,22 +32,26 @@ namespace MurderMystery.Utility
 
             foreach (Difference diff in diffs)
             {
-                if (diff.current.Invoke() != null && diff.last != null && !diff.last.Equals(diff.current.Invoke()))
+                object? current = null;
+
+                try
                 {
-                    diff.onDiff.Invoke();
+                    current = diff.current.Invoke();
+                }
+                catch (Exception e)
+                {
+                    MelonLogger.Warning("DIFFERENCE HAS CLOSED: " + e.ToString());
+
+                    diff.Close();
+
+                    continue;
                 }
 
-                if (diff.current.Invoke() == null)
-                {
-                    if (diff.last != null) diff.onDiff.Invoke();
-                }
-                
-                if (diff.last == null)
-                {
-                    if (diff.current.Invoke() != null) diff.onDiff.Invoke();
-                }
+                if (current != null && diff.last != null && !diff.last.Equals(current)) diff.onDiff.Invoke();
 
-                diff.last = diff.current.Invoke();
+                if ((current == null && diff.last != null) || (diff.last == null && current != null)) diff.onDiff.Invoke();
+
+                diff.last = current;
             }
         }
 

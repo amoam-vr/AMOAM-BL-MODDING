@@ -135,11 +135,6 @@ namespace BaldisBasics
             }
         }
 
-        internal void OnDisable()
-        {
-            gripChange.Close();
-        }
-
         public void SpeedUp(int speed)
         {
             rulerSpeed = Mathf.Min(100, rulerSpeed + speed);

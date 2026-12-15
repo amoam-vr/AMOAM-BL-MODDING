@@ -1,4 +1,6 @@
-﻿using MelonLoader;
+﻿using Il2CppSLZ.Marrow.Pool;
+using Il2CppSLZ.Marrow.Warehouse;
+using MelonLoader;
 using UnityEngine;
 
 namespace BaldisBasics
@@ -6,22 +8,20 @@ namespace BaldisBasics
     [RegisterTypeInIl2Cpp]
     internal class VendingMachine : MonoBehaviour
     {
-        private Difference onCoined;
-        private GameObject coined;
+        public CrateSpawner bsodaDispenser;
 
         internal void OnEnable()
         {
-            coined = transform.Find("CoinSlot/Receiver/COINED").gameObject;
+            bsodaDispenser = transform.Find("Dispenser").GetComponent<CrateSpawner>();
 
-            onCoined = Differencer.Track(() => coined.activeSelf, () =>
+            Vector3 dispenser = bsodaDispenser.transform.position;
+
+            transform.Find("CoinSlot/Receiver").gameObject.AddComponent<Trigger>().OnHit = (Collider hit, GameObject receiver) =>
             {
-                if (coined.activeSelf)
-                {
-                    Vector3 coin = coined.transform.position;
+                hit.transform.root.GetComponent<Poolee>().Despawn();
 
-                    BBM.Broadcast(string.Format("VEND_SODA,X:{0},Y:{1},Z:{2}", coin.x, coin.y, coin.z));
-                }
-            });
+                BBM.Broadcast(string.Format("SPAWN_BSODA,X:{0},Y:{1},Z:{2}", dispenser.x, dispenser.y, dispenser.z), LabFusion.Network.RelayType.ToServer);
+            };
         }
     }
 }

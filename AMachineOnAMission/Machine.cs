@@ -40,28 +40,6 @@ namespace AMachineOnAMission.Main
                     inScene = false;
                 }
             });
-
-            //Hooking.OnLevelLoaded += level =>
-            //{
-            //    avatarSwitch = Differencer.Track(() => Rig.Avatar, () =>
-            //    {
-            //        Debug.Log("AVATAR CHANGED TO: " + Regex.Replace(Rig.Avatar, ".{7}$", "").ToUpper());
-
-            //        if (Rig.Avatar.Contains("AMOAM"))
-            //        {
-            //            controller = Rig.Root.gameObject.AddComponent<MachineController>();
-            //        }
-            //        else
-            //        {
-            //            if (controller != null) Object.Destroy(controller);
-            //        }
-            //    });
-            //};
-
-            //Hooking.OnLevelUnloaded += () =>
-            //{
-            //    avatarSwitch?.Close();
-            //};
         }
 
         public override void OnUpdate()
