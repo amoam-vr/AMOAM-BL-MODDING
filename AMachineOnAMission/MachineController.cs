@@ -284,7 +284,7 @@ namespace AMachineOnAMission.Main
                 
                 leftHolding = leftHandGrip._forearmJoint != null;
 
-                if (leftHandGrip._forearmJoint != null) ProcessGrip(leftHandGrip._forearmJoint, leftHandGrip.gameObject);
+                if (leftHolding) ProcessGrip(leftHandGrip._forearmJoint, leftHandGrip.gameObject);
             }));
 
             diffs.Add(Differencer.Track(() => rightHandGrip._forearmJoint, () =>
@@ -293,7 +293,7 @@ namespace AMachineOnAMission.Main
                 
                 rightHolding = rightHandGrip._forearmJoint != null;
 
-                if (rightHandGrip._forearmJoint != null) ProcessGrip(rightHandGrip._forearmJoint, rightHandGrip.gameObject);
+                if (rightHolding) ProcessGrip(rightHandGrip._forearmJoint, rightHandGrip.gameObject);
             }));
 
             diffs.Add(Differencer.Track(() => rightController.GetAButton(), () =>

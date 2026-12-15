@@ -416,14 +416,11 @@ namespace BaldisBasics
 
                     break;
                 case "VEND_SODA":
-                    Vector3 coinslot = new(float.Parse(data[1].Value), float.Parse(data[2].Value), float.Parse(data[3].Value));
+                    Vector3 sodaDispenser = new(float.Parse(data[1].Value), float.Parse(data[2].Value), float.Parse(data[3].Value));
 
-                    foreach (Poolee coin in Object.FindObjectsOfType<Poolee>(false))
+                    foreach (CrateSpawner sodaDisp in Object.FindObjectsOfType<CrateSpawner>())
                     {
-                        if (Vector3.Distance(coin.transform.position, coinslot) < 0.5f)
-                        {
-                            coin.Despawn();
-                        }
+
                     }
 
                     break;
