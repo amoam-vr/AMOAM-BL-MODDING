@@ -420,7 +420,7 @@ namespace BaldisBasics
 
                     foreach (CrateSpawner sodaDisp in Object.FindObjectsOfType<CrateSpawner>())
                     {
-
+                        if (Vector3.Distance(sodaDisp.transform.position, sodaDispenser) < 1) sodaDisp.SpawnSpawnable();
                     }
 
                     break;
