@@ -212,11 +212,33 @@ MonoBehaviour:
     - _Target: {fileID: 5981007735331277019}
       _MethodName: ForEachEvent
       _PersistentArguments: []
+    - _Target: {fileID: 5732675487086227898}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   _DisableEvent:
     _PersistentCalls:
     - _Target: {fileID: 1922749029372614785}
       _MethodName: ForEachEvent
       _PersistentArguments: []
+    - _Target: {fileID: 5732675487086227898}
+      _MethodName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   _DestroyEvent:
     _PersistentCalls: []
 --- !u!1 &47170014482461338
@@ -1699,7 +1721,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 40
+  m_Text: 20
 --- !u!1 &2249934747498940740
 GameObject:
   m_ObjectHideFlags: 0
@@ -2138,6 +2160,37 @@ MonoBehaviour:
     - _Target: {fileID: 4712898062041789067}
       _MethodName: get_HeldValue
       _PersistentArguments: []
+    - _Target: {fileID: 5012991173394878681}
+      _MethodName: get_HeldValue
+      _PersistentArguments: []
+    - _Target: {fileID: 0}
+      _MethodName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null.LerpUnclamped
+      _PersistentArguments:
+      - _Type: 7
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 15
+        _Int: 3
+        _String: 
+        _X: 7
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 15
+        _Int: 4
+        _String: 
+        _X: 5
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
     - _Target: {fileID: 0}
       _MethodName: UltEvents.Accessors, UltEvents, Version=3.0.6.0, Culture=neutral,
         PublicKeyToken=null.SetArrayElement
@@ -2159,7 +2212,7 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 0}
       - _Type: 15
-        _Int: 3
+        _Int: 5
         _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
         _X: 5
         _Y: 0
@@ -3608,6 +3661,7 @@ GameObject:
   - component: {fileID: 1956498162799916475}
   - component: {fileID: 7976682303133351286}
   - component: {fileID: 7593232337263410706}
+  - component: {fileID: 4743772412120694056}
   m_Layer: 0
   m_Name: Movement
   m_TagString: Untagged
@@ -3631,6 +3685,7 @@ Transform:
   - {fileID: 2183539927703898283}
   - {fileID: 1095239845601103096}
   - {fileID: 2776921481068301373}
+  - {fileID: 8570606908479375740}
   m_Father: {fileID: 1206174831}
   m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3721,7 +3776,115 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _UpdateEvent:
     _PersistentCalls:
+    - _Target: {fileID: 4743772412120694056}
+      _MethodName: Invoke
+      _PersistentArguments: []
+    - _Target: {fileID: 148090711583992003}
+      _MethodName: Invoke
+      _PersistentArguments: []
+    - _Target: {fileID: 2688009028817436197}
+      _MethodName: get_HeldValue
+      _PersistentArguments: []
+    - _Target: {fileID: 6810455841580082330}
+      _MethodName: Invoke
+      _PersistentArguments: []
+    - _Target: {fileID: 4748009917921470072}
+      _MethodName: get_HeldValue
+      _PersistentArguments: []
+    - _Target: {fileID: 0}
+      _MethodName: UltEvents.Reflectors, UltEvents, Version=3.0.6.0, Culture=neutral,
+        PublicKeyToken=null.GetType
+      _PersistentArguments:
+      - _Type: 2
+        _Int: 0
+        _String: UnityEngine.Rigidbody, UnityEngine
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 0}
+      _MethodName: UltEvents.Reflectors, UltEvents, Version=3.0.6.0, Culture=neutral,
+        PublicKeyToken=null.GetMethod
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 5
+        _String: System.Type, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 2
+        _Int: 0
+        _String: set_velocity
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 15
+        _Int: 2
+        _String: System.Type[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 7163382832703690762}
+      _MethodName: get_HeldValue
+      _PersistentArguments: []
+    - _Target: {fileID: 0}
+      _MethodName: UltEvents.Reflectors, UltEvents, Version=3.0.6.0, Culture=neutral,
+        PublicKeyToken=null.Invoke
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 6
+        _String: System.Reflection.MethodInfo, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 15
+        _Int: 7
+        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 15
+        _Int: 4
+        _String: System.Object[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+  _LateUpdateEvent:
+    _PersistentCalls: []
+  _FixedUpdateEvent:
+    _PersistentCalls: []
+--- !u!114 &4743772412120694056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5732675487086227898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289ff940279d54e4e92f632d7d3823dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Event:
+    _PersistentCalls:
     - _Target: {fileID: 2166243052295000981}
+      _MethodName: get_HeldValue
+      _PersistentArguments: []
+    - _Target: {fileID: 583507913224295013}
       _MethodName: get_HeldValue
       _PersistentArguments: []
     - _Target: {fileID: 0}
@@ -3748,6 +3911,18 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+    - _Target: {fileID: 0}
+      _MethodName: UltEvents.Accessors, UltEvents, Version=3.0.6.0, Culture=neutral,
+        PublicKeyToken=null.GetY
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 1
+        _String: 
+        _X: 6
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
     - _Target: {fileID: 6913709947105200837}
       _MethodName: set_localPosition
       _PersistentArguments:
@@ -3763,7 +3938,7 @@ MonoBehaviour:
       _MethodName: Translate
       _PersistentArguments:
       - _Type: 15
-        _Int: 1
+        _Int: 2
         _String: 
         _X: 5
         _Y: 0
@@ -3779,7 +3954,7 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 0}
       - _Type: 15
-        _Int: 2
+        _Int: 3
         _String: 
         _X: 5
         _Y: 0
@@ -3806,7 +3981,7 @@ MonoBehaviour:
         PublicKeyToken=null.Subtract
       _PersistentArguments:
       - _Type: 15
-        _Int: 5
+        _Int: 7
         _String: 
         _X: 7
         _Y: 0
@@ -3814,7 +3989,7 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 0}
       - _Type: 15
-        _Int: 6
+        _Int: 8
         _String: 
         _X: 7
         _Y: 0
@@ -3826,7 +4001,7 @@ MonoBehaviour:
         Culture=neutral, PublicKeyToken=null.ProjectOnPlane
       _PersistentArguments:
       - _Type: 15
-        _Int: 7
+        _Int: 9
         _String: 
         _X: 7
         _Y: 0
@@ -3846,7 +4021,7 @@ MonoBehaviour:
         Culture=neutral, PublicKeyToken=null.Normalize
       _PersistentArguments:
       - _Type: 15
-        _Int: 8
+        _Int: 10
         _String: 
         _X: 7
         _Y: 0
@@ -3870,7 +4045,7 @@ MonoBehaviour:
         PublicKeyToken=null.Sqrt
       _PersistentArguments:
       - _Type: 15
-        _Int: 10
+        _Int: 12
         _String: 
         _X: 5
         _Y: 0
@@ -3890,7 +4065,7 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 0}
       - _Type: 15
-        _Int: 9
+        _Int: 11
         _String: 
         _X: 7
         _Y: 0
@@ -3898,28 +4073,74 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 0}
       - _Type: 15
-        _Int: 11
+        _Int: 13
         _String: 
         _X: 5
         _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 4712898062041789067}
-      _MethodName: set_HeldValue
+    - _Target: {fileID: 8570606908479375740}
+      _MethodName: set_localPosition
       _PersistentArguments:
       - _Type: 15
-        _Int: 12
+        _Int: 14
         _String: 
         _X: 7
         _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-  _LateUpdateEvent:
-    _PersistentCalls: []
-  _FixedUpdateEvent:
-    _PersistentCalls: []
+    - _Target: {fileID: 8570606908479375740}
+      _MethodName: Translate
+      _PersistentArguments:
+      - _Type: 5
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 15
+        _Int: 4
+        _String: 
+        _X: 5
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 5
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 4
+        _Int: 1
+        _String: UnityEngine.Space, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 8570606908479375740}
+      _MethodName: get_localPosition
+      _PersistentArguments: []
+    - _Target: {fileID: 4712898062041789067}
+      _MethodName: set_HeldValue
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 17
+        _String: 
+        _X: 7
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
 --- !u!1 &5737816829108202474
 GameObject:
   m_ObjectHideFlags: 0
@@ -4133,7 +4354,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1879df146a20c414594f60ca94c96779, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  heldValue: 40
+  heldValue: 20
 --- !u!1 &6908138161483525228
 GameObject:
   m_ObjectHideFlags: 0
@@ -4283,7 +4504,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1879df146a20c414594f60ca94c96779, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  heldValue: 40
+  heldValue: 20
 --- !u!1 &6948687817382470920
 GameObject:
   m_ObjectHideFlags: 0
@@ -4664,6 +4885,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58e1e509368e0294a9ae9107b431d763, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &7439207545577574619
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8570606908479375740}
+  m_Layer: 0
+  m_Name: Vertical
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8570606908479375740
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7439207545577574619}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1956498162799916475}
+  m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7440257398654120632
 GameObject:
   m_ObjectHideFlags: 0
@@ -6739,6 +6991,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 657a1ef7307039c43ae227f9e9cf46fe, type: 3}
+--- !u!114 &583507913224295013 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8250671210433583211, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+    type: 3}
+  m_PrefabInstance: {fileID: 8834176374868707854}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92162bb13d47a8743aa0bd8a55029070, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &7818606876880525713 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
