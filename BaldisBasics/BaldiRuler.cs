@@ -48,7 +48,7 @@ namespace BaldisBasics
 
                     if (hit.transform == grip.GetHand().otherHand.transform && teleportCooldown <= 0 && BBCore.IsBaldi)
                     {
-                        foreach (MeshCollider bsoda in FindObjectsOfType<MeshCollider>())
+                        foreach (MeshCollider bsoda in FindObjectsOfType<MeshCollider>(true))
                         {
                             Transform spray = bsoda.transform.root;
 

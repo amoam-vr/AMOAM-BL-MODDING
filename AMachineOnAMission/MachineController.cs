@@ -234,7 +234,7 @@ namespace AMachineOnAMission.Main
 
                         leftHaptor.SENDHAPTIC(0.2f, 0.1f, 10, 3);
 
-                        Scheduler.Schedule(() => leftPunchCooldown = false, 0.1f);
+                        Scheduler.Schedule(() => leftPunchCooldown = false, 0.5f);
                     }
 
                     if ((receiver.gameObject.name.Equals("Hand (right)") || receiver.gameObject.name.Equals("r_fingers_col")) && rightFistState() && !rightPunchCooldown)
@@ -246,7 +246,7 @@ namespace AMachineOnAMission.Main
 
                         rightHaptor.SENDHAPTIC(0.2f, 0.1f, 10, 3);
 
-                        Scheduler.Schedule(() => rightPunchCooldown = false, 0.1f);
+                        Scheduler.Schedule(() => rightPunchCooldown = false, 0.5f);
                     }
                 };
 
