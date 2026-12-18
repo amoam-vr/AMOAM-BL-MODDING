@@ -384,102 +384,108 @@ public class ScriptMatcher : EditorWindow
                 List<string[]> assetGameObjects = new();
                 List<string[]> assetObjects = new();
 
-                // Look for all GameObjects
-                foreach (string assetComponent in assetComponents)
+                try
                 {
-                    string[] gameObjectFields = Regex.Split(assetComponent, "\\n");
-
-                    if (Regex.IsMatch(gameObjectFields[1], "GameObject"))
+                    foreach (string assetComponent in assetComponents)
                     {
-                        assetGameObjects.Add(gameObjectFields);
+                        string[] gameObjectFields = Regex.Split(assetComponent, "\\n");
+
+                        if (Regex.IsMatch(gameObjectFields[1], "GameObject"))
+                        {
+                            assetGameObjects.Add(gameObjectFields);
+                        }
                     }
-                }
+                } catch { }
+                // Look for all GameObjects
 
                 // Look for all MonoBehaviours
                 foreach (string assetComponent in assetComponents)
                 {
                     string[] fields = Regex.Split(assetComponent, "\\n");
                     
-                    if (Regex.IsMatch(fields[1], "MonoBehaviour"))
+                    try
                     {
-                        // Check if the GUID exists in the project. If it does not exist, save the script
-                        if (!string.IsNullOrEmpty(AssetDatabase.GUIDToAssetPath(Regex.Match(fields[9], "(?<=guid: ).*(?=,)").Value))) continue;
-
-                        // Get the associated GameObject's name
-                        string gameObjectName = "";
-
-                        foreach (string[] gameObjectFields in assetGameObjects)
+                        if (Regex.IsMatch(fields[1], "MonoBehaviour"))
                         {
-                            if (fields[6].Contains(Regex.Match(gameObjectFields[0], "\\d{5,}").Value))
+                            // Check if the GUID exists in the project. If it does not exist, save the script
+                            if (!string.IsNullOrEmpty(AssetDatabase.GUIDToAssetPath(Regex.Match(fields[9], "(?<=guid: ).*(?=,)").Value))) continue;
+
+                            // Get the associated GameObject's name
+                            string gameObjectName = "";
+
+                            foreach (string[] gameObjectFields in assetGameObjects)
                             {
-                                gameObjectName = Regex.Match(string.Join("!!!!!", gameObjectFields), "(?<=m_Name:\\s).*?(?=!!!!!)").Value;
+                                if (fields[6].Contains(Regex.Match(gameObjectFields[0], "\\d{5,}").Value))
+                                {
+                                    gameObjectName = Regex.Match(string.Join("!!!!!", gameObjectFields), "(?<=m_Name:\\s).*?(?=!!!!!)").Value;
 
-                                break;
-                            }
-                        }
-
-                        List<string> behaviourFields = new();
-
-                        string fieldCode = "|";
-
-                        // Start at the 12th element, since the first 11 elements are constant across all MonoBehaviours
-                        for (int f = 12; f < fields.Length - 1; f++)
-                        {
-                            string field = Regex.Replace(fields[f], "^\\s\\s", "");
-
-                            bool isMainField = Regex.IsMatch(field, "^\\w");
-
-                            if (isMainField)
-                            {
-                                fieldCode = fieldCode + Regex.Replace(field, ":.*", "") + "|";
+                                    break;
+                                }
                             }
 
-                            Match internalReferenceID = Regex.Match(field, "(?<=\\{fileID:\\s*)\\d*(?=\\})");
+                            List<string> behaviourFields = new();
 
-                            Match externalAssetID = Regex.Match(field, "(?<=guid:\\s*)\\d*");
+                            string fieldCode = "|";
 
-                            field = Regex.Replace(field, "-", "");
-
-                            field = Regex.Replace(field, "(?<=^\\s*)_", "");
-
-                            field = Regex.Replace(field, "(?<=^\\s*?)\\s", "  ");
-
-                            bool isWholeField = !Regex.IsMatch(field, "(?<=^\\s*\\w*):");
-
-                            if (!isWholeField)
+                            // Start at the 12th element, since the first 11 elements are constant across all MonoBehaviours
+                            for (int f = 12; f < fields.Length - 1; f++)
                             {
-                                field = Regex.Replace(field, "(?<=^\\s*\\w*):", ":<color=#76fcfa>") + "</color>";
+                                string field = Regex.Replace(fields[f], "^\\s\\s", "");
+
+                                bool isMainField = Regex.IsMatch(field, "^\\w");
 
                                 if (isMainField)
                                 {
-                                    field = "<color=#ffffff>" + field + "</color>";
+                                    fieldCode = fieldCode + Regex.Replace(field, ":.*", "") + "|";
+                                }
+
+                                Match internalReferenceID = Regex.Match(field, "(?<=\\{fileID:\\s*)\\d*(?=\\})");
+
+                                Match externalAssetID = Regex.Match(field, "(?<=guid:\\s*)\\d*");
+
+                                field = Regex.Replace(field, "-", "");
+
+                                field = Regex.Replace(field, "(?<=^\\s*)_", "");
+
+                                field = Regex.Replace(field, "(?<=^\\s*?)\\s", "  ");
+
+                                bool isWholeField = !Regex.IsMatch(field, "(?<=^\\s*\\w*):");
+
+                                if (!isWholeField)
+                                {
+                                    field = Regex.Replace(field, "(?<=^\\s*\\w*):", ":<color=#76fcfa>") + "</color>";
+
+                                    if (isMainField)
+                                    {
+                                        field = "<color=#ffffff>" + field + "</color>";
+                                    }
+                                    else
+                                    {
+                                        field = "<color=#bbbbbb>" + field + "</color>";
+                                    }
                                 }
                                 else
                                 {
-                                    field = "<color=#bbbbbb>" + field + "</color>";
+                                    field = "<color=#76fcfa>" + field + "</color>";
                                 }
+
+                                behaviourFields.Add("   " + field);
+
                             }
-                            else
+
+                            // Save the missing script
+                            missingScripts.Add(new MissingScriptInfo()
                             {
-                                field = "<color=#76fcfa>" + field + "</color>";
-                            }
-
-                            behaviourFields.Add("   " + field);
-
+                                source = Regex.Replace(fileName, ".*\\\\", ""),
+                                sourcePath = fileName,
+                                gameObjectName = gameObjectName,
+                                gameObjectID = fields[6],
+                                serializedFields = behaviourFields,
+                                allFields = fields,
+                                mainFieldCode = fieldCode
+                            });
                         }
-
-                        // Save the missing script
-                        missingScripts.Add(new MissingScriptInfo()
-                        {
-                            source = Regex.Replace(fileName, ".*\\\\", ""),
-                            sourcePath = fileName,
-                            gameObjectName = gameObjectName,
-                            gameObjectID = fields[6],
-                            serializedFields = behaviourFields,
-                            allFields = fields,
-                            mainFieldCode = fieldCode
-                        });
-                    }
+                    } catch { }
                 }
             }
         }

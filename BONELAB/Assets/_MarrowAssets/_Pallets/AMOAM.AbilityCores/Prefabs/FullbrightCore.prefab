@@ -1,36 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &4311798
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4311799}
-  m_Layer: 0
-  m_Name: L_ID
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4311799
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4311798}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 507438544}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &456482162
 GameObject:
   m_ObjectHideFlags: 0
@@ -85,31 +54,13 @@ MonoBehaviour:
       _MethodName: get_activeSelf
       _PersistentArguments: []
     - _Target: {fileID: 0}
-      _MethodName: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089.Parse
-      _PersistentArguments:
-      - _Type: 2
-        _Int: 0
-        _String: false
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089.Equals
+      _MethodName: UltEvents.Operators, UltEvents, Version=3.0.6.0, Culture=neutral,
+        PublicKeyToken=null.Invert
       _PersistentArguments:
       - _Type: 15
         _Int: 0
-        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 15
-        _Int: 1
-        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-        _X: 0
+        _String: 
+        _X: 1
         _Y: 0
         _Z: 0
         _W: 0
@@ -118,7 +69,7 @@ MonoBehaviour:
       _MethodName: SetActive
       _PersistentArguments:
       - _Type: 15
-        _Int: 2
+        _Int: 1
         _String: 
         _X: 1
         _Y: 0
@@ -129,263 +80,6 @@ MonoBehaviour:
     _PersistentCalls: []
   _DestroyEvent:
     _PersistentCalls: []
---- !u!1 &507438543
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 507438544}
-  - component: {fileID: 507438547}
-  - component: {fileID: 507438546}
-  - component: {fileID: 507438545}
-  m_Layer: 0
-  m_Name: LeftB
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &507438544
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 507438543}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 4311799}
-  m_Father: {fileID: 1206174831}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &507438547
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 507438543}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 003c25630808c7243847bd9149749434, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _AwakeEvent:
-    _PersistentCalls: []
-  _StartEvent:
-    _PersistentCalls: []
-  _EnableEvent:
-    _PersistentCalls:
-    - _Target: {fileID: 0}
-      _MethodName: System.Type, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089.GetType
-      _PersistentArguments:
-      - _Type: 2
-        _Int: 0
-        _String: UltEvents.UpdateEvents, UltEvents
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 507438543}
-      _MethodName: GetComponent
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 0
-        _String: System.Type, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.JsonUtility, UnityEngine.JSONSerializeModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.ToJson
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 1
-        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: System.Text.RegularExpressions.Regex, System, Version=4.0.0.0,
-        Culture=neutral, PublicKeyToken=b77a5c561934e089.Replace
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 2
-        _String: 
-        _X: 2
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 2
-        _Int: 0
-        _String: \{"_UpdateEvent":\{"_PersistentCalls":\[\{"_Target":\{"m_FileID":.*,"m_PathID":0\},"_MethodName":"GetBButton"
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 2
-        _Int: 0
-        _String: ',"m_PathID":0},"_MethodName":"GetBButton"'
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null.GetName
-      _PersistentArguments:
-      - _Type: 13
-        _Int: 0
-        _String: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 4311798}
-    - _Target: {fileID: 0}
-      _MethodName: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089.Concat
-      _PersistentArguments:
-      - _Type: 2
-        _Int: 0
-        _String: '{"_UpdateEvent":{"_PersistentCalls":[{"_Target":{"m_FileID":'
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 15
-        _Int: 4
-        _String: 
-        _X: 2
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 15
-        _Int: 3
-        _String: 
-        _X: 2
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.JsonUtility, UnityEngine.JSONSerializeModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.FromJsonOverwrite
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 5
-        _String: 
-        _X: 2
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 15
-        _Int: 1
-        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-  _DisableEvent:
-    _PersistentCalls: []
-  _DestroyEvent:
-    _PersistentCalls: []
---- !u!114 &507438546
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 507438543}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: faa4e296e5a9d63458b22f3715d61570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _UpdateEvent:
-    _PersistentCalls:
-    - _Target: {fileID: 507438545}
-      _MethodName: GetBButton
-      _PersistentArguments: []
-    - _Target: {fileID: 794179327}
-      _MethodName: SetActive
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 0
-        _String: 
-        _X: 1
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-  _LateUpdateEvent:
-    _PersistentCalls: []
-  _FixedUpdateEvent:
-    _PersistentCalls: []
---- !u!114 &507438545
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 507438543}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b722c875604932e55bbbd013c3f49d14, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  handedness: 0
-  contRig: {fileID: 0}
-  _haptor: {fileID: 0}
---- !u!1 &593995301
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 593995302}
-  m_Layer: 0
-  m_Name: R_ID
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &593995302
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 593995301}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 825151341}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &794179327
 GameObject:
   m_ObjectHideFlags: 0
@@ -418,232 +112,6 @@ Transform:
   m_Father: {fileID: 1206174831}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &825151340
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 825151341}
-  - component: {fileID: 825151344}
-  - component: {fileID: 825151343}
-  - component: {fileID: 825151342}
-  m_Layer: 0
-  m_Name: RightB
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &825151341
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 825151340}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 593995302}
-  m_Father: {fileID: 1206174831}
-  m_RootOrder: 1
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &825151344
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 825151340}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 003c25630808c7243847bd9149749434, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _AwakeEvent:
-    _PersistentCalls: []
-  _StartEvent:
-    _PersistentCalls: []
-  _EnableEvent:
-    _PersistentCalls:
-    - _Target: {fileID: 0}
-      _MethodName: System.Type, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089.GetType
-      _PersistentArguments:
-      - _Type: 2
-        _Int: 0
-        _String: UltEvents.UpdateEvents, UltEvents
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 825151340}
-      _MethodName: GetComponent
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 0
-        _String: System.Type, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.JsonUtility, UnityEngine.JSONSerializeModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.ToJson
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 1
-        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: System.Text.RegularExpressions.Regex, System, Version=4.0.0.0,
-        Culture=neutral, PublicKeyToken=b77a5c561934e089.Replace
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 2
-        _String: 
-        _X: 2
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 2
-        _Int: 0
-        _String: \{"_UpdateEvent":\{"_PersistentCalls":\[\{"_Target":\{"m_FileID":.*,"m_PathID":0\},"_MethodName":"GetBButton"
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 2
-        _Int: 0
-        _String: ',"m_PathID":0},"_MethodName":"GetBButton"'
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null.GetName
-      _PersistentArguments:
-      - _Type: 13
-        _Int: 0
-        _String: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 593995301}
-    - _Target: {fileID: 0}
-      _MethodName: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089.Concat
-      _PersistentArguments:
-      - _Type: 2
-        _Int: 0
-        _String: '{"_UpdateEvent":{"_PersistentCalls":[{"_Target":{"m_FileID":'
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 15
-        _Int: 4
-        _String: 
-        _X: 2
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 15
-        _Int: 3
-        _String: 
-        _X: 2
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.JsonUtility, UnityEngine.JSONSerializeModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.FromJsonOverwrite
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 5
-        _String: 
-        _X: 2
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 15
-        _Int: 1
-        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-  _DisableEvent:
-    _PersistentCalls: []
-  _DestroyEvent:
-    _PersistentCalls: []
---- !u!114 &825151343
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 825151340}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: faa4e296e5a9d63458b22f3715d61570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _UpdateEvent:
-    _PersistentCalls:
-    - _Target: {fileID: 825151342}
-      _MethodName: GetBButton
-      _PersistentArguments: []
-    - _Target: {fileID: 456482162}
-      _MethodName: SetActive
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 0
-        _String: 
-        _X: 1
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-  _LateUpdateEvent:
-    _PersistentCalls: []
-  _FixedUpdateEvent:
-    _PersistentCalls: []
---- !u!114 &825151342
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 825151340}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b722c875604932e55bbbd013c3f49d14, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  handedness: 0
-  contRig: {fileID: 0}
-  _haptor: {fileID: 0}
 --- !u!1 &1206174830
 GameObject:
   m_ObjectHideFlags: 0
@@ -673,12 +141,12 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 507438544}
-  - {fileID: 825151341}
+  - {fileID: 1445757642588810739}
+  - {fileID: 3070483904149089392}
   - {fileID: 794179328}
   - {fileID: 9105349283719125684}
   m_Father: {fileID: 2425155038867775352}
-  m_RootOrder: 3
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8725660936771963777
 MonoBehaviour:
@@ -793,406 +261,6 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-  _DisableEvent:
-    _PersistentCalls: []
-  _DestroyEvent:
-    _PersistentCalls: []
---- !u!1 &1547814486
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1547814487}
-  - component: {fileID: 1547814488}
-  m_Layer: 0
-  m_Name: ConnectLB
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1547814487
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1547814486}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2425155038867775352}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1547814488
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1547814486}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 003c25630808c7243847bd9149749434, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _AwakeEvent:
-    _PersistentCalls: []
-  _StartEvent:
-    _PersistentCalls: []
-  _EnableEvent:
-    _PersistentCalls:
-    - _Target: {fileID: 2425155038867775352}
-      _MethodName: Find
-      _PersistentArguments:
-      - _Type: 2
-        _Int: 0
-        _String: ../VRControllerRig/TrackingSpace/ControllerLf
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 1547814487}
-      _MethodName: SetParent
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 0
-        _String: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 1
-        _Int: 0
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: System.Type, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089.GetType
-      _PersistentArguments:
-      - _Type: 2
-        _Int: 0
-        _String: SLZ.Marrow.Haptor, SLZ.Marrow
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 1547814486}
-      _MethodName: GetComponentInParent
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 2
-        _String: System.Type, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 1
-        _Int: 1
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.JsonUtility, UnityEngine.JSONSerializeModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.ToJson
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 3
-        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: System.Text.RegularExpressions.Regex, System, Version=4.0.0.0,
-        Culture=neutral, PublicKeyToken=b77a5c561934e089.Replace
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 4
-        _String: 
-        _X: 2
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 2
-        _Int: 0
-        _String: .*"device_Controller":\{"m_FileID":|,"m_PathID".*
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 2
-        _Int: 0
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null.SetName
-      _PersistentArguments:
-      - _Type: 13
-        _Int: 0
-        _String: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 4311798}
-      - _Type: 15
-        _Int: 5
-        _String: 
-        _X: 2
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 507438543}
-      _MethodName: SetActive
-      _PersistentArguments:
-      - _Type: 1
-        _Int: 1
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null.Destroy
-      _PersistentArguments:
-      - _Type: 13
-        _Int: 0
-        _String: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 1547814486}
-  _DisableEvent:
-    _PersistentCalls: []
-  _DestroyEvent:
-    _PersistentCalls: []
---- !u!1 &1880187930
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1880187931}
-  - component: {fileID: 1880187932}
-  m_Layer: 0
-  m_Name: ConnectRB
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1880187931
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1880187930}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2425155038867775352}
-  m_RootOrder: 1
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1880187932
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1880187930}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 003c25630808c7243847bd9149749434, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _AwakeEvent:
-    _PersistentCalls: []
-  _StartEvent:
-    _PersistentCalls: []
-  _EnableEvent:
-    _PersistentCalls:
-    - _Target: {fileID: 2425155038867775352}
-      _MethodName: Find
-      _PersistentArguments:
-      - _Type: 2
-        _Int: 0
-        _String: ../VRControllerRig/TrackingSpace/ControllerRt
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 1880187931}
-      _MethodName: SetParent
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 0
-        _String: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 1
-        _Int: 0
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: System.Type, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089.GetType
-      _PersistentArguments:
-      - _Type: 2
-        _Int: 0
-        _String: SLZ.Marrow.Haptor, SLZ.Marrow
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 1880187930}
-      _MethodName: GetComponentInParent
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 2
-        _String: System.Type, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 1
-        _Int: 1
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.JsonUtility, UnityEngine.JSONSerializeModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.ToJson
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 3
-        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: System.Text.RegularExpressions.Regex, System, Version=4.0.0.0,
-        Culture=neutral, PublicKeyToken=b77a5c561934e089.Replace
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 4
-        _String: 
-        _X: 2
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 2
-        _Int: 0
-        _String: .*"device_Controller":\{"m_FileID":|,"m_PathID".*
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 2
-        _Int: 0
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null.SetName
-      _PersistentArguments:
-      - _Type: 13
-        _Int: 0
-        _String: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 593995301}
-      - _Type: 15
-        _Int: 5
-        _String: 
-        _X: 2
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 825151340}
-      _MethodName: SetActive
-      _PersistentArguments:
-      - _Type: 1
-        _Int: 1
-        _String: 
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null.Destroy
-      _PersistentArguments:
-      - _Type: 13
-        _Int: 0
-        _String: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 1880187930}
   _DisableEvent:
     _PersistentCalls: []
   _DestroyEvent:
@@ -1399,26 +467,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _Event:
     _PersistentCalls:
-    - _Target: {fileID: 5829114368884630190}
-      _MethodName: get_localPosition
+    - _Target: {fileID: 7128698234732957155}
+      _MethodName: get_HeldValue
       _PersistentArguments: []
     - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.MoveTowards
+      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.MoveTowards
       _PersistentArguments:
       - _Type: 15
         _Int: 0
         _String: 
-        _X: 7
+        _X: 5
         _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 7
-        _Int: 0
-        _String: 
-        _X: 0
-        _Y: 1
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
@@ -1430,13 +490,21 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 5829114368884630190}
-      _MethodName: set_localPosition
+      - _Type: 5
+        _Int: 0
+        _String: 
+        _X: 1
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 7128698234732957155}
+      _MethodName: set_HeldValue
       _PersistentArguments:
       - _Type: 15
         _Int: 1
         _String: 
-        _X: 7
+        _X: 5
         _Y: 0
         _Z: 0
         _W: 0
@@ -1646,26 +714,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _Event:
     _PersistentCalls:
-    - _Target: {fileID: 5829114368884630190}
-      _MethodName: get_localPosition
+    - _Target: {fileID: 7128698234732957155}
+      _MethodName: get_HeldValue
       _PersistentArguments: []
     - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.MoveTowards
+      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.MoveTowards
       _PersistentArguments:
       - _Type: 15
         _Int: 0
         _String: 
-        _X: 7
+        _X: 5
         _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-      - _Type: 7
+      - _Type: 5
         _Int: 0
         _String: 
-        _X: 0
-        _Y: 10
+        _X: 100
+        _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
@@ -1677,13 +745,13 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 5829114368884630190}
-      _MethodName: set_localPosition
+    - _Target: {fileID: 7128698234732957155}
+      _MethodName: set_HeldValue
       _PersistentArguments:
       - _Type: 15
         _Int: 1
         _String: 
-        _X: 7
+        _X: 5
         _Y: 0
         _Z: 0
         _W: 0
@@ -1861,6 +929,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5829114368884630190}
   - component: {fileID: 4500753563228380776}
+  - component: {fileID: 7128698234732957155}
   m_Layer: 0
   m_Name: BrightnessValue
   m_TagString: Untagged
@@ -1897,27 +966,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _Event:
     _PersistentCalls:
-    - _Target: {fileID: 5829114368884630190}
-      _MethodName: get_localPosition
+    - _Target: {fileID: 7128698234732957155}
+      _MethodName: get_HeldValue
       _PersistentArguments: []
     - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.Magnitude
+      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.Round
       _PersistentArguments:
       - _Type: 15
         _Int: 0
-        _String: 
-        _X: 7
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null.RoundToInt
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 1
         _String: 
         _X: 5
         _Y: 0
@@ -1925,13 +982,54 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 0}
     - _Target: {fileID: 0}
-      _MethodName: Newtonsoft.Json.JsonConvert, Newtonsoft.Json, Version=13.0.0.0,
-        Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed.ToString
+      _MethodName: UltEvents.Reflectors, UltEvents, Version=3.0.6.0, Culture=neutral,
+        PublicKeyToken=null.GetType
+      _PersistentArguments:
+      - _Type: 2
+        _Int: 0
+        _String: System.Single, mscorlib
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 0}
+      _MethodName: UltEvents.Reflectors, UltEvents, Version=3.0.6.0, Culture=neutral,
+        PublicKeyToken=null.GetMethod
       _PersistentArguments:
       - _Type: 15
         _Int: 2
-        _String: 
-        _X: 3
+        _String: System.Type, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 2
+        _Int: 0
+        _String: ToString
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 0}
+      _MethodName: UltEvents.Reflectors, UltEvents, Version=3.0.6.0, Culture=neutral,
+        PublicKeyToken=null.Invoke
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 3
+        _String: System.Reflection.MethodInfo, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 15
+        _Int: 1
+        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        _X: 0
         _Y: 0
         _Z: 0
         _W: 0
@@ -1940,7 +1038,7 @@ MonoBehaviour:
       _MethodName: set_text
       _PersistentArguments:
       - _Type: 15
-        _Int: 3
+        _Int: 4
         _String: 
         _X: 2
         _Y: 0
@@ -1958,6 +1056,19 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+--- !u!114 &7128698234732957155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5017339046348986446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1879df146a20c414594f60ca94c96779, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  heldValue: 1
 --- !u!1 &5655153506731905407
 GameObject:
   m_ObjectHideFlags: 0
@@ -1989,7 +1100,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2425155038867775352}
-  m_RootOrder: 2
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6006850667619920230
 MonoBehaviour:
@@ -2424,6 +1535,286 @@ MonoBehaviour:
   m_LightCookieOffset: {x: 0, y: 0}
   useVolumetric: 1
   m_VolumetricDimmer: 1
+--- !u!1001 &146461504552484460
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1206174831}
+    m_Modifications:
+    - target: {fileID: 1592032484639462300, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_Name
+      value: LeftController
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462302, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _EnableEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._String
+      value: /RigManager(bonelab) [0]/VRControllerRig/TrackingSpace/ControllerLf
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _EnableEvent._PersistentCalls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _DisableEvent._PersistentCalls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _EnableEvent._PersistentCalls.Array.data[0]._Target
+      value: 
+      objectReference: {fileID: 794179327}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _DisableEvent._PersistentCalls.Array.data[0]._Target
+      value: 
+      objectReference: {fileID: 794179327}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _EnableEvent._PersistentCalls.Array.data[0]._MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _DisableEvent._PersistentCalls.Array.data[0]._MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _EnableEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _DisableEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _EnableEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._Int
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _DisableEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._Int
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _EnableEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._Type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _DisableEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._Type
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 657a1ef7307039c43ae227f9e9cf46fe, type: 3}
+--- !u!4 &1445757642588810739 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+    type: 3}
+  m_PrefabInstance: {fileID: 146461504552484460}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4360757448920612847
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1206174831}
+    m_Modifications:
+    - target: {fileID: 1592032484639462300, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_Name
+      value: RightController
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462302, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _EnableEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._String
+      value: /RigManager(bonelab) [0]/VRControllerRig/TrackingSpace/ControllerRt
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _EnableEvent._PersistentCalls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _DisableEvent._PersistentCalls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _EnableEvent._PersistentCalls.Array.data[0]._Target
+      value: 
+      objectReference: {fileID: 456482162}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _DisableEvent._PersistentCalls.Array.data[0]._Target
+      value: 
+      objectReference: {fileID: 456482162}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _EnableEvent._PersistentCalls.Array.data[0]._MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _DisableEvent._PersistentCalls.Array.data[0]._MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _EnableEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _DisableEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _EnableEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._Int
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _DisableEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._Int
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _EnableEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._Type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7637478758861538753, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+        type: 3}
+      propertyPath: _DisableEvent._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._Type
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 657a1ef7307039c43ae227f9e9cf46fe, type: 3}
+--- !u!4 &3070483904149089392 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1592032484639462303, guid: 657a1ef7307039c43ae227f9e9cf46fe,
+    type: 3}
+  m_PrefabInstance: {fileID: 4360757448920612847}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5263704589387320948
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2485,6 +1876,16 @@ PrefabInstance:
         type: 3}
       propertyPath: _EnableEvent._PersistentCalls.Array.data[1]._PersistentArguments.Array.data[0]._String
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3001438824305067204, guid: c868105744918bd498888fee27c7ec9a,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 3001438824305067204, guid: c868105744918bd498888fee27c7ec9a,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.09999943
       objectReference: {fileID: 0}
     - target: {fileID: 5461857556359021855, guid: c868105744918bd498888fee27c7ec9a,
         type: 3}
