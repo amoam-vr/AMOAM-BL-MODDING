@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 586933917}
   - component: {fileID: 586933919}
   - component: {fileID: 586933918}
+  - component: {fileID: 1951373980756011300}
   m_Layer: 0
   m_Name: Mass
   m_TagString: Untagged
@@ -29,8 +30,7 @@ Transform:
   m_LocalPosition: {x: 0, y: -0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 8255989968795505443}
+  m_Children: []
   m_Father: {fileID: 2425155038867775352}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -52,12 +52,12 @@ MonoBehaviour:
     _PersistentCalls: []
   _EnableEvent:
     _PersistentCalls:
-    - _Target: {fileID: 2425155038867775352}
+    - _Target: {fileID: 586933917}
       _MethodName: Find
       _PersistentArguments:
       - _Type: 2
         _Int: 0
-        _String: ../PhysicsRig/Pelvis
+        _String: ../../PhysicsRig/Pelvis
         _X: 0
         _Y: 0
         _Z: 0
@@ -191,16 +191,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _UpdateEvent:
     _PersistentCalls:
-    - _Target: {fileID: 2847873835691056736}
-      _MethodName: get_name
+    - _Target: {fileID: 1951373980756011300}
+      _MethodName: get_HeldValue
       _PersistentArguments: []
     - _Target: {fileID: 0}
-      _MethodName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089.Parse
+      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.RoundToInt
       _PersistentArguments:
       - _Type: 15
         _Int: 0
         _String: 
-        _X: 2
+        _X: 5
         _Y: 0
         _Z: 0
         _W: 0
@@ -237,6 +238,19 @@ MonoBehaviour:
     _PersistentCalls: []
   _FixedUpdateEvent:
     _PersistentCalls: []
+--- !u!114 &1951373980756011300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 586933916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1879df146a20c414594f60ca94c96779, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  heldValue: 0
 --- !u!1 &845582590593065300
 GameObject:
   m_ObjectHideFlags: 0
@@ -439,26 +453,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _Event:
     _PersistentCalls:
-    - _Target: {fileID: 5997261214085595067}
-      _MethodName: get_localPosition
+    - _Target: {fileID: 2451756898859199917}
+      _MethodName: get_HeldValue
       _PersistentArguments: []
     - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.MoveTowards
+      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.MoveTowards
       _PersistentArguments:
       - _Type: 15
         _Int: 0
         _String: 
-        _X: 7
+        _X: 5
         _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-      - _Type: 7
+      - _Type: 5
         _Int: 0
         _String: 
-        _X: 0
-        _Y: 1000
+        _X: 10000
+        _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
@@ -470,13 +484,13 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 5997261214085595067}
-      _MethodName: set_localPosition
+    - _Target: {fileID: 2451756898859199917}
+      _MethodName: set_HeldValue
       _PersistentArguments:
       - _Type: 15
         _Int: 1
         _String: 
-        _X: 7
+        _X: 5
         _Y: 0
         _Z: 0
         _W: 0
@@ -564,37 +578,6 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: Mass
---- !u!1 &2847873835691056736
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8255989968795505443}
-  m_Layer: 0
-  m_Name: 15
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8255989968795505443
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2847873835691056736}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 586933917}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3004684176630331510
 GameObject:
   m_ObjectHideFlags: 0
@@ -797,26 +780,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _Event:
     _PersistentCalls:
-    - _Target: {fileID: 5997261214085595067}
-      _MethodName: get_localPosition
+    - _Target: {fileID: 2451756898859199917}
+      _MethodName: get_HeldValue
       _PersistentArguments: []
     - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.MoveTowards
+      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.MoveTowards
       _PersistentArguments:
       - _Type: 15
         _Int: 0
         _String: 
-        _X: 7
+        _X: 5
         _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-      - _Type: 7
+      - _Type: 5
         _Int: 0
         _String: 
-        _X: 0
-        _Y: 1000
+        _X: 10000
+        _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
@@ -828,13 +811,13 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 5997261214085595067}
-      _MethodName: set_localPosition
+    - _Target: {fileID: 2451756898859199917}
+      _MethodName: set_HeldValue
       _PersistentArguments:
       - _Type: 15
         _Int: 1
         _String: 
-        _X: 7
+        _X: 5
         _Y: 0
         _Z: 0
         _W: 0
@@ -1044,26 +1027,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _Event:
     _PersistentCalls:
-    - _Target: {fileID: 5997261214085595067}
-      _MethodName: get_localPosition
+    - _Target: {fileID: 2451756898859199917}
+      _MethodName: get_HeldValue
       _PersistentArguments: []
     - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.MoveTowards
+      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.MoveTowards
       _PersistentArguments:
       - _Type: 15
         _Int: 0
         _String: 
-        _X: 7
+        _X: 5
         _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-      - _Type: 7
+      - _Type: 5
         _Int: 0
         _String: 
-        _X: 0
-        _Y: 1
+        _X: 1
+        _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
@@ -1075,13 +1058,13 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 5997261214085595067}
-      _MethodName: set_localPosition
+    - _Target: {fileID: 2451756898859199917}
+      _MethodName: set_HeldValue
       _PersistentArguments:
       - _Type: 15
         _Int: 1
         _String: 
-        _X: 7
+        _X: 5
         _Y: 0
         _Z: 0
         _W: 0
@@ -1371,26 +1354,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _Event:
     _PersistentCalls:
-    - _Target: {fileID: 5997261214085595067}
-      _MethodName: get_localPosition
+    - _Target: {fileID: 2451756898859199917}
+      _MethodName: get_HeldValue
       _PersistentArguments: []
     - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.MoveTowards
+      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.MoveTowards
       _PersistentArguments:
       - _Type: 15
         _Int: 0
         _String: 
-        _X: 7
+        _X: 5
         _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-      - _Type: 7
+      - _Type: 5
         _Int: 0
         _String: 
-        _X: 0
-        _Y: 1000
+        _X: 10000
+        _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
@@ -1402,13 +1385,13 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 5997261214085595067}
-      _MethodName: set_localPosition
+    - _Target: {fileID: 2451756898859199917}
+      _MethodName: set_HeldValue
       _PersistentArguments:
       - _Type: 15
         _Int: 1
         _String: 
-        _X: 7
+        _X: 5
         _Y: 0
         _Z: 0
         _W: 0
@@ -1426,6 +1409,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5997261214085595067}
   - component: {fileID: 145731550821487784}
+  - component: {fileID: 2451756898859199917}
   m_Layer: 0
   m_Name: MassValue
   m_TagString: Untagged
@@ -1462,24 +1446,87 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _Event:
     _PersistentCalls:
-    - _Target: {fileID: 5997261214085595067}
-      _MethodName: get_localPosition
+    - _Target: {fileID: 2451756898859199917}
+      _MethodName: get_HeldValue
       _PersistentArguments: []
     - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.Magnitude
+      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.Round
       _PersistentArguments:
       - _Type: 15
         _Int: 0
         _String: 
-        _X: 7
+        _X: 5
         _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
     - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null.RoundToInt
+      _MethodName: UltEvents.Reflectors, UltEvents, Version=3.0.6.0, Culture=neutral,
+        PublicKeyToken=null.GetType
+      _PersistentArguments:
+      - _Type: 2
+        _Int: 0
+        _String: System.Single, mscorlib
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 0}
+      _MethodName: UltEvents.Reflectors, UltEvents, Version=3.0.6.0, Culture=neutral,
+        PublicKeyToken=null.GetMethod
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 2
+        _String: System.Type, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 2
+        _Int: 0
+        _String: ToString
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 0}
+      _MethodName: UltEvents.Reflectors, UltEvents, Version=3.0.6.0, Culture=neutral,
+        PublicKeyToken=null.Invoke
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 3
+        _String: System.Reflection.MethodInfo, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 15
+        _Int: 1
+        _String: System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 2735574115308301375}
+      _MethodName: set_text
+      _PersistentArguments:
+      - _Type: 15
+        _Int: 4
+        _String: 
+        _X: 2
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 1951373980756011300}
+      _MethodName: set_HeldValue
       _PersistentArguments:
       - _Type: 15
         _Int: 1
@@ -1489,50 +1536,19 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: Newtonsoft.Json.JsonConvert, Newtonsoft.Json, Version=13.0.0.0,
-        Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed.ToString
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 2
-        _String: 
-        _X: 3
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 2735574115308301375}
-      _MethodName: set_text
-      _PersistentArguments:
-      - _Type: 15
-        _Int: 3
-        _String: 
-        _X: 2
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null.SetName
-      _PersistentArguments:
-      - _Type: 13
-        _Int: 0
-        _String: UnityEngine.Object, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 2847873835691056736}
-      - _Type: 15
-        _Int: 3
-        _String: 
-        _X: 2
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
+--- !u!114 &2451756898859199917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7781959178650388414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1879df146a20c414594f60ca94c96779, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  heldValue: 15
 --- !u!1 &7835311494885684902
 GameObject:
   m_ObjectHideFlags: 0
@@ -1735,26 +1751,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _Event:
     _PersistentCalls:
-    - _Target: {fileID: 5997261214085595067}
-      _MethodName: get_localPosition
+    - _Target: {fileID: 2451756898859199917}
+      _MethodName: get_HeldValue
       _PersistentArguments: []
     - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.MoveTowards
+      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.MoveTowards
       _PersistentArguments:
       - _Type: 15
         _Int: 0
         _String: 
-        _X: 7
+        _X: 5
         _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-      - _Type: 7
+      - _Type: 5
         _Int: 0
         _String: 
-        _X: 0
-        _Y: 1
+        _X: 1
+        _Y: 0
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
@@ -1766,13 +1782,13 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 5997261214085595067}
-      _MethodName: set_localPosition
+    - _Target: {fileID: 2451756898859199917}
+      _MethodName: set_HeldValue
       _PersistentArguments:
       - _Type: 15
         _Int: 1
         _String: 
-        _X: 7
+        _X: 5
         _Y: 0
         _Z: 0
         _W: 0
@@ -1982,26 +1998,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _Event:
     _PersistentCalls:
-    - _Target: {fileID: 5997261214085595067}
-      _MethodName: get_localPosition
+    - _Target: {fileID: 2451756898859199917}
+      _MethodName: get_HeldValue
       _PersistentArguments: []
     - _Target: {fileID: 0}
-      _MethodName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null.MoveTowards
+      _MethodName: UnityEngine.Mathf, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.MoveTowards
       _PersistentArguments:
       - _Type: 15
         _Int: 0
         _String: 
-        _X: 7
+        _X: 5
         _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 7
-        _Int: 0
-        _String: 
-        _X: 0
-        _Y: 1
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
@@ -2013,13 +2021,21 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 5997261214085595067}
-      _MethodName: set_localPosition
+      - _Type: 5
+        _Int: 0
+        _String: 
+        _X: 1
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 2451756898859199917}
+      _MethodName: set_HeldValue
       _PersistentArguments:
       - _Type: 15
         _Int: 1
         _String: 
-        _X: 7
+        _X: 5
         _Y: 0
         _Z: 0
         _W: 0
@@ -2048,16 +2064,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Materials.Array.data[1]
       value: 
-      objectReference: {fileID: 2100000, guid: 59e9671294dc3234f92311efc762744d, type: 2}
+      objectReference: {fileID: 2100000, guid: ef5c08d52656888409ee233b235f53fe, type: 2}
     - target: {fileID: 3001438824305067204, guid: c868105744918bd498888fee27c7ec9a,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.009999893
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: 3001438824305067204, guid: c868105744918bd498888fee27c7ec9a,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.09999955
+      value: 0.09999943
       objectReference: {fileID: 0}
     - target: {fileID: 5461857556359021855, guid: c868105744918bd498888fee27c7ec9a,
         type: 3}
@@ -2078,7 +2094,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: 2100000, guid: d805600001e0c934ba698cabe79c2e0d, type: 2}
+      objectReference: {fileID: 2100000, guid: ef5c08d52656888409ee233b235f53fe, type: 2}
     - target: {fileID: 5991553742331126037, guid: c868105744918bd498888fee27c7ec9a,
         type: 3}
       propertyPath: OnMenuTapDown.m_PersistentCalls.m_Calls.Array.size
@@ -2092,17 +2108,17 @@ PrefabInstance:
     - target: {fileID: 6237304381802020711, guid: c868105744918bd498888fee27c7ec9a,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.115684
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6237304381802020711, guid: c868105744918bd498888fee27c7ec9a,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.00000023841858
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6237304381802020711, guid: c868105744918bd498888fee27c7ec9a,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.6463797
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6237304381802020711, guid: c868105744918bd498888fee27c7ec9a,
         type: 3}

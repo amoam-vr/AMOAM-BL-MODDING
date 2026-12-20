@@ -1,5 +1,18 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-2367979652512203682
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 5
 --- !u!21 &2100000
 Material:
   serializedVersion: 8
@@ -8,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: LimeCore
-  m_Shader: {fileID: -6465566751694194690, guid: 3d962951c9bf2cf4abd5d08a79594aed,
+  m_Shader: {fileID: -6465566751694194690, guid: 19e5bb9e5bf51b741aa964c218073f2e,
     type: 3}
   m_ValidKeywords: []
   m_InvalidKeywords: []
@@ -21,100 +34,28 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
-    - _3dNoise:
+    - _BaseMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _Base:
-        m_Texture: {fileID: 2800000, guid: 60e410e5c060ff64989e155ec462a761, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: a605e9411c364494d8e9ad770060a2ae, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: d434d45a225697f48b2423bbb6c5d611, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _Cubemap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailMap:
-        m_Texture: {fileID: 2800000, guid: d434d45a225697f48b2423bbb6c5d611, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _Emission:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 633cfe6a6d4ee694c98830c630980cad, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
-        m_Texture: {fileID: 2800000, guid: 95e5d1fb015d61940aadf61282d74bac, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _Etching:
-        m_Texture: {fileID: 2800000, guid: c0df0564e82c9f04aa4ff03ff04376f4, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _EtchingMask:
-        m_Texture: {fileID: 2800000, guid: f858b2cab309fc648af9af21c5db435a, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _HitRamp:
         m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MAS:
-        m_Texture: {fileID: 2800000, guid: 75f1fbacfa73385419ec8d7700a107ea, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 2800000, guid: a605e9411c364494d8e9ad770060a2ae, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
-        m_Texture: {fileID: 2800000, guid: bfeb91aff4ad47443a4ab34d16f4ff0a, type: 3}
+        m_Texture: {fileID: 2800000, guid: 93d3930e8ab926f48a63ecc221b21768, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _NMMask:
-        m_Texture: {fileID: 2800000, guid: f858b2cab309fc648af9af21c5db435a, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _Nanomachines:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _Normal:
-        m_Texture: {fileID: 2800000, guid: d434d45a225697f48b2423bbb6c5d611, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _Pixels:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _PrimaryEnergy:
-        m_Texture: {fileID: 2800000, guid: 95e5d1fb015d61940aadf61282d74bac, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _SampleTexture2D_822944cd6000445995bd1a4b49160e97_Texture_1:
-        m_Texture: {fileID: 2800000, guid: 3e7d3568d75c4cf42aacfc6618c81475, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _SecondaryEnergy:
-        m_Texture: {fileID: 2800000, guid: c0df0564e82c9f04aa4ff03ff04376f4, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _WireColor:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _texcoord:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - g_tBRDFMap:
-        m_Texture: {fileID: 0}
+    - _SampleTexture3D_dbe274fa7df64e4f9e223d9827b61afd_Texture_1:
+        m_Texture: {fileID: 11700000, guid: 041dbd2b0631dd74ea0f602fa919cbdd, type: 2}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
@@ -131,111 +72,35 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - ANIME: 1
-    - BRDFMAP1: 1
-    - _AlphaClip: 0
-    - _AlphaCutoff: 0.5
+    - _AddA: 7.94
     - _BakedMutiplier: 1
-    - _BaseAlpha: 1
-    - _BaseMultiplier: 10
-    - _Blend: 0
     - _BlendDst: 0
-    - _BlendMode: 0
     - _BlendSrc: 1
-    - _BumpScale: 1
-    - _ClearCoatMask: 0
-    - _ClearCoatSmoothness: 0
-    - _CoatSmoothness: 1
     - _Cull: 2
-    - _CustomCubemap: 1
-    - _Cutoff: 0.5
-    - _DetailAlbedoMapScale: 1
-    - _DetailNormalMapScale: 1
-    - _DetailSmoothnessMapScale: 1
-    - _Details: 1
-    - _DstBlend: 0
-    - _Emission: 1
+    - _Details: 0
+    - _Emission: 0
     - _EmissionFalloff: 1
-    - _EtchingSize: 1
-    - _EtchingSpeed: 0.1
-    - _GlossMapScale: 0
-    - _Glossiness: 1
-    - _GlossyReflections: 0
-    - _Intensity: 0
-    - _Metallic: 1
-    - _MinIntensitiy: 0.1
-    - _NMMultiplier: 1
-    - _NMSize: 1
-    - _NMSpeed: 0.01
-    - _NMStrength: 2
-    - _NMTransparency: 0
-    - _NormalStrength: 1
-    - _Normals: 1
-    - _NumberOfHits: 0
-    - _OffsetFactor: 0
-    - _OffsetUnits: 0
-    - _OutlineClamp: 10
-    - _OutlineSize: 5
-    - _PhaseOnly: 1
-    - _PhaseSpeed: 1
+    - _FA: 1
+    - _FresA: 0.08
+    - _FresB: 1.22
+    - _FresC: 0.2
+    - _Mult: 150.11
+    - _MultA: 166.5
+    - _MultB: -0.5
+    - _Normals: 0
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _ReceiveShadows: 1
-    - _Refraction: 0.884
-    - _Resolution: 0.05
     - _SSROff: 0
-    - _SSRTemporalMul: 0
-    - _ScanlineCount: 500
-    - _ScanlineIntensity: 0.7
-    - _ScanlineSpeed: 0.005
-    - _Size: 1
-    - _Smoothness: 1
-    - _SrcBlend: 1
-    - _Strength: 2
+    - _SSRTemporalMul: 1
+    - _Scale: 28
+    - _Speed: 0.5
+    - _Sub: 2.4
     - _Surface: 0
-    - _UVScaler: 1
-    - _Voronoi: 500
-    - _WireScale: 3
     - _ZWrite: 1
-    - _uniformfog: 0
     m_Colors:
-    - _Absorbance: {r: 1, g: 0.122600615, b: 0.032075405, a: 1}
-    - _BaseColor: {r: 0.57254905, g: 0, b: 1, a: 1}
-    - _Color: {r: 1, g: 0.072049044, b: 0, a: 1}
-    - _ColorA: {r: 1, g: 0, b: 0.9264436, a: 0}
-    - _ColorB: {r: 0, g: 0, b: 0, a: 0}
-    - _CrackUV: {r: 100, g: 100, b: 0, a: 0}
-    - _Direction: {r: 0.5, g: 0, b: 0, a: 0}
-    - _Emission: {r: 1, g: 1, b: 1, a: 1}
-    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _EtchMotion: {r: 0, g: 0, b: 0, a: 0}
-    - _EtchingColor: {r: 0, g: 1, b: 1, a: 1}
-    - _Fluorescence: {r: 0.26415092, g: 0.008520998, b: 0, a: 1}
-    - _LaserVector3: {r: 0, g: 0, b: 1, a: 0}
-    - _NMColor: {r: 0, g: 0, b: 0, a: 1}
-    - _NMSecondary: {r: 0, g: 0, b: 0, a: 0}
-    - _NormalStrength: {r: 1, g: 1, b: 1, a: 0}
-    - _OutlineColor: {r: 0.5, g: 0.5, b: 0.5, a: 0}
-    - _PhaseColor: {r: 0.6050147, g: 1, b: 0, a: 1}
-    - _PhaseColor2: {r: 0.28965127, g: 0.5019608, b: 0, a: 1}
-    - _PhaseUV: {r: 20, g: 20, b: 0, a: 0}
-    - _PrimaryEnergyColor: {r: 1, g: 0.22473635, b: 0, a: 0}
-    - _SecondaryEnergyColor: {r: 1, g: 0.22352941, b: 0, a: 0}
-    - _UV: {r: 0, g: 0, b: 0, a: 0}
-    - _off: {r: 0, g: 0, b: 0, a: 0}
-    - _ratio: {r: 1, g: 1, b: 0, a: 0}
-    - _size: {r: 4.129032, g: 6.4, b: 0, a: 0}
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorA: {r: 0.50674057, g: 1, b: 0, a: 0}
+    - _ColorB: {r: 0.48883125, g: 1, b: 0.45490193, a: 0}
+    - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Speed: {r: 0, g: -0.1, b: 0, a: 0}
   m_BuildTextureStacks: []
---- !u!114 &6865225302116382316
-MonoBehaviour:
-  m_ObjectHideFlags: 11
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  version: 5
