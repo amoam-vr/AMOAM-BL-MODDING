@@ -20,7 +20,6 @@ namespace BaldisBasics
         public static float catchDistance = 1.5f;
 
         private Grip grip;
-        private Difference gripChange;
         private Trigger trigger;
         private Transform? owner;
         private GameObject teleportHitbox;
@@ -52,9 +51,7 @@ namespace BaldisBasics
                         {
                             Transform spray = bsoda.transform.root;
 
-                            MelonLogger.Msg("FOUND " + bsoda.name + " IS " + Vector3.Distance(spray.position, transform.position) + " METERS AWAY");
-
-                            if (spray.gameObject.name.Equals("BSodaSpray") && Vector3.Distance(spray.position, transform.position) < 2) return;
+                            if (spray.gameObject.name.Contains("BSodaSpray") && Vector3.Distance(spray.position, transform.position) < 2) return;
                         }
 
                         teleportCooldown = Mathf.Lerp(maxRulerCooldown, minRulerCooldown, ((float)Mathf.Clamp(rulerSpeed, 0, 100)) / 100);
@@ -81,7 +78,7 @@ namespace BaldisBasics
                 };
             }
 
-            gripChange = Differencer.Track(() => grip.GetHand(), () =>
+            Differencer.Track(() => grip.GetHand(), () =>
             {
                 active = grip.GetHand() != null && grip.GetHand().transform.root.GetComponent<RigManager>()._avatar.name.Contains("Baldi"); 
 

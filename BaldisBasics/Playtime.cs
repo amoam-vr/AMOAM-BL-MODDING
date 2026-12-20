@@ -94,6 +94,11 @@ namespace BaldisBasics
                     jumpRopeTrigger.SetActive(false);
 
                     caughtPlayer = hit.transform.root;
+
+                    MelonLogger.Msg("PREVIOUS FORWARD: " + jumpRopeContainer.transform.forward);
+                    jumpRopeContainer.transform.forward = Vector3.ProjectOnPlane(jumpRopeContainer.transform.position - caughtPlayer.Find("PhysicsRig/Chest").position, Vector3.up).normalized;
+                    MelonLogger.Msg("NEW FORWARD: " + jumpRopeContainer.transform.forward);
+                    
                     caughtPlayer.GetComponent<RigManager>().Teleport(failZone.position);
 
                     cachedRemap = caughtPlayer.Find("RemapHeptaRig").GetComponent<RemapRig>();

@@ -1,5 +1,4 @@
 ﻿using System.Reflection;
-using Il2CppSLZ.Marrow;
 using MelonLoader;
 using UnityEngine;
 
@@ -75,7 +74,8 @@ namespace BaldisBasics
             {
                 action = action,
                 delay = time,
-                originalDelay = time
+                originalDelay = time,
+                infinite = true
             };
 
             schedule.Add(infSchedule);
@@ -129,20 +129,9 @@ namespace BaldisBasics
                     continue;
                 }
 
-                if (current != null && diff.last != null && !diff.last.Equals(current))
-                {
-                    diff.onDiff.Invoke();
-                }
+                if (current != null && diff.last != null && !diff.last.Equals(current)) diff.onDiff.Invoke();
 
-                if (current == null)
-                {
-                    if (diff.last != null) diff.onDiff.Invoke();
-                }
-
-                if (diff.last == null)
-                {
-                    if (current != null) diff.onDiff.Invoke();
-                }
+                if ((current == null && diff.last != null) || (diff.last == null && current != null)) diff.onDiff.Invoke();
 
                 diff.last = current;
             }

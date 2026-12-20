@@ -206,11 +206,14 @@ namespace BaldisBasics
                     if (pt.gameObject.name == "ExitPhase" && exitPhase == null) exitPhase = pt.gameObject;
                 }
 
-                foreach (ZoneEvents ze in Object.FindObjectsOfType<ZoneEvents>(true))
+                foreach (CrateSpawner cs in Object.FindObjectsOfType<CrateSpawner>(true))
                 {
-                    GameObject vendingMachine = ze.transform.root.gameObject;
+                    try
+                    {
+                        GameObject vendingMachine = cs.transform.parent.gameObject;
 
-                    if (vendingMachine.name.Equals("SodaMachine") && vendingMachine.GetComponent<VendingMachine>() == null) vendingMachine.AddComponent<VendingMachine>();
+                        if (vendingMachine.name.Equals("SodaMachine") && vendingMachine.GetComponent<VendingMachine>() == null) vendingMachine.AddComponent<VendingMachine>();
+                    } catch { }
                 }
             }, 2);
         }
@@ -418,9 +421,9 @@ namespace BaldisBasics
                 case "VEND_SODA":
                     Vector3 sodaDispenser = new(float.Parse(data[1].Value), float.Parse(data[2].Value), float.Parse(data[3].Value));
 
-                    foreach (CrateSpawner sodaDisp in Object.FindObjectsOfType<CrateSpawner>())
+                    foreach (VendingMachine vend in Object.FindObjectsOfType<VendingMachine>())
                     {
-                        if (Vector3.Distance(sodaDisp.transform.position, sodaDispenser) < 1) sodaDisp.SpawnSpawnable();
+                        if (Vector3.Distance(vend.transform.position, sodaDispenser) < 2) vend.Vend();
                     }
 
                     break;
