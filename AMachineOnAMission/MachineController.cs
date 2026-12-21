@@ -22,7 +22,6 @@ namespace AMachineOnAMission.Main
         private List<RPCVariable> rpcVars = new();
         private List<RPCEvent> rpcEvents = new();
         private List<Rigidbody> physRBs = new();
-        private List<Difference> diffs = new();
 
         private RigManager rig;
         private Player_Health health;
@@ -38,7 +37,6 @@ namespace AMachineOnAMission.Main
         private Func<bool> leftFistState;
         private Func<bool> rightFistState;
         private Rigidbody feet;
-        private ScheduledAction periodic;
         private Vector2 smoothMovement = new();
 
         private Transform physRig;
@@ -188,7 +186,7 @@ namespace AMachineOnAMission.Main
 
             // AVATAR SWITCH HOOK
 
-            diffs.Add(Differencer.Track(() => rig._avatar, AvatarSwitch));
+            Differencer.Track(() => rig._avatar, AvatarSwitch);
 
             // COMPONENT APPLICATION
 
@@ -278,25 +276,25 @@ namespace AMachineOnAMission.Main
                 }
             }
 
-            diffs.Add(Differencer.Track(() => leftHandGrip._forearmJoint, () =>
+            Differencer.Track(() => leftHandGrip._forearmJoint, () =>
             {
                 if (!isAMOAM) return;
                 
                 leftHolding = leftHandGrip._forearmJoint != null;
 
                 if (leftHolding) ProcessGrip(leftHandGrip._forearmJoint, leftHandGrip.gameObject);
-            }));
+            });
 
-            diffs.Add(Differencer.Track(() => rightHandGrip._forearmJoint, () =>
+            Differencer.Track(() => rightHandGrip._forearmJoint, () =>
             {
                 if (!isAMOAM) return;
                 
                 rightHolding = rightHandGrip._forearmJoint != null;
 
                 if (rightHolding) ProcessGrip(rightHandGrip._forearmJoint, rightHandGrip.gameObject);
-            }));
+            });
 
-            diffs.Add(Differencer.Track(() => rightController.GetAButton(), () =>
+            Differencer.Track(() => rightController.GetAButton(), () =>
             {
                 if (!isAMOAM) return;
                 
@@ -309,26 +307,26 @@ namespace AMachineOnAMission.Main
                 {
                     if (jumpCharge > 0.3f) jumpPower = jumpCharge;
                 }
-            }));
+            });
 
             leftFistState = () => leftController.GetPrimaryInteractionButton() && leftController.GetSecondaryInteractionButton() && !leftHolding;
             rightFistState = () => rightController.GetPrimaryInteractionButton() && rightController.GetSecondaryInteractionButton() && !rightHolding;
 
-            diffs.Add(Differencer.Track(() => leftFistState.Invoke(), () =>
+            Differencer.Track(() => leftFistState.Invoke(), () =>
             {
                 if (!isAMOAM) return;
 
                 SetLifeCycle("LeftFistFire", leftFistState());
                 SendRPC("LeftFistFire", leftFistState());
-            }));
+            });
 
-            diffs.Add(Differencer.Track(() => rightFistState.Invoke(), () =>
+            Differencer.Track(() => rightFistState.Invoke(), () =>
             {
                 if (!isAMOAM) return;
                 
                 SetLifeCycle("RightFistFire", rightFistState());
                 SendRPC("RightFistFire", rightFistState());
-            }));
+            });
 
             Debug.Log("RIG COMPLETED");
 
@@ -390,14 +388,8 @@ namespace AMachineOnAMission.Main
             if (Input.GetKeyDown(KeyCode.M) && Input.GetKey(KeyCode.LeftControl))
             {
                 rig.SwapAvatarCrate(new Barcode("AMOAM.AMOAM.Avatar.AMOAM"), true);
+                rig.Teleport(rig.transform.Find("PhysicsRig/Chest").position);
             }
-        }
-
-        public void OnDisable()
-        {
-            foreach (Difference diff in diffs) { diff?.Close(); }
-
-            periodic?.End();
         }
 
         private void MoveRBs(Vector3 motion, Vector3 weight)

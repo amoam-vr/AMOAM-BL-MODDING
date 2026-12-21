@@ -1,4 +1,5 @@
-﻿
+﻿using MelonLoader;
+using UnityEngine;
 
 namespace Omnipresence
 {
