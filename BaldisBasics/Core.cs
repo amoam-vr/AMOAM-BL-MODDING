@@ -221,7 +221,10 @@ namespace BaldisBasics
         private void GameSetup(Transform manager)
         {
             blackboardMenu = manager.Find("Content").gameObject;
+            blackboardMenu.transform.Find("Canvas").gameObject.SetActive(true);
+            blackboardMenu.transform.Find("NotInstalled").gameObject.SetActive(false);
             blackboardMenu.SetActive(true);
+
             startGame = blackboardMenu.transform.Find("Canvas/Start Game/START").gameObject;
 
             startButton = Differencer.Track(() => startGame.activeSelf, () =>
