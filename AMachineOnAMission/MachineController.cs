@@ -126,6 +126,13 @@ namespace AMachineOnAMission.Main
             }
             else
             {
+                rig._avatar._strengthLower = 1000000000;
+                rig._avatar._strengthUpper = 1000000000;
+                rig._avatar._strengthGrip = 1000000000;
+                rig._avatar._massTotal = 4000;
+
+                physicsRig.SetAvatar(rig._avatar);
+
                 ults = new(gameObject.GetComponentsInChildren<UltEventHolder>());
                 rpcVars = new(gameObject.GetComponentsInChildren<RPCVariable>());
                 rpcEvents = new(gameObject.GetComponentsInChildren<RPCEvent>());
@@ -377,10 +384,6 @@ namespace AMachineOnAMission.Main
 
                 if (jumpCharge < -jumpPower) jumpPower = 0;
             }
-
-            // ================================ PERFECT MASS ================================ \\
-
-            feet.mass = 2000;
         }
 
         public void Update()
