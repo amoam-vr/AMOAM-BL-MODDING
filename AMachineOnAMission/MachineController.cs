@@ -238,7 +238,9 @@ namespace AMachineOnAMission.Main
                     if ((receiver.gameObject.name.Equals("Hand (left)") || receiver.gameObject.name.Equals("l_fingers_col")) && leftFistState() && !leftPunchCooldown)
                     {
                         if (hit.rigidbody != null) hit.rigidbody.velocity = leftHand.forward * 1000;
-                            
+
+                        leftPunchCooldown = true;
+
                         InvokeUlt("LPFX");
                         SendRPC("LeftPunch");
 
@@ -250,7 +252,9 @@ namespace AMachineOnAMission.Main
                     if ((receiver.gameObject.name.Equals("Hand (right)") || receiver.gameObject.name.Equals("r_fingers_col")) && rightFistState() && !rightPunchCooldown)
                     {
                         if (hit.rigidbody != null) hit.rigidbody.velocity = leftHand.forward * 1000;
-                            
+
+                        rightPunchCooldown = true;
+
                         InvokeUlt("RPFX");
                         SendRPC("RightPunch");
 
