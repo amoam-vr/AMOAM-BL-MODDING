@@ -102,12 +102,6 @@ namespace AMachineOnAMission.Main
             health.curr_Health = isAMOAM ? Mathf.Infinity : 10;
             health.max_Health = isAMOAM ? Mathf.Infinity : 10;
 
-            lPhysHand.maxTorque = isAMOAM ? Mathf.Infinity : 1;
-            lPhysHand._forceMultiplier = isAMOAM ? Mathf.Infinity : 1;
-
-            rPhysHand.maxTorque = isAMOAM ? Mathf.Infinity : 1;
-            rPhysHand._forceMultiplier = isAMOAM ? Mathf.Infinity : 1;
-
             physicsRig._pelvisForceInternalMult = isAMOAM ? 1000000000 : 1;
             physicsRig._maxStepHeight = isAMOAM ? 5 : 1;
             physTorso._spineForceMult = isAMOAM ? 1000000000 : 1;
@@ -126,10 +120,21 @@ namespace AMachineOnAMission.Main
             }
             else
             {
+                lPhysHand.maxTorque = Mathf.Infinity;
+                lPhysHand._forceMultiplier = Mathf.Infinity;
+
+                rPhysHand.maxTorque = Mathf.Infinity;
+                rPhysHand._forceMultiplier = Mathf.Infinity;
+                
                 rig._avatar._strengthLower = 1000000000;
                 rig._avatar._strengthUpper = 1000000000;
                 rig._avatar._strengthGrip = 1000000000;
                 rig._avatar._massTotal = 4000;
+
+                Scheduler.Schedule(() =>
+                {
+                    SendRPC("Superstats");
+                }, 0.3f);
 
                 physicsRig.SetAvatar(rig._avatar);
 
