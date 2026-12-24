@@ -19,10 +19,10 @@ namespace Toolbox
                 MelonLogger.Msg("SELECTED");
             });
 
-            PageItem test = new("Toolbox", PageItem.Directions.WEST, onSelect);
-
             Scheduler.Schedule(() =>
             {
+                PageItem test = new("Toolbox", PageItem.Directions.WEST, onSelect);
+                
                 westButton = transform.Find("button_Region_W").GetComponent<PageItemView>();
                 westButton.gameObject.SetActive(true);
                 westButton.Render(test, PageItemView.SegmentType.QUATER);
