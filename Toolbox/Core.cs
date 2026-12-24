@@ -1,15 +1,15 @@
 ﻿using Il2CppSLZ.Bonelab;
 using MelonLoader;
 using UnityEngine;
-using UtilityPanel.Utility;
+using Toolbox.Utility;
 using Object = UnityEngine.Object;
 
-[assembly: MelonInfo(typeof(UtilityPanel.Main), "Utility Panel", "1.0.0", "AMOAM")]
+[assembly: MelonInfo(typeof(Toolbox.Main), "Toolbox", "1.0.0", "AMOAM")]
 [assembly: MelonGame("Stress Level Zero", "BONELAB")]
 [assembly: MelonColor(255, 100, 100, 100)]
 [assembly: MelonAuthorColor(255, 255, 60, 0)]
 
-namespace UtilityPanel
+namespace Toolbox
 {
     public class Main : MelonMod
     {

@@ -1,9 +1,9 @@
 ﻿using Il2CppSLZ.Bonelab;
 using MelonLoader;
 using UnityEngine;
-using UtilityPanel.Utility;
+using Toolbox.Utility;
 
-namespace UtilityPanel
+namespace Toolbox
 {
     [RegisterTypeInIl2Cpp]
     internal class MenuAttacher : MonoBehaviour
@@ -15,10 +15,11 @@ namespace UtilityPanel
             Il2CppSystem.Action onSelect = (Action)(() =>
             {
                 transform.parent.GetComponent<PageView>().Deactivate();
+
                 MelonLogger.Msg("SELECTED");
             });
 
-            PageItem test = new("Utility", PageItem.Directions.WEST, onSelect);
+            PageItem test = new("Toolbox", PageItem.Directions.WEST, onSelect);
 
             Scheduler.Schedule(() =>
             {

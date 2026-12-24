@@ -1,7 +1,7 @@
 ﻿using MelonLoader;
 using UnityEngine;
 
-namespace UtilityPanel.Utility
+namespace Toolbox.Utility
 {
     internal class Difference
     {
