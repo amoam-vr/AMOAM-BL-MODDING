@@ -4,8 +4,8 @@ using MelonLoader;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Debug = AMachineOnAMission.Utility.Debug;
-using Object = UnityEngine.Object;
 using Rig = AMachineOnAMission.Utility.Rig;
+using Object = UnityEngine.Object;
 
 [assembly: MelonInfo(typeof(AMachineOnAMission.Main.Machine), "AMOAM", "♾️", "AMOAM")]
 [assembly: MelonGame("Stress Level Zero", "BONELAB")]
