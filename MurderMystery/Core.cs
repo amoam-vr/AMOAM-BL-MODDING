@@ -132,6 +132,8 @@ namespace MurderMystery
         private static Texture2D murdererIcon => assets.LoadAsset<Texture2D>("Assets/_Projects/MurderMystery/Icons/Murderer_Icon.png");
         private static GameObject spectatorRoom => assets.LoadAsset<GameObject>("Assets/_Projects/MurderMystery/Prefabs/SpectatorRoom.prefab");
         private static GameObject timerAsset => assets.LoadAsset<GameObject>("Assets/_Projects/MurderMystery/Prefabs/Timer.prefab");
+        private static GameObject gunSpawner => assets.LoadAsset<GameObject>("Assets/_Projects/MurderMystery/Prefabs/GunSpawner.prefab");
+        private static GameObject knifeSpawner => assets.LoadAsset<GameObject>("Assets/_Projects/MurderMystery/Prefabs/KnifeSpawner.prefab");
 
         public override void OnInitializeMelon()
         {
@@ -497,11 +499,6 @@ namespace MurderMystery
 
             timerLabel = timer.transform.Find("Canvas/Text").GetComponent<Text>();
             timerLabel.text = ClockFormat(roundTime);
-        }
-
-        private static void SwapTimer(bool side)
-        {
-
         }
 
         public override void OnFixedUpdate()
