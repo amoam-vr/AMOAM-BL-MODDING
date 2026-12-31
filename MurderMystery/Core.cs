@@ -12,6 +12,8 @@ using UnityEngine.UI;
 using Random = UnityEngine.Random;
 using Object = UnityEngine.Object;
 using BoneLib;
+using Il2CppSLZ.Marrow.Warehouse;
+using Il2CppSLZ.Marrow.Pool;
 
 [assembly: MelonInfo(typeof(MurderMystery.MMCore), "Murder Mystery", "1.0.0", "AMOAM")]
 [assembly: MelonGame("Stress Level Zero", "BONELAB")]
@@ -107,6 +109,7 @@ namespace MurderMystery
         private static int roundTime = 600;
         private static int roundTimer = 600;
         private static float secondTime = 1;
+        private static Vector3 lobbyPos = new(0, -1000, 0);
         private static bool timerRunning = false;
         private static bool TimerRunning
         {
@@ -275,7 +278,7 @@ namespace MurderMystery
 
                         if (specRoom == null)
                         {
-                            specRoom = Object.Instantiate(spectatorRoom, new(0, -1000, 0), new(), null);
+                            specRoom = Object.Instantiate(spectatorRoom, lobbyPos, new(), null);
                             specRoom.AddComponent<SpectatorLobby>();
                         }
 
@@ -283,16 +286,36 @@ namespace MurderMystery
                         inLobby = false;
 
                         Player_Health myHealth = MMPlayer.Me.rig.GetComponent<Player_Health>();
-                        float oldHealth = Mathf.Min(myHealth.max_Health, 15);
                         
-                        myHealth.max_Health = Mathf.Infinity;
-                        myHealth.curr_Health = Mathf.Infinity;
+                        myHealth.max_Health = 100;
+                        myHealth.curr_Health = 100;
                         
                         Scheduler.Schedule(() =>
                         {
-                            myHealth.max_Health = oldHealth;
-                            myHealth.curr_Health = oldHealth;
+                            if (PlayerIDManager.LocalID.IsHost)
+                            {
+                                for (int m = 0; m < murdererCount; m++)
+                                {
+                                    Object.Instantiate(knifeSpawner, lobbyPos, new(), null).GetComponentInChildren<CrateSpawner>().SpawnSpawnable();
+                                }
+                                
+                                for (int d = 0; d < detectiveCount; d++)
+                                {
+                                    Object.Instantiate(gunSpawner, lobbyPos, new(), null).GetComponentInChildren<CrateSpawner>().SpawnSpawnable();
+                                }
+                            }    
                         }, 10);
+
+                        Scheduler.Schedule(() =>
+                        {
+                            foreach (Poolee item in Object.FindObjectsOfType<Poolee>(true))
+                            {
+                                if (item.gameObject.name.Contains("Combat Knife") && Vector3.Distance(item.transform.position, lobbyPos) < 10)
+                                {
+
+                                }
+                            }
+                        }, 12);
 
                         gameRunning = true;
 
