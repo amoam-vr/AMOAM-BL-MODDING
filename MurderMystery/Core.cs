@@ -25,7 +25,7 @@ namespace MurderMystery
     {
         public byte id;
         public bool alive = true;
-        public int role = 0;
+        public int role = 0; // 0 = Civilian, 1 = Detective, 2 = Murderer
         public string name = "";
         public Transform rig;
         public GameObject? corpse = null;
@@ -294,25 +294,39 @@ namespace MurderMystery
                         {
                             if (PlayerIDManager.LocalID.IsHost)
                             {
-                                for (int m = 0; m < murdererCount; m++)
+                                foreach (MMPlayer p in MMPlayer.players)
                                 {
-                                    Object.Instantiate(knifeSpawner, lobbyPos, new(), null).GetComponentInChildren<CrateSpawner>().SpawnSpawnable();
+                                    if (p.role == 1) Object.Instantiate(gunSpawner, lobbyPos + new Vector3(2, 0.1f, p.id), new(), null).GetComponentInChildren<CrateSpawner>().SpawnSpawnable();
                                 }
                                 
                                 for (int d = 0; d < detectiveCount; d++)
                                 {
-                                    Object.Instantiate(gunSpawner, lobbyPos, new(), null).GetComponentInChildren<CrateSpawner>().SpawnSpawnable();
+                                    Object.Instantiate(gunSpawner, lobbyPos + new Vector3(-2, 0.1f, d), new(), null).GetComponentInChildren<CrateSpawner>().SpawnSpawnable();
                                 }
                             }    
                         }, 10);
 
                         Scheduler.Schedule(() =>
                         {
-                            foreach (Poolee item in Object.FindObjectsOfType<Poolee>(true))
+                            if (MMPlayer.Me.role == 1)
                             {
-                                if (item.gameObject.name.Contains("Combat Knife") && Vector3.Distance(item.transform.position, lobbyPos) < 10)
+                                foreach (Poolee item in Object.FindObjectsOfType<Poolee>(true))
                                 {
+                                    if (item.gameObject.name.Contains("handgun_PT8_Alaris") && Vector3.Distance(item.transform.position, lobbyPos) < 10)
+                                    {
 
+                                    }
+                                }
+                            }
+                            
+                            if (MMPlayer.Me.role == 2)
+                            {
+                                foreach (Poolee item in Object.FindObjectsOfType<Poolee>(true))
+                                {
+                                    if (item.gameObject.name.Contains("Knife_Combat") && Vector3.Distance(item.transform.position, lobbyPos) < 10)
+                                    {
+
+                                    }
                                 }
                             }
                         }, 12);
