@@ -30,12 +30,23 @@ namespace MurderMystery
         public Transform rig;
         public GameObject? corpse = null;
         public List<AudioSource> voice;
+        public List<Renderer> knifeRenderers;
+        public WeaponSlot gun;
+        public WeaponSlot knife;
 
         public void ToggleVoice(bool enabled)
         {
             foreach (AudioSource v in voice)
             {
                 v.mute = !enabled;
+            }
+        }
+
+        public void ToggleKnife(bool show)
+        {
+            foreach (Renderer knifeRenderer in knifeRenderers)
+            {
+                knifeRenderer.enabled = show;
             }
         }
 
@@ -111,6 +122,7 @@ namespace MurderMystery
         private static float secondTime = 1;
         private static Vector3 lobbyPos = new(0, -1000, 0);
         private static bool timerRunning = false;
+        private static bool swapRolePriority = false;
         private static bool TimerRunning
         {
             get
@@ -167,7 +179,25 @@ namespace MurderMystery
                 
                 if (!gameRunning)
                 {
-                    foreach (int role in ShuffleRoles(PlayerIDManager.PlayerCount))
+                    List<int> newRoles = new();
+
+                    for (int p = 0; p < PlayerIDManager.PlayerCount; p++)
+                    {
+                        newRoles.Add(0);
+                    }
+
+                    if (swapRolePriority)
+                    {
+                        AssignRoles(1, detectiveCount, newRoles);
+                        AssignRoles(2, murdererCount, newRoles);
+                    }
+                    else
+                    {
+                        AssignRoles(2, murdererCount, newRoles);
+                        AssignRoles(1, detectiveCount, newRoles);
+                    }
+
+                    foreach (int role in newRoles)
                     {
                         roles += "," + role;
                     }
@@ -290,45 +320,63 @@ namespace MurderMystery
                         myHealth.max_Health = 100;
                         myHealth.curr_Health = 100;
                         
-                        Scheduler.Schedule(() =>
+                        // SPAWN GUNS AND KNIVES AS HOST
+
+                        if (PlayerIDManager.LocalID.IsHost)
                         {
-                            if (PlayerIDManager.LocalID.IsHost)
+                            Scheduler.Schedule(() =>
                             {
                                 foreach (MMPlayer p in MMPlayer.players)
                                 {
-                                    if (p.role == 1) Object.Instantiate(gunSpawner, lobbyPos + new Vector3(2, 0.1f, p.id), new(), null).GetComponentInChildren<CrateSpawner>().SpawnSpawnable();
+                                    bool detective = p.role == 1;
+
+                                    if (p.role == 1)
+                                    {
+                                        Object.Instantiate(gunSpawner, lobbyPos + new Vector3(2, 0.1f, p.id), new(), null).GetComponentInChildren<CrateSpawner>().SpawnSpawnable();
+                                    }
+
+                                    if (p.role == 2)
+                                    {
+                                        Object.Instantiate(knifeSpawner, lobbyPos + new Vector3(-2, 0.1f, p.id), new(), null).GetComponentInChildren<CrateSpawner>().SpawnSpawnable();
+                                    }
                                 }
-                                
-                                for (int d = 0; d < detectiveCount; d++)
-                                {
-                                    Object.Instantiate(gunSpawner, lobbyPos + new Vector3(-2, 0.1f, d), new(), null).GetComponentInChildren<CrateSpawner>().SpawnSpawnable();
-                                }
-                            }    
-                        }, 10);
+                            }, 10);
+                        }
+
+                        // ASSIGN EACH GUN AND KNIFE TO THEIR RESPECTIVE PLAYER
 
                         Scheduler.Schedule(() =>
                         {
-                            if (MMPlayer.Me.role == 1)
+                            foreach (MMPlayer p in MMPlayer.players)
                             {
                                 foreach (Poolee item in Object.FindObjectsOfType<Poolee>(true))
                                 {
-                                    if (item.gameObject.name.Contains("handgun_PT8_Alaris") && Vector3.Distance(item.transform.position, lobbyPos) < 10)
+                                    if (p.role == 1 && item.gameObject.name.Contains("handgun_PT8_Alaris") && Vector3.Distance(item.transform.position, new(2, 0, p.id)) < 0.5f)
                                     {
+                                        p.gun = item.GetComponent<WeaponSlot>();
 
+                                        Gun g = item.GetComponent<Gun>();
+                                        g.defaultMagazine.rounds = 1000;
+                                        g.defaultCartridge.projectile.damageMultiplier = 100;
+                                        g.ammoSocket.ForceLoadAsync(g.defaultMagazine);
+                                        g.Charge();
+
+                                        break;
+                                    }
+
+                                    if (p.role == 2 && item.gameObject.name.Contains("Knife_Combat") && Vector3.Distance(item.transform.position, new(2, 0, p.id)) < 0.5f)
+                                    {
+                                        p.knife = item.GetComponent<WeaponSlot>();
+
+                                        p.knifeRenderers = new(item.GetComponentsInChildren<Renderer>());
+
+                                        p.ToggleKnife(false);
+
+                                        break;
                                     }
                                 }
                             }
                             
-                            if (MMPlayer.Me.role == 2)
-                            {
-                                foreach (Poolee item in Object.FindObjectsOfType<Poolee>(true))
-                                {
-                                    if (item.gameObject.name.Contains("Knife_Combat") && Vector3.Distance(item.transform.position, lobbyPos) < 10)
-                                    {
-
-                                    }
-                                }
-                            }
                         }, 12);
 
                         gameRunning = true;
@@ -410,26 +458,19 @@ namespace MurderMystery
             }
         }
 
-        private static List<int> ShuffleRoles(int playerCount)
+        private static void AssignRoles(int role, int count, List<int> rs)
         {
-            List<int> roles = new();
-
-            for (int p = 0; p < playerCount; p++)
-            {
-                roles.Add(0);
-            }
-            
-            for (int murd = 0; murd < murdererCount; murd++)
+            for (int r = 0; r < count; r++)
             {
                 int assignAttempts = 50;
 
                 while (assignAttempts > 0)
                 {
-                    int roleSlot = Random.Range(0, playerCount);
+                    int roleSlot = Random.Range(0, count);
 
-                    if (roles[roleSlot] == 0)
+                    if (rs[roleSlot] == 0)
                     {
-                        roles[roleSlot] = 2;
+                        rs[roleSlot] = role;
 
                         assignAttempts = 0;
                     }
@@ -437,27 +478,6 @@ namespace MurderMystery
                     assignAttempts--;
                 }
             }
-            
-            for (int det = 0; det < detectiveCount; det++)
-            {
-                int assignAttempts = 50;
-
-                while (assignAttempts > 0)
-                {
-                    int roleSlot = Random.Range(0, playerCount);
-
-                    if (roles[roleSlot] == 0)
-                    {
-                        roles[roleSlot] = 1;
-
-                        assignAttempts = 0;
-                    }
-
-                    assignAttempts--;
-                }
-            }
-
-            return roles;
         }
 
         private static void EndGame(int endCode)
@@ -555,16 +575,27 @@ namespace MurderMystery
             roundTimer = Mathf.Max(0, roundTimer - 1);
 
             MMM.Broadcast("SET_TIMER:" + roundTimer);
+
+            if (roundTimer <= 0) timerRunning = false;
         }
 
         public override void OnUpdate()
         {
-            if (Input.GetKeyDown(KeyCode.R) && Input.GetKey(KeyCode.LeftControl))
+            bool ctrl = Input.GetKey(KeyCode.LeftControl);
+
+            if (Input.GetKeyDown(KeyCode.R) && ctrl)
             {
                 gameRunning = false;
                 TimerRunning = false;
 
                 MMPlayer.Reset();
+            }
+
+            if (Input.GetKeyDown(KeyCode.S) && ctrl)
+            {
+                swapRolePriority = !swapRolePriority;
+
+                MelonLogger.Msg(swapRolePriority ? "DETECTIVES WILL BE ASSIGNED FIRST" : "MURDERERS WILL BE ASSIGNED FIRST");
             }
         }
     }
