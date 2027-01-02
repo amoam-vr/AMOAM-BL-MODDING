@@ -340,6 +340,20 @@ namespace MurderMystery
                                         Object.Instantiate(knifeSpawner, lobbyPos + new Vector3(-2, 0.1f, p.id), new(), null).GetComponentInChildren<CrateSpawner>().SpawnSpawnable();
                                     }
                                 }
+                            }, 6);
+
+                            Scheduler.Schedule(() =>
+                            {
+                                if (PlayerIDManager.LocalID.IsHost)
+                                {
+                                    foreach (MMPlayer p in MMPlayer.players)
+                                    {
+                                        if (p.role == 1)
+                                        {
+                                            p.rig.Find("PhysicsRig/");
+                                        }
+                                    }
+                                }
                             }, 10);
                         }
 
@@ -354,12 +368,6 @@ namespace MurderMystery
                                     if (p.role == 1 && item.gameObject.name.Contains("handgun_PT8_Alaris") && Vector3.Distance(item.transform.position, new(2, 0, p.id)) < 0.5f)
                                     {
                                         p.gun = item.GetComponent<WeaponSlot>();
-
-                                        Gun g = item.GetComponent<Gun>();
-                                        g.defaultMagazine.rounds = 1000;
-                                        g.defaultCartridge.projectile.damageMultiplier = 100;
-                                        g.ammoSocket.ForceLoadAsync(g.defaultMagazine);
-                                        g.Charge();
 
                                         break;
                                     }
@@ -376,8 +384,7 @@ namespace MurderMystery
                                     }
                                 }
                             }
-                            
-                        }, 12);
+                        }, 8);
 
                         gameRunning = true;
 

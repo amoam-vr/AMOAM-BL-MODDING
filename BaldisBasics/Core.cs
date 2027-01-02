@@ -15,7 +15,6 @@ using UnityEngine.AI;
 using BoneLib.BoneMenu;
 using Object = UnityEngine.Object;
 using Page = BoneLib.BoneMenu.Page;
-using Il2CppSLZ.Marrow.Zones;
 
 [assembly: MelonInfo(typeof(BaldisBasics.BBCore), "Baldi's Basics", "1.0.0", "AMOAM")]
 [assembly: MelonGame("Stress Level Zero", "BONELAB")]
@@ -155,65 +154,12 @@ namespace BaldisBasics
 
             Scheduler.ScheduleInf(() =>
             {
-                foreach (NavMeshAgent agent in Object.FindObjectsOfType<NavMeshAgent>(true))
+                if (!gameSetup)
                 {
-                    if (agent.gameObject.name.Contains("Playtime") && agent.GetComponent<PlaytimeController>() == null) playtime = agent.gameObject.AddComponent<PlaytimeController>();
-                    if (agent.gameObject.name.Contains("Principal") && agent.GetComponent<PrincipalController>() == null) principal = agent.gameObject.AddComponent<PrincipalController>();
-                }
-
-                foreach (MarrowEntity me in Object.FindObjectsOfType<MarrowEntity>(true))
-                {
-                    if (me.gameObject.name.Contains("Ruler") && me.GetComponent<RulerController>() == null) ruler = me.gameObject.AddComponent<RulerController>();
-                    if (me.gameObject.name.Contains("Notebook") && me.GetComponent<NotebookController>() == null) me.gameObject.AddComponent<NotebookController>();
-                }
-
-                foreach (BoxCollider col in Object.FindObjectsOfType<BoxCollider>(true))
-                {
-                    if (col.gameObject.name.Equals("BlueLocker") && col.gameObject.GetComponent<BlueLocker>() == null) col.gameObject.AddComponent<BlueLocker>();
-                    if (col.gameObject.name.Equals("Exit") && col.gameObject.GetComponent<Trigger>() == null)
+                    foreach (LaserCursor cursor in Object.FindObjectsOfType<LaserCursor>(true))
                     {
-                        col.gameObject.AddComponent<Trigger>().OnHit = (Collider hit, GameObject receiver) =>
-                        {
-                            if (exiting && hit.gameObject.name.Equals("Chest"))
-                            {
-                                BBPlayer.Me.rig.GetComponent<RigManager>().Teleport(spawn.position);
-
-                                exiting = false;
-
-                                BBM.Broadcast("PLAYER_ESCAPED:" + PlayerIDManager.LocalSmallID);
-
-                                exitPhase.SetActive(false);
-                            }
-                        };
+                        if (cursor.gameObject.name == "BaldiCursor" && !gameSetup) GameSetup(cursor.transform.parent.parent);
                     }
-                }
-
-                foreach (LaserCursor cursor in Object.FindObjectsOfType<LaserCursor>(true))
-                {
-                    if (cursor.gameObject.name == "BaldiCursor" && !gameSetup) GameSetup(cursor.transform.parent.parent);
-                }
-
-                foreach (SimpleSFX sfx in Object.FindObjectsOfType<SimpleSFX>(true))
-                {
-                    if (sfx.gameObject.name == "AllNotebooksComplete" && exitPhaseSFX == null) exitPhaseSFX = sfx;
-                    if (sfx.gameObject.name == "Escape" && escapeSFX == null) escapeSFX = sfx;
-                    if (sfx.gameObject.name == "GameOver" && gameOverSFX == null) gameOverSFX = sfx;
-                    if (sfx.gameObject.name == "Death" && deathSFX == null) deathSFX = sfx;
-                }
-
-                foreach (PlayerTeleport pt in Object.FindObjectsOfType<PlayerTeleport>(true))
-                {
-                    if (pt.gameObject.name == "ExitPhase" && exitPhase == null) exitPhase = pt.gameObject;
-                }
-
-                foreach (CrateSpawner cs in Object.FindObjectsOfType<CrateSpawner>(true))
-                {
-                    try
-                    {
-                        GameObject vendingMachine = cs.transform.parent.gameObject;
-
-                        if (vendingMachine.name.Equals("SodaMachine") && vendingMachine.GetComponent<VendingMachine>() == null) vendingMachine.AddComponent<VendingMachine>();
-                    } catch { }
                 }
             }, 2);
         }
@@ -231,6 +177,63 @@ namespace BaldisBasics
             {
                 if (startGame.activeSelf && !gameActive) BBM.Broadcast("START_ROUND");
             });
+
+            foreach (NavMeshAgent agent in Object.FindObjectsOfType<NavMeshAgent>(true))
+            {
+                if (agent.gameObject.name.Contains("Playtime") && agent.GetComponent<PlaytimeController>() == null) playtime = agent.gameObject.AddComponent<PlaytimeController>();
+                if (agent.gameObject.name.Contains("Principal") && agent.GetComponent<PrincipalController>() == null) principal = agent.gameObject.AddComponent<PrincipalController>();
+            }
+
+            foreach (MarrowEntity me in Object.FindObjectsOfType<MarrowEntity>(true))
+            {
+                if (me.gameObject.name.Contains("Ruler") && me.GetComponent<RulerController>() == null) ruler = me.gameObject.AddComponent<RulerController>();
+                if (me.gameObject.name.Contains("Notebook") && me.GetComponent<NotebookController>() == null) me.gameObject.AddComponent<NotebookController>();
+            }
+
+            foreach (BoxCollider col in Object.FindObjectsOfType<BoxCollider>(true))
+            {
+                if (col.gameObject.name.Equals("BlueLocker") && col.gameObject.GetComponent<BlueLocker>() == null) col.gameObject.AddComponent<BlueLocker>();
+                if (col.gameObject.name.Equals("Exit") && col.gameObject.GetComponent<Trigger>() == null)
+                {
+                    col.gameObject.AddComponent<Trigger>().OnHit = (Collider hit, GameObject receiver) =>
+                    {
+                        if (exiting && hit.gameObject.name.Equals("Chest"))
+                        {
+                            BBPlayer.Me.rig.GetComponent<RigManager>().Teleport(spawn.position);
+
+                            exiting = false;
+
+                            BBM.Broadcast("PLAYER_ESCAPED:" + PlayerIDManager.LocalSmallID);
+
+                            exitPhase.SetActive(false);
+                        }
+                    };
+                }
+            }
+
+            foreach (SimpleSFX sfx in Object.FindObjectsOfType<SimpleSFX>(true))
+            {
+                if (sfx.gameObject.name == "AllNotebooksComplete" && exitPhaseSFX == null) exitPhaseSFX = sfx;
+                if (sfx.gameObject.name == "Escape" && escapeSFX == null) escapeSFX = sfx;
+                if (sfx.gameObject.name == "GameOver" && gameOverSFX == null) gameOverSFX = sfx;
+                if (sfx.gameObject.name == "Death" && deathSFX == null) deathSFX = sfx;
+            }
+
+            foreach (PlayerTeleport pt in Object.FindObjectsOfType<PlayerTeleport>(true))
+            {
+                if (pt.gameObject.name == "ExitPhase" && exitPhase == null) exitPhase = pt.gameObject;
+            }
+
+            foreach (CrateSpawner cs in Object.FindObjectsOfType<CrateSpawner>(true))
+            {
+                try
+                {
+                    GameObject vendingMachine = cs.transform.parent.gameObject;
+
+                    if (vendingMachine.name.Equals("SodaMachine") && vendingMachine.GetComponent<VendingMachine>() == null) vendingMachine.AddComponent<VendingMachine>();
+                }
+                catch { }
+            }
 
             gameSetup = true;
         }
